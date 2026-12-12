@@ -3,6 +3,7 @@ import CssNfcCardVisual from "@/components/ui/CssNfcCardVisual";
 import HeroFluidDashboard from "@/components/sections/hero/HeroFluidDashboard";
 import ProcessFluidSteps from "@/components/sections/features/ProcessFluidSteps";
 import IntegrationsTileGrid from "@/components/sections/features/IntegrationsTileGrid";
+import AiReceptionistPilot from "@/components/sections/features/AiReceptionistPilot";
 import AboutLocalStudents from "@/components/sections/about/AboutLocalStudents";
 import PricingFluidPlans from "@/components/sections/pricing/PricingFluidPlans";
 import FaqStickyAccordion from "@/components/sections/faq/FaqStickyAccordion";
@@ -10,13 +11,13 @@ import ContactFluidForm from "@/components/sections/contact/ContactFluidForm";
 
 export default function HomePage() {
   return (
-    <>
+    <div className="relative isolate">
       <CssBackgroundDepth />
 
-      {/* Ambient Desktop Google NFC Card Visual */}
+      {/* Ambient Desktop Google NFC Card Visual - strictly behind content (-z-10), non-interactive, hidden on tablet/mobile */}
       <div
         aria-hidden="true"
-        className="fixed top-[15vh] right-[2vw] z-0 hidden lg:block pointer-events-none opacity-85 transition-opacity duration-500 max-w-[360px]"
+        className="absolute top-[12vh] right-[3vw] -z-10 hidden xl:block pointer-events-none select-none opacity-35 transition-opacity duration-500 max-w-[360px]"
       >
         <CssNfcCardVisual />
       </div>
@@ -408,6 +409,15 @@ export default function HomePage() {
       </div>
 
       <div
+        id="ai-receptionist"
+        data-webild-section="AiReceptionistPilot"
+        data-webild-section-id="AiReceptionistPilot-1"
+        data-section="ai-receptionist"
+      >
+        <AiReceptionistPilot />
+      </div>
+
+      <div
         id="about"
         data-webild-section="AboutLocalStudents"
         data-webild-section-id="AboutLocalStudents-1"
@@ -581,6 +591,6 @@ export default function HomePage() {
           note="Delivered in 2-3 days · Call or text (415) 530-1293"
         />
       </div>
-    </>
+    </div>
   );
 }
