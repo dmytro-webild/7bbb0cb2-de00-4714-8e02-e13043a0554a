@@ -78,7 +78,7 @@ export default function NavbarLoginTab({
               {mark}
               <p className="text-[length:var(--text-h3)] font-medium leading-none tracking-[-0.03em]">{brand}</p>
             </a>
-            <ul className="hidden lg:flex items-center gap-4 xl:gap-6 ml-6">
+            <ul className="hidden min-[1200px]:flex items-center gap-4 xl:gap-6 ml-6">
               {navItems.map((item, i) => (
                 <li key={`${i}-${item.href}`}>
                   <a href={item.href} className="text-[length:var(--text-small)] font-medium text-muted-foreground hover:text-foreground transition-colors">
@@ -89,12 +89,12 @@ export default function NavbarLoginTab({
             </ul>
             <div className="ml-auto flex shrink-0 items-center gap-2">
               {secondaryButton && (
-                <a href={secondaryButton.href} className="btn-secondary hidden lg:inline-flex">
+                <a href={secondaryButton.href} className="btn-secondary hidden min-[1200px]:inline-flex">
                   <p>{secondaryButton.text}</p>
                 </a>
               )}
               {primaryButton && (
-                <a href={primaryButton.href} className="btn-primary hidden lg:inline-flex">
+                <a href={primaryButton.href} className="btn-primary hidden min-[1200px]:inline-flex">
                   <p>{primaryButton.text}</p>
                 </a>
               )}
@@ -103,7 +103,7 @@ export default function NavbarLoginTab({
                 aria-expanded={open}
                 aria-label={open ? closeText : menuText}
                 onClick={() => setOpen((value) => !value)}
-                className="flex size-11 flex-col items-center justify-center gap-[0.3rem] rounded-lg border border-border bg-card text-foreground lg:hidden"
+                className="flex size-11 flex-col items-center justify-center gap-[0.3rem] rounded-lg border border-border bg-card text-foreground min-[1200px]:hidden"
               >
                 <div aria-hidden="true" className={`h-px w-4 bg-current transition-transform duration-300 ${open ? "translate-y-[0.19rem] rotate-45" : ""}`} />
                 <div aria-hidden="true" className={`h-px w-4 bg-current transition-transform duration-300 ${open ? "-translate-y-[0.19rem] -rotate-45" : ""}`} />
@@ -125,7 +125,7 @@ export default function NavbarLoginTab({
             animate={reduce ? { opacity: 1 } : { y: "0%" }}
             exit={reduce ? { opacity: 0 } : { y: "-100%" }}
             transition={{ duration: base, ease }}
-            className="fixed inset-x-0 top-0 z-[45] flex max-h-svh flex-col overflow-y-auto border-b border-border bg-background px-[var(--gutter)] pb-6 pt-[6rem] lg:hidden"
+            className="fixed inset-x-0 top-0 z-[45] flex max-h-svh flex-col overflow-y-auto border-b border-border bg-background px-[var(--gutter)] pb-6 pt-[6rem] min-[1200px]:hidden"
           >
             <ul className="flex flex-col">
               {navItems.map((item, i) => (

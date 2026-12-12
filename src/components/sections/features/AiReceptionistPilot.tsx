@@ -22,7 +22,7 @@ export default function AiReceptionistPilot({ className = "" }: AiReceptionistPi
     {
       icon: HelpCircle,
       title: "Inquiry Handling",
-      description: "Answers customer questions regarding business hours, shop location, pricing, and services.",
+      description: "Can be configured to answer common questions about your services, hours and location.",
     },
     {
       icon: UserCheck,
@@ -129,7 +129,7 @@ export default function AiReceptionistPilot({ className = "" }: AiReceptionistPi
                 Pilot Testing Disclosure
               </h4>
               <p className="mt-2 text-[length:var(--text-small)] leading-[1.6] text-muted-foreground">
-                This AI receptionist feature is currently an experimental pilot only, not a live automated booking, payment, or scheduling service. No fixed AI pricing, guaranteed sales, or invented figures. All appointment and callback requests are collected with customer consent and passed directly to shop staff for human review and response.
+                This is an experimental demonstration. The pilot is designed to collect consented inquiries and appointment or callback requests for human review. It does not yet automatically deliver leads, book appointments, transfer calls or process payments. Contact us to discuss a pilot.
               </p>
             </div>
           </div>
