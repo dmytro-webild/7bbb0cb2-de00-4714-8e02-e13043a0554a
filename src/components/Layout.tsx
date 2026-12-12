@@ -22,6 +22,10 @@ export default function Layout() {
               href: "#integrations"
             },
             {
+              name: "AI Pilot",
+              href: "#ai-receptionist"
+            },
+            {
               name: "About",
               href: "#about"
             },
@@ -76,6 +80,10 @@ export default function Layout() {
                   href: "#integrations"
                 },
                 {
+                  text: "AI Receptionist Pilot",
+                  href: "#ai-receptionist"
+                },
+                {
                   text: "About",
                   href: "#about"
                 },
@@ -101,16 +109,16 @@ export default function Layout() {
                   href: "https://tapline-pro.vercel.app"
                 },
                 {
+                  text: "AI Receptionist Pilot",
+                  href: "#ai-receptionist"
+                },
+                {
                   text: "NFC + Website Bundle",
                   href: "#pricing"
                 },
                 {
                   text: "Custom Local Web Design",
                   href: "#contact"
-                },
-                {
-                  text: "Google Maps Integration",
-                  href: "#process"
                 }
               ]
             },
@@ -139,12 +147,12 @@ export default function Layout() {
               title: "Legal",
               links: [
                 {
-                  text: "Privacy Policy",
-                  href: "#"
+                  text: "Privacy inquiries",
+                  href: "mailto:hello@tapline.services"
                 },
                 {
-                  text: "Terms of Service",
-                  href: "#"
+                  text: "Service terms inquiries",
+                  href: "mailto:hello@tapline.services"
                 },
                 {
                   text: "FAQ",
@@ -153,20 +161,7 @@ export default function Layout() {
               ]
             }
           ]}
-          socials={[
-            {
-              text: "X / Twitter",
-              href: "#"
-            },
-            {
-              text: "Instagram",
-              href: "#"
-            },
-            {
-              text: "LinkedIn",
-              href: "#"
-            }
-          ]}
+          socials={[]}
           copyright="© 2026 tapline.services. All rights reserved."
         />
       </footer>
