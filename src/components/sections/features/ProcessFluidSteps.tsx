@@ -32,7 +32,7 @@ type ProcessFluidStepsProps = {
 const DEFAULT_ITEMS: Step[] = [
   {
     title: "1. Missed call answering",
-    description: "When your phone rings and your staff is busy or away, the AI receptionist steps in promptly to greet the caller.",
+    description: "In the proposed setup, the receptionist would greet callers when your staff is unavailable.",
     imageSrc: "https://img.b2bpic.net/free-photo/people-working-call-center_23-2149288223.jpg",
   },
   {
@@ -83,7 +83,7 @@ const StepBar = ({ progress, index, total, on }: { progress: MotionValue<number>
 export default function ProcessFluidSteps({
   tag = "How It Works",
   title = "From missed call to qualified customer lead.",
-  description = "Our AI receptionist handles incoming calls smoothly, answers common customer questions, and gathers qualified callback details for human review.",
+  description = "The proposed AI receptionist pilot is designed to answer common customer questions and collect consented inquiry and callback details for human review. Live call routing and automated alerts are not yet enabled.",
   primaryButton = { text: "Request a free demo", href: "#contact" },
   items = DEFAULT_ITEMS,
   className,
