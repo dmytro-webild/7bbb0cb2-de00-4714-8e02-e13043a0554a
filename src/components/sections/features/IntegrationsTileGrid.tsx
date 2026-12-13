@@ -47,7 +47,7 @@ const DEFAULT_ITEMS: Integration[] = [
   { name: "Salons & Spas", category: "Hair Salons, Barber, Nails", icon: "scissors" },
   { name: "Electricians", category: "Electrical, Lighting, Panel", icon: "zap" },
   { name: "Landscaping", category: "Lawn Care, Tree, Patio", icon: "leaf" },
-  { name: "Dental & Health", category: "Clinics, Wellness, Care", icon: "heart" },
+  { name: "Property Management", category: "Leasing, Maintenance, Tenant inquiries", icon: "building" },
 ];
 
 const pad = (value: number) => String(value).padStart(2, "0");

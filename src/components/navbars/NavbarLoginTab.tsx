@@ -59,12 +59,14 @@ export default function NavbarLoginTab({
           </a>
 
           {navItems.length > 0 && (
-            <nav className="hidden items-center gap-6 lg:flex">
+            <nav className="hidden items-center gap-3.5 min-[1500px]:flex">
               {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
-                  className="font-mono text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] text-muted-foreground transition-colors hover:text-foreground"
+                  target={item.href.startsWith("http") ? "_blank" : undefined}
+                  rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  className="font-mono text-[12px] min-[1500px]:text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:text-foreground whitespace-nowrap"
                 >
                   {item.name}
                 </a>
@@ -74,12 +76,17 @@ export default function NavbarLoginTab({
 
           <div className="flex items-center gap-3">
             {secondaryButton && (
-              <a href={secondaryButton.href} className="btn-secondary hidden sm:inline-flex">
+              <a
+                href={secondaryButton.href}
+                target={secondaryButton.href.startsWith("http") ? "_blank" : undefined}
+                rel={secondaryButton.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                className="btn-secondary hidden min-[1500px]:inline-flex whitespace-nowrap"
+              >
                 <span className="btn-label">{secondaryButton.text}</span>
               </a>
             )}
             {primaryButton && (
-              <a href={primaryButton.href} className="btn-primary hidden sm:inline-flex">
+              <a href={primaryButton.href} className="btn-primary hidden sm:inline-flex whitespace-nowrap">
                 <span className="btn-label">{primaryButton.text}</span>
               </a>
             )}
@@ -88,7 +95,7 @@ export default function NavbarLoginTab({
               ref={toggleRef}
               type="button"
               onClick={() => setOpen(!open)}
-              className="btn-secondary sm:hidden"
+              className="btn-secondary min-[1500px]:hidden flex items-center"
               aria-expanded={open}
               aria-label="Toggle menu"
             >
@@ -105,14 +112,16 @@ export default function NavbarLoginTab({
             initial={reduce ? false : { opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
-            className="fixed inset-x-[var(--gutter)] top-[calc(3.25rem+2*var(--gutter))] z-40 flex flex-col gap-4 rounded-[var(--radius-card)] border border-border bg-background/95 p-6 backdrop-blur-xl sm:hidden"
+            className="fixed inset-x-[var(--gutter)] top-[calc(3.25rem+2*var(--gutter))] z-40 flex flex-col gap-3.5 rounded-[var(--radius-card)] border border-border bg-background/95 p-6 backdrop-blur-xl min-[1500px]:hidden max-h-[calc(100vh-5rem)] overflow-y-auto shadow-2xl"
           >
             {navItems.map((item) => (
               <a
                 key={item.name}
                 href={item.href}
+                target={item.href.startsWith("http") ? "_blank" : undefined}
+                rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 onClick={() => setOpen(false)}
-                className="font-mono text-[length:var(--text-body)] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground"
+                className="font-mono text-[length:var(--text-body)] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground hover:text-primary transition-colors py-1"
               >
                 {item.name}
               </a>
@@ -120,12 +129,18 @@ export default function NavbarLoginTab({
 
             <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
               {primaryButton && (
-                <a href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary w-full">
+                <a href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary w-full text-center justify-center">
                   <span className="btn-label">{primaryButton.text}</span>
                 </a>
               )}
               {secondaryButton && (
-                <a href={secondaryButton.href} onClick={() => setOpen(false)} className="btn-secondary w-full">
+                <a
+                  href={secondaryButton.href}
+                  target={secondaryButton.href.startsWith("http") ? "_blank" : undefined}
+                  rel={secondaryButton.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  onClick={() => setOpen(false)}
+                  className="btn-secondary w-full text-center justify-center"
+                >
                   <span className="btn-label">{secondaryButton.text}</span>
                 </a>
               )}

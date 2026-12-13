@@ -55,12 +55,12 @@ export default function OtherServices({ className }: OtherServicesProps) {
       badge: "Digital Presence",
       price: "$20",
       period: "/month",
-      description: "Mobile-first website build for local service businesses with custom domain setup and Google Maps profile integration.",
+      description: "Mobile-first website build for local service businesses with custom domain setup and Google Maps profile integration. First 3 builds free; then $20/mo, cancel anytime. Add an NFC card for $15 one-time.",
       features: [
+        "First 3 builds free; then $20/mo, cancel anytime",
+        "Add an NFC card for $15 one-time",
         "Mobile-optimized web design",
-        "Hosting & custom domain included",
-        "Google Maps profile link",
-        "Quick updates via text or email"
+        "Hosting & custom domain included"
       ],
       ctaText: "Get Website Offer",
       ctaHref: "#contact"
