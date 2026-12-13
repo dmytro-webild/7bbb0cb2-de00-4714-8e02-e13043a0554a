@@ -33,27 +33,27 @@ const DEFAULT_ITEMS: Step[] = [
   {
     title: "1. Missed call answering",
     description: "When your phone rings and your staff is busy or away, the AI receptionist steps in promptly to greet the caller.",
-    imageSrc: "photo://call answering telephone receptionist",
+    imageSrc: "https://img.b2bpic.net/free-photo/people-working-call-center_23-2149288223.jpg",
   },
   {
     title: "2. Instant FAQ responses",
     description: "Answers common caller questions about hours, services, location, and general pricing without staff intervention.",
-    imageSrc: "photo://customer service desk computer",
+    imageSrc: "https://img.b2bpic.net/free-photo/man-with-headphones-working-call-center-office_23-2149256157.jpg",
   },
   {
     title: "3. Lead qualification",
     description: "Collects caller contact info, specific service needs, and preferred callback timing.",
-    imageSrc: "photo://business notes client lead qualification",
+    imageSrc: "https://img.b2bpic.net/free-photo/african-man-black-suit_1157-45573.jpg",
   },
   {
     title: "4. Request for human review",
     description: "Summarizes the inquiry and alerts your staff so a team member can review all context before calling back.",
-    imageSrc: "photo://team dashboard review notification",
+    imageSrc: "https://img.b2bpic.net/free-photo/sales-assistant-planning-business-charts-digital-laptop-working-with-e-commerce-e-shopping-management-company-office-manager-using-statistics-develop-creative-project_482257-39076.jpg",
   },
   {
     title: "5. Consented callback follow-up",
     description: "Your staff reviews the structured lead data and calls back with full context to confirm appointments.",
-    imageSrc: "photo://phone call handshake customer agreement",
+    imageSrc: "https://img.b2bpic.net/free-photo/happy-business-people-shaking-hands-business-success_1150-2504.jpg",
   },
 ];
 
@@ -183,7 +183,7 @@ export default function ProcessFluidSteps({
           {items.map((step, index) => (
             <li key={`${index}-${step.title}`} className="flex flex-col">
               <TerminalReveal className="aspect-[4/3] w-full overflow-hidden rounded-[var(--radius-image)]">
-                <Media src={step.imageSrc || "photo://phone call answering service"} alt={step.imageAlt ?? ""} loading="lazy" decoding="async" className="size-full object-cover" />
+                <Media src={step.imageSrc || "https://img.b2bpic.net/free-photo/voice-call-communication-connect-concept_53876-122688.jpg"} alt={step.imageAlt ?? ""} loading="lazy" decoding="async" className="size-full object-cover" />
               </TerminalReveal>
               <div className="mt-[1.25rem] flex items-center gap-[0.75rem] border-t border-border pt-[1.25rem]">
                 <p aria-hidden="true" className="rounded-[0.25rem] bg-accent px-[0.4375rem] py-[0.3125rem] font-mono text-[length:var(--text-label)] font-semibold leading-none tracking-[0.08em] text-accent-foreground">{pad(index + 1)}</p>
@@ -254,7 +254,7 @@ export default function ProcessFluidSteps({
                       videos.current[index] = el;
                     }}
                     src={step.videoSrc}
-                    poster={step.imageSrc || "photo://phone call answering service"}
+                    poster={step.imageSrc || "https://img.b2bpic.net/free-photo/close-up-person-working-call-center_23-2149288229.jpg"}
                     aria-label={step.imageAlt || step.title}
                     muted
                     loop
@@ -265,7 +265,7 @@ export default function ProcessFluidSteps({
                 ) : (
                   <Media
                     key={`${index}-${step.imageSrc || index}`}
-                    src={step.imageSrc || "photo://phone call answering service"}
+                    src={step.imageSrc || "https://img.b2bpic.net/free-photo/technology-hologram-illustrated_23-2151877744.jpg"}
                     alt={index === active ? step.imageAlt ?? "" : ""}
                     loading="lazy"
                     decoding="async"
