@@ -30,9 +30,9 @@ const DEFAULT_COLUMNS: Column[] = [
   {
     title: "Secondary Offers",
     links: [
-      { text: "Google NFC Card ($15)", href: "#other-services" },
+      { text: "Google NFC Card ($19.99)", href: "#other-services" },
       { text: "Tapline Pro ($9.99/mo)", href: "https://tapline-pro.vercel.app", isExternal: true },
-      { text: "Website Hosting ($20/mo)", href: "#other-services" },
+      { text: "Website Hosting ($29.99/mo)", href: "#other-services" },
       { text: "Talk to a real person", href: "tel:+14155301293" },
     ],
   },

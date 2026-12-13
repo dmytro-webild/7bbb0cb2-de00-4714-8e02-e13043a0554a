@@ -36,7 +36,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "Are Google NFC Review Cards and Website Services still available?",
-    answer: "Yes! Tapline continues to offer verified Google NFC Review Cards ($15 one-time plus $3.99 U.S. shipping), Tapline Pro link analytics ($9.99/mo), and custom local website builds ($20/mo) as secondary services.",
+    answer: "Yes! Tapline continues to offer verified Google NFC Review Cards ($19.99 one-time plus $3.99 U.S. shipping), Tapline Pro link analytics ($9.99/mo), and custom local website builds ($29.99/mo) as secondary services.",
   },
 ];
 

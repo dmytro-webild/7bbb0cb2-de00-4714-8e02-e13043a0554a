@@ -22,19 +22,21 @@ const OFFERS: ServiceOffer[] = [
   {
     id: "nfc-cards",
     title: "Google NFC Review Cards",
-    price: "$15",
+    price: "$19.99",
     period: "one-time",
     badge: "Hardware & Tap Cards",
-    description: "Custom printed tap cards for your checkout counter. Customers tap their smartphone to instantly open your Google review profile. Ships anywhere in the U.S.",
+    description: "Custom printed tap cards for your checkout counter. Customers tap their smartphone to instantly open your Google review profile. Ships anywhere in the U.S. ($3.99 standard U.S. shipping, 3–6 business days, tax calculated at checkout).",
     features: [
       "Custom printed business card with logo",
       "Instant tap-to-review NFC chip & QR fallback",
       "Standard U.S. shipping $3.99 (3–6 business days)",
       "No recurring monthly subscription fees",
-      "Add NFC card to website build for $15",
+      "Add NFC card to website build for $19.99",
     ],
-    ctaText: "Order NFC Review Card",
-    ctaHref: "#contact",
+    ctaText: "Buy NFC Card — $19.99",
+    ctaHref: "https://buy.stripe.com/28EeVdgYX3Tcg8X44Q3oA03",
+    stripeUrl: "https://buy.stripe.com/28EeVdgYX3Tcg8X44Q3oA03",
+    isExternal: true,
     icon: Nfc,
   },
   {
@@ -58,13 +60,13 @@ const OFFERS: ServiceOffer[] = [
   {
     id: "website-design",
     title: "Website Hosting & Management",
-    price: "$20",
+    price: "$29.99",
     period: "/month",
     badge: "Founding Website Offer",
-    description: "Mobile-first website build for local service businesses with custom domain setup and Google Maps profile integration. First 3 builds free; then $20/mo, cancel anytime.",
+    description: "Mobile-first website build for local service businesses with custom domain setup and Google Maps profile integration. First 3 builds free; then $29.99/mo, cancel anytime.",
     features: [
-      "First 3 builds free; then $20/mo, cancel anytime",
-      "Add an NFC card for $15 one-time ($15 + $20/mo bundle)",
+      "First 3 builds free; then $29.99/mo, cancel anytime",
+      "Add an NFC card for $19.99 one-time ($19.99 + $29.99/mo bundle)",
       "Mobile-optimized responsive design",
       "High-speed hosting & custom domain included",
       "Google Business & Maps integration",
@@ -160,13 +162,26 @@ export default function OtherServices({ className = "" }: OtherServicesProps) {
                       href={offer.ctaHref}
                       target={offer.isExternal ? "_blank" : undefined}
                       rel={offer.isExternal ? "noopener noreferrer" : undefined}
-                      className="btn-secondary h-11 w-full rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium inline-flex items-center justify-center gap-1.5"
+                      className={`${
+                        offer.id === "nfc-cards" ? "btn-primary" : "btn-secondary"
+                      } h-11 w-full rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium inline-flex items-center justify-center gap-1.5`}
                     >
                       <span>{offer.ctaText}</span>
                       {offer.isExternal && <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />}
                     </a>
 
-                    {offer.stripeUrl && (
+                    {offer.id === "nfc-cards" && (
+                      <div className="mt-3 text-center">
+                        <a
+                          href="#contact"
+                          className="text-[12px] text-muted-foreground hover:text-foreground underline transition-colors"
+                        >
+                          Request custom design or bulk quote
+                        </a>
+                      </div>
+                    )}
+
+                    {offer.id === "website-design" && offer.stripeUrl && (
                       <div className="mt-4 pt-3 border-t border-foreground/10 space-y-2">
                         <label className="flex items-start gap-2 text-[11px] text-muted-foreground cursor-pointer select-none">
                           <input
@@ -193,7 +208,7 @@ export default function OtherServices({ className = "" }: OtherServicesProps) {
                           }`}
                         >
                           <Lock className="w-3.5 h-3.5" />
-                          <span>Subscribe ($20/mo)</span>
+                          <span>Subscribe ($29.99/mo)</span>
                           <ExternalLink className="w-3.5 h-3.5 opacity-70" />
                         </a>
                       </div>
