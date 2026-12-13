@@ -122,7 +122,7 @@ export default function Layout() {
               title: "Secondary Offers",
               links: [
                 {
-                  text: "Google NFC Card ($15)",
+                  text: "Google NFC Card ($19.99)",
                   href: "#other-services"
                 },
                 {
@@ -130,7 +130,7 @@ export default function Layout() {
                   href: "https://tapline-pro.vercel.app"
                 },
                 {
-                  text: "Website Hosting ($20/mo)",
+                  text: "Website Hosting ($29.99/mo)",
                   href: "#other-services"
                 },
                 {
