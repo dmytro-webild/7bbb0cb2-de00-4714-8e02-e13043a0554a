@@ -16,11 +16,11 @@ const CAPABILITIES: Capability[] = [
   {
     id: "inbound",
     number: "01",
-    title: "24/7 Inbound Call Answering",
-    subtitle: "Zero missed calls, zero hold time",
-    description: "Answers incoming business calls instantly with natural voice interaction. Greets callers professionally, identifies their immediate needs, and operates continuously after hours or during peak staff times.",
+    title: "Inbound Call Answering",
+    subtitle: "Consented inquiry intake",
+    description: "Answers incoming business calls with natural voice interaction. Greets callers professionally, identifies their immediate needs, and operates after hours or during peak staff times following setup.",
     icon: PhoneCall,
-    tags: ["24/7 Availability", "Natural Speech", "Instant Response"],
+    tags: ["Inbound Answering", "Natural Speech", "Caller Intake"],
   },
   {
     id: "faq",
@@ -44,10 +44,10 @@ const CAPABILITIES: Capability[] = [
     id: "appointments",
     number: "04",
     title: "Callback & Appointment Requests",
-    subtitle: "Flexible staff review queue",
-    description: "Logs caller availability and requested service dates into a clean queue for human review. Enables your team to return calls with complete background context.",
+    subtitle: "Structured summaries for staff review",
+    description: "Logs caller availability and requested dates into structured inquiry summaries for staff review; automatic notifications are not yet enabled.",
     icon: Calendar,
-    tags: ["Preferred Scheduling", "Staff Review Queue", "Context Summaries"],
+    tags: ["Requested Timing", "Staff Review Queue", "Structured Summaries"],
   },
 ];
 

@@ -14,7 +14,7 @@ const STEPS: Step[] = [
   {
     number: "01",
     title: "Connect Your Business Phone Line",
-    description: "Forward missed or after-hours calls to your dedicated Tapline AI receptionist line. Simple call-forwarding setup takes under 5 minutes with any standard carrier.",
+    description: "Forward missed or after-hours calls to your dedicated Tapline AI receptionist line with standard carrier call forwarding after testing.",
     icon: PhoneForwarded,
     highlight: "Standard carrier call forwarding",
   },
@@ -28,7 +28,7 @@ const STEPS: Step[] = [
   {
     number: "03",
     title: "Receive Structured Lead Summaries",
-    description: "Inbound customer inquiries are recorded with caller consent. Your staff receives structured lead notes including contact info, location, and service requested.",
+    description: "Inbound customer inquiries are recorded with caller consent, providing structured inquiry summaries for staff review; automatic notifications are not yet enabled.",
     icon: ClipboardCheck,
     highlight: "Consented inquiry capture",
   },

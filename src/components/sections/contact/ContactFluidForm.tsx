@@ -188,7 +188,7 @@ export default function ContactFluidForm({
                     {messageLabel}
                   </label>
                   <textarea
-                    id={`${uid}-message`}
+                    id="contact-message"
                     name="message"
                     rows={4}
                     disabled={form.sent}

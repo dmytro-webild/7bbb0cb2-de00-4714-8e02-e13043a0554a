@@ -17,7 +17,7 @@ type HeroFluidDashboardProps = {
 export default function HeroFluidDashboard({
   tag = "LIVE DEMO AVAILABLE • PROPOSED PILOT CAPABILITIES",
   title = "Your next customer is calling. Make sure someone answers.",
-  description = "Busy service businesses lose leads when calls hit voicemail. Tapline’s AI receptionist answers inbound calls 24/7, handles common FAQs, and captures consented customer inquiries for staff review.",
+  description = "Busy service businesses lose leads when calls hit voicemail. Tapline’s AI receptionist answers inbound calls, handles common FAQs, and captures consented customer inquiries for staff review.",
   primaryButton = { text: "Call the live demo", href: "tel:+16692794672" },
   secondaryButton = { text: "See plans", href: "#pricing" },
   className = "",
@@ -99,7 +99,7 @@ export default function HeroFluidDashboard({
                   <div className="p-1.5 rounded-md bg-accent/10 text-accent shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
-                  <span>24/7 Inbound Answering</span>
+                  <span>Inbound Call Answering</span>
                 </div>
                 <div className="flex items-center gap-2.5 text-[length:var(--text-small)] text-foreground">
                   <div className="p-1.5 rounded-md bg-accent/10 text-accent shrink-0">
@@ -143,7 +143,7 @@ export default function HeroFluidDashboard({
                 <div className="bg-foreground text-background rounded-xl p-3.5 mb-5 flex items-center justify-between shadow-inner">
                   <div className="flex items-center gap-2 text-xs font-medium opacity-90">
                     <Volume2 className="w-4 h-4 text-accent animate-pulse" />
-                    <span>Audio Stream • Live Waveform</span>
+                    <span>Example conversation</span>
                   </div>
                   <div className="flex items-center gap-1 h-5">
                     <span className="w-1 bg-accent rounded-full h-2 animate-[bounce_1s_infinite_100ms]"></span>
@@ -165,7 +165,7 @@ export default function HeroFluidDashboard({
                       Caller (Inbound)
                     </span>
                     <div className="bg-foreground/5 text-foreground rounded-2xl rounded-tl-xs px-3.5 py-2.5 border border-foreground/10">
-                      "Hi, I have a leaking pipe under my kitchen sink. Can someone come out today?"
+                      "Hi, can I get a plumbing estimate tomorrow?"
                     </div>
                   </div>
 
@@ -175,7 +175,7 @@ export default function HeroFluidDashboard({
                       Tapline AI Receptionist
                     </span>
                     <div className="bg-primary text-primary-foreground rounded-2xl rounded-tr-xs px-3.5 py-2.5 shadow-sm">
-                      "Hello! I can definitely help with that. Could I get your address and preferred arrival window so our plumbing technician can review your request?"
+                      "Sure. May I save your inquiry for the team to review?"
                     </div>
                   </div>
 
@@ -185,7 +185,7 @@ export default function HeroFluidDashboard({
                       Caller (Inbound)
                     </span>
                     <div className="bg-foreground/5 text-foreground rounded-2xl rounded-tl-xs px-3.5 py-2.5 border border-foreground/10">
-                      "Sure, 1420 Oak Street in Los Gatos. Anytime after 2 PM works."
+                      "Yes, tomorrow afternoon works."
                     </div>
                   </div>
 
@@ -195,7 +195,7 @@ export default function HeroFluidDashboard({
                       Tapline AI Receptionist
                     </span>
                     <div className="bg-primary text-primary-foreground rounded-2xl rounded-tr-xs px-3.5 py-2.5 shadow-sm">
-                      "Got it! I’ve logged your request for 1420 Oak Street after 2 PM. Our staff will review and text you to confirm."
+                      "Thanks. In a configured pilot, your team can review the requested time. This is a demo, not a confirmed booking."
                     </div>
                   </div>
 
@@ -204,7 +204,7 @@ export default function HeroFluidDashboard({
                 {/* Status Banner */}
                 <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-3 flex items-center gap-2.5 text-emerald-600 dark:text-emerald-400 text-xs font-medium mb-3">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>Consented Inquiry Logged • Staff Alert Pending</span>
+                  <span>Illustrative request • Human review required</span>
                 </div>
 
                 {/* Disclaimer */}
