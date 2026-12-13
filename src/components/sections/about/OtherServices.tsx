@@ -1,4 +1,5 @@
-import { Nfc, Layers, Globe, Check, ExternalLink } from "lucide-react";
+import { useState } from "react";
+import { Nfc, Layers, Globe, Check, ExternalLink, Lock } from "lucide-react";
 import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
 
@@ -12,6 +13,7 @@ type ServiceOffer = {
   features: string[];
   ctaText: string;
   ctaHref: string;
+  stripeUrl?: string;
   isExternal?: boolean;
   icon: typeof Nfc;
 };
@@ -23,11 +25,11 @@ const OFFERS: ServiceOffer[] = [
     price: "$15",
     period: "one-time",
     badge: "Hardware & Tap Cards",
-    description: "Custom printed tap cards for your checkout counter. Customers tap their smartphone to instantly open your Google review profile.",
+    description: "Custom printed tap cards for your checkout counter. Customers tap their smartphone to instantly open your Google review profile. Ships anywhere in the U.S.",
     features: [
       "Custom printed business card with logo",
-      "Instant tap-to-review NFC chip",
-      "Printed QR code fallback included",
+      "Instant tap-to-review NFC chip & QR fallback",
+      "Standard U.S. shipping $3.99 (3–6 business days)",
       "No recurring monthly subscription fees",
       "Add NFC card to website build for $15",
     ],
@@ -55,11 +57,11 @@ const OFFERS: ServiceOffer[] = [
   },
   {
     id: "website-design",
-    title: "Website Hosting & Design",
+    title: "Website Hosting & Management",
     price: "$20",
     period: "/month",
     badge: "Founding Website Offer",
-    description: "Mobile-first website build for local service businesses with custom domain setup and Google Maps profile integration. First 3 builds free; then $20/mo, cancel anytime. Add an NFC card for $15 one-time.",
+    description: "Mobile-first website build for local service businesses with custom domain setup and Google Maps profile integration. First 3 builds free; then $20/mo, cancel anytime.",
     features: [
       "First 3 builds free; then $20/mo, cancel anytime",
       "Add an NFC card for $15 one-time ($15 + $20/mo bundle)",
@@ -67,8 +69,9 @@ const OFFERS: ServiceOffer[] = [
       "High-speed hosting & custom domain included",
       "Google Business & Maps integration",
     ],
-    ctaText: "Get Website Offer",
+    ctaText: "Request Website Setup",
     ctaHref: "#contact",
+    stripeUrl: "https://buy.stripe.com/8x27sL0ZZ0H0aODate3oA04",
     icon: Globe,
   },
 ];
@@ -78,6 +81,8 @@ type OtherServicesProps = {
 };
 
 export default function OtherServices({ className = "" }: OtherServicesProps) {
+  const [webAgreed, setWebAgreed] = useState(false);
+
   return (
     <section
       id="other-services"
@@ -102,7 +107,7 @@ export default function OtherServices({ className = "" }: OtherServicesProps) {
             className="text-[length:var(--text-h1)] leading-[1.08] tracking-[var(--heading-tracking)] font-medium mb-4"
           />
           <p className="max-w-[36rem] text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed">
-            In addition to our AI receptionist pilot, Tapline supports local merchants with physical counter review cards, link management, and custom website hosting.
+            In addition to our AI receptionist pilot, Tapline supports local merchants nationwide with physical counter review cards, link management, and custom website hosting.
           </p>
         </div>
 
@@ -150,15 +155,50 @@ export default function OtherServices({ className = "" }: OtherServicesProps) {
                     </ul>
                   </div>
 
-                  <a
-                    href={offer.ctaHref}
-                    target={offer.isExternal ? "_blank" : undefined}
-                    rel={offer.isExternal ? "noopener noreferrer" : undefined}
-                    className="btn-secondary h-11 w-full rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium inline-flex items-center justify-center gap-1.5"
-                  >
-                    <span>{offer.ctaText}</span>
-                    {offer.isExternal && <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />}
-                  </a>
+                  <div>
+                    <a
+                      href={offer.ctaHref}
+                      target={offer.isExternal ? "_blank" : undefined}
+                      rel={offer.isExternal ? "noopener noreferrer" : undefined}
+                      className="btn-secondary h-11 w-full rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium inline-flex items-center justify-center gap-1.5"
+                    >
+                      <span>{offer.ctaText}</span>
+                      {offer.isExternal && <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />}
+                    </a>
+
+                    {offer.stripeUrl && (
+                      <div className="mt-4 pt-3 border-t border-foreground/10 space-y-2">
+                        <label className="flex items-start gap-2 text-[11px] text-muted-foreground cursor-pointer select-none">
+                          <input
+                            type="checkbox"
+                            checked={webAgreed}
+                            onChange={(e) => setWebAgreed(e.target.checked)}
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-border text-accent accent-accent cursor-pointer"
+                          />
+                          <span>I have agreed to my website project scope, setup timeline and terms with Tapline</span>
+                        </label>
+                        <a
+                          href={webAgreed ? offer.stripeUrl : "#other-services"}
+                          target={webAgreed ? "_blank" : undefined}
+                          rel={webAgreed ? "noopener noreferrer" : undefined}
+                          onClick={(e) => {
+                            if (!webAgreed) {
+                              e.preventDefault();
+                            }
+                          }}
+                          className={`h-9 w-full rounded-[var(--radius-button)] text-[12px] font-medium inline-flex items-center justify-center gap-1.5 transition-all border ${
+                            webAgreed
+                              ? "bg-accent/10 border-accent/30 text-accent hover:bg-accent/20 shadow-xs"
+                              : "bg-muted/30 border-border/40 text-muted-foreground/60 cursor-pointer opacity-80"
+                          }`}
+                        >
+                          <Lock className="w-3.5 h-3.5" />
+                          <span>Subscribe ($20/mo)</span>
+                          <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+                        </a>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </AppearOnScroll>
             );

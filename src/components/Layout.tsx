@@ -54,7 +54,7 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterSubscribeWordmark
           brand="tapline.services"
-          description="Tapline helps local businesses answer customer inquiries, capture leads, and request appointments with AI receptionist solutions tailored to their business."
+          description="Tapline helps local service businesses nationwide across the United States answer customer inquiries, capture leads, and request appointments with AI receptionist solutions."
           subscribe={{
             placeholder: "hello@tapline.services",
             button: "Request a Demo"
@@ -134,8 +134,8 @@ export default function Layout() {
                   href: "#other-services"
                 },
                 {
-                  text: "Contact Us",
-                  href: "mailto:hello@tapline.services"
+                  text: "Talk to a real person",
+                  href: "tel:+14155301293"
                 }
               ]
             },
@@ -153,6 +153,10 @@ export default function Layout() {
                 {
                   text: "hello@tapline.services",
                   href: "mailto:hello@tapline.services"
+                },
+                {
+                  text: "(415) 530-1293",
+                  href: "tel:+14155301293"
                 }
               ]
             }

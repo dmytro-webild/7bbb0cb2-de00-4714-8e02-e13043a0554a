@@ -1,4 +1,4 @@
-import { Phone, ArrowUpRight } from "lucide-react";
+import { Phone, PhoneCall, ArrowUpRight } from "lucide-react";
 
 type LinkItem = { text: string; href: string; isExternal?: boolean };
 
@@ -33,7 +33,7 @@ const DEFAULT_COLUMNS: Column[] = [
       { text: "Google NFC Card ($15)", href: "#other-services" },
       { text: "Tapline Pro ($9.99/mo)", href: "https://tapline-pro.vercel.app", isExternal: true },
       { text: "Website Hosting ($20/mo)", href: "#other-services" },
-      { text: "Contact Us", href: "mailto:hello@tapline.services" },
+      { text: "Talk to a real person", href: "tel:+14155301293" },
     ],
   },
   {
@@ -42,6 +42,7 @@ const DEFAULT_COLUMNS: Column[] = [
       { text: "Privacy inquiries", href: "mailto:hello@tapline.services" },
       { text: "Service terms inquiries", href: "mailto:hello@tapline.services" },
       { text: "hello@tapline.services", href: "mailto:hello@tapline.services" },
+      { text: "(415) 530-1293", href: "tel:+14155301293" },
     ],
   },
 ];
@@ -58,7 +59,7 @@ type FooterSubscribeWordmarkProps = {
 
 export default function FooterSubscribeWordmark({
   brand = "tapline.services",
-  description = "Tapline helps local service businesses answer customer inquiries, handle common FAQs, and capture consented lead details with automated AI receptionist solutions.",
+  description = "Tapline helps local service businesses nationwide across the United States answer customer inquiries, handle common FAQs, and capture consented lead details with automated AI receptionist solutions.",
   columns = DEFAULT_COLUMNS,
   copyright = "© 2026 tapline.services. All rights reserved.",
   className = "",
@@ -88,14 +89,26 @@ export default function FooterSubscribeWordmark({
               </p>
             </div>
 
-            <div className="p-4 rounded-[var(--radius-button)] bg-foreground/5 border border-foreground/10 text-[length:var(--text-small)]">
-              <div className="flex items-center gap-2 font-medium text-foreground mb-1">
-                <Phone className="w-3.5 h-3.5 text-accent" />
-                <span>Live Demo Phone Line</span>
+            <div className="p-4 rounded-[var(--radius-button)] bg-foreground/5 border border-foreground/10 text-[length:var(--text-small)] space-y-3">
+              <div>
+                <div className="flex items-center gap-2 font-medium text-foreground mb-0.5">
+                  <Phone className="w-3.5 h-3.5 text-accent" />
+                  <span>Call AI Demo</span>
+                </div>
+                <a href="tel:+16692794672" className="text-accent font-mono font-medium hover:underline">
+                  (669) 279-4672
+                </a>
               </div>
-              <a href="tel:+16692794672" className="text-accent font-mono font-medium hover:underline">
-                (669) 279-4672
-              </a>
+
+              <div className="pt-2 border-t border-foreground/10">
+                <div className="flex items-center gap-2 font-medium text-foreground mb-0.5">
+                  <PhoneCall className="w-3.5 h-3.5 text-accent" />
+                  <span>Talk to a real person</span>
+                </div>
+                <a href="tel:+14155301293" className="text-accent font-mono font-medium hover:underline">
+                  (415) 530-1293
+                </a>
+              </div>
             </div>
           </div>
 
@@ -131,7 +144,7 @@ export default function FooterSubscribeWordmark({
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[length:var(--text-small)] text-muted-foreground">
           <p>{copyright}</p>
           <p className="text-center sm:text-right">
-            AI Receptionist features are proposed pilot-phase capabilities. Saratoga, Los Gatos & Campbell, CA.
+            Serving businesses nationwide across the United States • Based in the Bay Area, California
           </p>
         </div>
 
