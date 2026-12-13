@@ -15,16 +15,20 @@ const FAQ_ITEMS: FaqItem[] = [
     answer: "Tapline provides an automated AI phone receptionist that answers inbound calls, responds to common business FAQs (hours, service areas, pricing structure), and records consented caller inquiry details for staff review.",
   },
   {
+    question: "What geographic areas does Tapline serve?",
+    answer: "Tapline serves local service businesses nationwide across the United States. Based in the Bay Area, California, our AI receptionist solutions and Google NFC review cards are available to merchants anywhere in the U.S.",
+  },
+  {
     question: "Is the AI Receptionist fully automated for live customer dispatch?",
     answer: "No. The AI receptionist is currently in pilot testing. It logs consented callback and appointment requests for human staff review. It does not automatically dispatch crews, book unverified calendars, or process live payment cards.",
   },
   {
     question: "How does caller forwarding work with my existing phone number?",
-    answer: "You simply configure standard conditional call forwarding with your existing phone carrier (AT&T, Verizon, T-Mobile, etc.) to forward unanswered or after-hours calls to your assigned Tapline demo line (669-279-4672 or your dedicated pilot line).",
+    answer: "You simply configure standard conditional call forwarding with your existing phone carrier (AT&T, Verizon, T-Mobile, etc.) to forward unanswered or after-hours calls to your assigned Tapline demo line (669-279-4672 or your dedicated pilot line). For onboarding assistance, talk to a real person at (415) 530-1293.",
   },
   {
     question: "Which local service industries are supported?",
-    answer: "We specialize in local service businesses including Property Management (leasing & maintenance), HVAC & Plumbing, Auto Repair & Towing, Electricians, Cleaning, Salons & Spas, and Landscaping.",
+    answer: "We specialize in local service businesses nationwide including Property Management (leasing & maintenance), HVAC & Plumbing, Auto Repair & Towing, Electricians, Cleaning, Salons & Spas, and Landscaping.",
   },
   {
     question: "How do the proposed monthly pricing plans work?",
@@ -32,7 +36,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "Are Google NFC Review Cards and Website Services still available?",
-    answer: "Yes! Tapline continues to offer verified Google NFC Review Cards ($15 one-time), Tapline Pro link analytics ($9.99/mo), and custom local website builds ($20/mo) as secondary services.",
+    answer: "Yes! Tapline continues to offer verified Google NFC Review Cards ($15 one-time plus $3.99 U.S. shipping), Tapline Pro link analytics ($9.99/mo), and custom local website builds ($20/mo) as secondary services.",
   },
 ];
 
@@ -83,30 +87,44 @@ export default function FaqStickyAccordion({
 
             {/* Support Callout Box */}
             <AppearOnScroll variant="fade" delay={0.1}>
-              <div className="kit-card p-6">
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="p-2.5 rounded-xl bg-accent text-accent-foreground">
-                    <PhoneCall className="w-5 h-5" />
+              <div className="kit-card p-6 space-y-4">
+                <div>
+                  <div className="flex items-center gap-3 mb-2">
+                    <div className="p-2.5 rounded-xl bg-accent text-accent-foreground">
+                      <PhoneCall className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h3 className="text-[length:var(--text-h3)] font-medium text-foreground">
+                        Test the Live Demo Now
+                      </h3>
+                      <p className="text-[length:var(--text-small)] text-muted-foreground">
+                        Direct automated voice line
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-[length:var(--text-h3)] font-medium text-foreground">
-                      Test the Live Demo Now
-                    </h3>
-                    <p className="text-[length:var(--text-small)] text-muted-foreground">
-                      Direct automated voice line
-                    </p>
+                  <p className="text-[length:var(--text-small)] text-muted-foreground mb-3 leading-relaxed">
+                    Call (669) 279-4672 right now to experience how our AI receptionist greets callers and records inquiry details.
+                  </p>
+                  <a
+                    href="tel:+16692794672"
+                    className="btn-primary h-11 w-full rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium inline-flex items-center justify-center gap-2"
+                  >
+                    <PhoneCall className="w-4 h-4" />
+                    <span>Call AI demo: (669) 279-4672</span>
+                  </a>
+                </div>
+
+                <div className="pt-4 border-t border-foreground/10">
+                  <div className="flex items-center justify-between gap-2 text-[length:var(--text-small)]">
+                    <span className="text-muted-foreground font-medium">Questions or setup help?</span>
+                    <a
+                      href="tel:+14155301293"
+                      className="text-accent font-medium hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>Talk to a real person: (415) 530-1293 &rarr;</span>
+                    </a>
                   </div>
                 </div>
-                <p className="text-[length:var(--text-small)] text-muted-foreground mb-4 leading-relaxed">
-                  Call (669) 279-4672 right now to experience how our AI receptionist greets callers and records inquiry details.
-                </p>
-                <a
-                  href="tel:+16692794672"
-                  className="btn-primary h-11 w-full rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium inline-flex items-center justify-center gap-2"
-                >
-                  <PhoneCall className="w-4 h-4" />
-                  <span>Call (669) 279-4672</span>
-                </a>
               </div>
             </AppearOnScroll>
           </div>

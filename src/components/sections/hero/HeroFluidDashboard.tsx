@@ -1,4 +1,4 @@
-import { Phone, ArrowRight, ShieldCheck, CheckCircle2, Volume2 } from "lucide-react";
+import { Phone, PhoneCall, ArrowRight, ShieldCheck, CheckCircle2, Volume2 } from "lucide-react";
 import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
 
@@ -62,7 +62,7 @@ export default function HeroFluidDashboard({
 
             {/* Call to Action Buttons */}
             <AppearOnScroll variant="fade" delay={0.24} className="w-full sm:w-auto mb-8">
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mb-3">
                 <a
                   href={primaryButton.href}
                   className="btn-primary h-12 px-6 rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium inline-flex items-center justify-center gap-2"
@@ -80,6 +80,18 @@ export default function HeroFluidDashboard({
                 >
                   <span>{secondaryButton.text}</span>
                   <ArrowRight className="w-4 h-4 text-muted-foreground" />
+                </a>
+              </div>
+
+              {/* Secondary Human Contact Call Link */}
+              <div className="flex items-center gap-2 text-[length:var(--text-small)]">
+                <span className="text-muted-foreground">Prefer a live human conversation?</span>
+                <a
+                  href="tel:+14155301293"
+                  className="inline-flex items-center gap-1.5 font-medium text-foreground hover:text-accent underline transition-colors"
+                >
+                  <PhoneCall className="w-3.5 h-3.5 text-accent" />
+                  <span>Talk to a real person: (415) 530-1293</span>
                 </a>
               </div>
             </AppearOnScroll>

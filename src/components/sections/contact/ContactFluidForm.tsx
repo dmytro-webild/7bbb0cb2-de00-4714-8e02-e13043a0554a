@@ -1,5 +1,5 @@
 import { useId, useRef } from "react";
-import { CheckCircle2, AlertCircle, Send, Mail, Phone, MapPin } from "lucide-react";
+import { CheckCircle2, AlertCircle, Send, Mail, Phone, PhoneCall, MapPin } from "lucide-react";
 import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
 import { useSiteForm } from "@/components/kit/submitForm";
@@ -51,8 +51,8 @@ export default function ContactFluidForm({
             title={title}
             className="text-[length:var(--text-h1)] leading-[1.08] tracking-[var(--heading-tracking)] font-medium mb-4"
           />
-          <p className="max-w-[34rem] text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed">
-            Fill out the form below or call our demo line at (669) 279-4672. No credit card required.
+          <p className="max-w-[36rem] text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed">
+            Fill out the form below, call our AI demo line at (669) 279-4672, or talk to a real person at (415) 530-1293. No credit card required.
           </p>
         </div>
 
@@ -74,11 +74,23 @@ export default function ContactFluidForm({
                   <div className="space-y-6 text-[length:var(--text-small)] text-background/80">
                     <div className="flex items-start gap-3">
                       <div className="p-2 rounded-lg bg-background/10 text-accent shrink-0 mt-0.5">
+                        <PhoneCall className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <span className="font-medium text-background block">Talk to a Real Person</span>
+                        <a href="tel:+14155301293" className="text-accent hover:underline font-mono">
+                          (415) 530-1293
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <div className="p-2 rounded-lg bg-background/10 text-accent shrink-0 mt-0.5">
                         <Phone className="w-4 h-4" />
                       </div>
                       <div>
-                        <span className="font-medium text-background block">Live Demo Phone Number</span>
-                        <a href="tel:+16692794672" className="text-accent hover:underline">
+                        <span className="font-medium text-background block">Call AI Demo Line</span>
+                        <a href="tel:+16692794672" className="text-accent hover:underline font-mono">
                           (669) 279-4672
                         </a>
                       </div>
@@ -102,7 +114,7 @@ export default function ContactFluidForm({
                       </div>
                       <div>
                         <span className="font-medium text-background block">Service Coverage</span>
-                        <span>Saratoga, Los Gatos, Campbell & South Bay Local Businesses</span>
+                        <span>Serving businesses nationwide across the United States • Based in the Bay Area, California</span>
                       </div>
                     </div>
                   </div>
@@ -163,7 +175,7 @@ export default function ContactFluidForm({
                       name="company"
                       type="text"
                       disabled={form.sent}
-                      placeholder="Apex Plumbing, Los Gatos"
+                      placeholder="Apex Plumbing"
                       className="kit-card h-11 w-full rounded-[var(--radius-button)] px-4 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60"
                     />
                   </div>

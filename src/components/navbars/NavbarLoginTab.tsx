@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
-import { Phone, ExternalLink } from "lucide-react";
+import { Phone, PhoneCall, ExternalLink } from "lucide-react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import Media from "@/components/kit/Media";
 
@@ -96,14 +96,23 @@ export default function NavbarLoginTab({
           )}
 
           {/* Right Buttons */}
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             
             <a
               href="tel:+16692794672"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-button)] bg-accent/10 border border-accent/20 text-accent text-[length:var(--text-small)] font-medium hover:bg-accent/20 transition-colors"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-button)] bg-accent/10 border border-accent/20 text-accent text-[length:var(--text-small)] font-medium hover:bg-accent/20 transition-colors whitespace-nowrap"
+              title="Call AI demo"
             >
               <Phone className="w-3.5 h-3.5" />
-              <span>(669) 279-4672</span>
+              <span>Call AI demo: (669) 279-4672</span>
+            </a>
+
+            <a
+              href="tel:+14155301293"
+              className="hidden min-[1350px]:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-button)] bg-primary/10 border border-primary/20 text-foreground text-[length:var(--text-small)] font-medium hover:bg-primary/20 transition-colors whitespace-nowrap"
+            >
+              <PhoneCall className="w-3.5 h-3.5 text-accent" />
+              <span>Talk to a real person: (415) 530-1293</span>
             </a>
 
             {secondaryButton && (
@@ -183,10 +192,19 @@ export default function NavbarLoginTab({
                   <a
                     href="tel:+16692794672"
                     onClick={() => setOpen(false)}
-                    className="w-full py-3 px-4 rounded-[var(--radius-button)] bg-accent/10 border border-accent/20 text-accent font-medium text-[length:var(--text-small)] flex items-center justify-center gap-2"
+                    className="w-full py-2.5 px-4 rounded-[var(--radius-button)] bg-accent/10 border border-accent/20 text-accent font-medium text-[length:var(--text-small)] flex items-center justify-center gap-2"
                   >
                     <Phone className="w-4 h-4" />
-                    <span>Call Live Demo: (669) 279-4672</span>
+                    <span>Call AI demo: (669) 279-4672</span>
+                  </a>
+
+                  <a
+                    href="tel:+14155301293"
+                    onClick={() => setOpen(false)}
+                    className="w-full py-2.5 px-4 rounded-[var(--radius-button)] bg-foreground/5 border border-foreground/15 text-foreground font-medium text-[length:var(--text-small)] flex items-center justify-center gap-2 hover:bg-foreground/10 transition-colors"
+                  >
+                    <PhoneCall className="w-4 h-4 text-accent" />
+                    <span>Talk to a real person: (415) 530-1293</span>
                   </a>
 
                   {primaryButton && (

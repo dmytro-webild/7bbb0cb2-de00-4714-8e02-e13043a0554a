@@ -179,7 +179,7 @@ export default function LocalAssociations({
   label = "West Valley Community Standing",
   title = "Recognized by local chambers & verified business networks.",
   mutedTitle = "verified business networks.",
-  description = "Tapline is an active member and verified service provider across Saratoga, Los Gatos, Campbell, and Silicon Valley business organizations.",
+  description = "Tapline serves local service businesses nationwide across the United States, based in the Bay Area, California.",
   button = { text: "Get free mockup", href: "#contact" },
   items = DEFAULT_ITEMS,
   className = "",
@@ -332,9 +332,9 @@ export default function LocalAssociations({
                 <MapPin className="w-5 h-5" />
               </div>
               <div>
-                <h4 className="font-semibold text-[length:var(--text-body)] text-foreground">100% Local Presence</h4>
+                <h4 className="font-semibold text-[length:var(--text-body)] text-foreground">Nationwide Service</h4>
                 <p className="text-[length:var(--text-small)] text-muted-foreground mt-0.5">
-                  Based in Santa Clara County, visiting shops in Saratoga, Los Gatos & Campbell.
+                  Based in the Bay Area, California • Serving businesses nationwide across the United States.
                 </p>
               </div>
             </div>
