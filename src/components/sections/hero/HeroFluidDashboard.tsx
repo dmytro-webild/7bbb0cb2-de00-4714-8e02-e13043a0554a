@@ -212,7 +212,7 @@ export default function HeroFluidDashboard({
                 <div className="flex items-center gap-3">
                   <div className="size-3 rounded-full bg-emerald-400 animate-pulse" />
                   <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-white/90">
-                    Live Pilot Stream
+                    ILLUSTRATIVE CALL FLOW — DEMO ONLY
                   </p>
                 </div>
                 {dashboard.metric && (
