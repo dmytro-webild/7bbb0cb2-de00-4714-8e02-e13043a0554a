@@ -39,9 +39,9 @@ const DEFAULT_COLUMNS: Column[] = [
   {
     title: "Legal & Support",
     links: [
-      { text: "Privacy inquiries", href: "mailto:hello@tapline.services" },
-      { text: "Service terms inquiries", href: "mailto:hello@tapline.services" },
-      { text: "hello@tapline.services", href: "mailto:hello@tapline.services" },
+      { text: "Privacy inquiries", href: "mailto:support@tapline.services" },
+      { text: "Service terms inquiries", href: "mailto:support@tapline.services" },
+      { text: "support@tapline.services", href: "mailto:support@tapline.services" },
       { text: "(415) 530-1293", href: "tel:+14155301293" },
     ],
   },

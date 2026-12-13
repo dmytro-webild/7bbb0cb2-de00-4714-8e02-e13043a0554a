@@ -56,7 +56,7 @@ export default function Layout() {
           brand="tapline.services"
           description="Tapline helps local service businesses nationwide across the United States answer customer inquiries, capture leads, and request appointments with AI receptionist solutions."
           subscribe={{
-            placeholder: "hello@tapline.services",
+            placeholder: "support@tapline.services",
             button: "Request a Demo"
           }}
           columns={[
@@ -144,15 +144,15 @@ export default function Layout() {
               links: [
                 {
                   text: "Privacy inquiries",
-                  href: "mailto:hello@tapline.services"
+                  href: "mailto:support@tapline.services"
                 },
                 {
                   text: "Service terms inquiries",
-                  href: "mailto:hello@tapline.services"
+                  href: "mailto:support@tapline.services"
                 },
                 {
-                  text: "hello@tapline.services",
-                  href: "mailto:hello@tapline.services"
+                  text: "support@tapline.services",
+                  href: "mailto:support@tapline.services"
                 },
                 {
                   text: "(415) 530-1293",
