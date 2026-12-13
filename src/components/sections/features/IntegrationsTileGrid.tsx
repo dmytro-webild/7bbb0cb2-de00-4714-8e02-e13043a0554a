@@ -18,7 +18,7 @@ const INDUSTRIES: Industry[] = [
   },
   {
     name: "HVAC & Plumbing",
-    description: "Emergency leaks, heating/AC repair, dispatch calls",
+    description: "Emergency leaks, heating/AC repair, service inquiry calls",
     icon: Wrench,
     tag: "Trade Services",
   },

@@ -23,7 +23,7 @@ export default function HomePage() {
         <HeroFluidDashboard
           tag="LIVE DEMO AVAILABLE • PROPOSED PILOT CAPABILITIES"
           title="Your next customer is calling. Make sure someone answers."
-          description="Busy service businesses lose leads when calls hit voicemail. Tapline’s AI receptionist answers inbound calls 24/7, handles common FAQs, and captures consented customer inquiries for staff review."
+          description="Busy service businesses lose leads when calls hit voicemail. Tapline’s AI receptionist answers inbound calls, handles common FAQs, and captures consented customer inquiries for staff review."
           primaryButton={{
             text: "Call the live demo",
             href: "tel:+16692794672",

@@ -20,14 +20,13 @@ const PLANS: Plan[] = [
     name: "Starter",
     price: "$199",
     period: "/month",
-    description: "Essential 24/7 inbound AI receptionist coverage for single-location local businesses.",
+    description: "Inbound answering, tailored basic FAQ, consented inquiry intake, human review, forwarding setup after test.",
     features: [
-      "Up to 300 call minutes / month",
-      "24/7 Inbound AI Call Answering",
-      "Business FAQ, Hours & Location info",
-      "Consented caller inquiry capture",
-      "Structured email lead summaries",
-      "Standard carrier phone line forwarding",
+      "Inbound answering",
+      "Tailored basic FAQ",
+      "Consented inquiry intake",
+      "Human review",
+      "Forwarding setup after test",
     ],
     ctaText: "Choose Starter Plan",
     ctaHref: "#contact",
@@ -38,15 +37,12 @@ const PLANS: Plan[] = [
     price: "$349",
     period: "/month",
     popular: true,
-    description: "Advanced call handling and appointment-request workflows for growing service providers.",
+    description: "Starter plus appointment-request flow, tailored intake questions, structured summaries, priority setup.",
     features: [
-      "Up to 800 call minutes / month",
-      "Everything in Starter plan",
-      "Appointment & callback timing capture",
-      "Service area & pricing guidance rules",
-      "Priority staff email lead alerts",
-      "Custom knowledge base training",
-      "Monthly call flow optimizations",
+      "Starter plus appointment-request flow",
+      "Tailored intake questions",
+      "Structured summaries",
+      "Priority setup",
     ],
     ctaText: "Choose Growth Plan",
     ctaHref: "#contact",
@@ -56,15 +52,12 @@ const PLANS: Plan[] = [
     name: "Pro",
     price: "$499",
     period: "/month",
-    description: "Full-service AI receptionist capacity for high-volume or multi-location teams.",
+    description: "Growth plus scoped multi-location and custom CRM/calendar integration options subject to implementation, dedicated onboarding.",
     features: [
-      "Up to 1,500 call minutes / month",
-      "Everything in Growth plan",
-      "Multi-location call handling",
-      "Custom CRM & calendar export formats",
-      "Dedicated account manager",
-      "Priority onboarding & setup",
-      "24/7 urgent call routing logic",
+      "Growth features included",
+      "Scoped multi-location options",
+      "Custom CRM/calendar integration options subject to implementation",
+      "Dedicated onboarding",
     ],
     ctaText: "Choose Pro Plan",
     ctaHref: "#contact",
@@ -84,6 +77,14 @@ export default function PricingFluidPlans({
   description = "Proposed monthly plans for local service businesses. Request a pilot demo to tailor a plan to your business—no upfront payment or credit card required.",
   className = "",
 }: PricingFluidPlansProps) {
+  const handleSelectPlan = (planName: string) => {
+    const el = document.getElementById("contact-message") as HTMLTextAreaElement | null;
+    if (el) {
+      el.value = `Selected plan: ${planName}. `;
+      el.focus();
+    }
+  };
+
   return (
     <section
       id="pricing"
@@ -123,7 +124,7 @@ export default function PricingFluidPlans({
                 {plan.popular && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent text-accent-foreground text-[10px] font-mono font-medium tracking-wider uppercase">
                     <Sparkles className="w-3 h-3" />
-                    <span>MOST POPULAR PILOT PLAN</span>
+                    <span>Recommended</span>
                   </div>
                 )}
 
@@ -150,6 +151,7 @@ export default function PricingFluidPlans({
 
                   <a
                     href={plan.ctaHref}
+                    onClick={() => handleSelectPlan(plan.name)}
                     className={`inline-flex h-11 w-full items-center justify-center px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium transition-all ${
                       plan.popular ? "btn-primary" : "btn-secondary"
                     }`}
@@ -178,7 +180,7 @@ export default function PricingFluidPlans({
           <div className="kit-card p-4 text-center text-[length:var(--text-small)] text-muted-foreground max-w-2xl mx-auto flex items-center justify-center gap-2">
             <ShieldCheck className="w-4 h-4 text-muted-foreground shrink-0" />
             <span>
-              All plans are proposed pilot tiers. No payment is collected online; custom pricing and call volumes can be tailored during your demo call.
+              All plans are proposed pilot tiers. Call usage allowances and any additional charges are agreed in writing before signup.
             </span>
           </div>
         </AppearOnScroll>

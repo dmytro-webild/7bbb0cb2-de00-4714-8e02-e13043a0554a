@@ -12,7 +12,7 @@ type FaqItem = {
 const FAQ_ITEMS: FaqItem[] = [
   {
     question: "What does the Tapline AI Receptionist do?",
-    answer: "Tapline provides an automated AI phone receptionist that answers inbound calls 24/7, responds to common business FAQs (hours, service areas, pricing structure), and records consented caller inquiry details for staff review.",
+    answer: "Tapline provides an automated AI phone receptionist that answers inbound calls, responds to common business FAQs (hours, service areas, pricing structure), and records consented caller inquiry details for staff review.",
   },
   {
     question: "Is the AI Receptionist fully automated for live customer dispatch?",
