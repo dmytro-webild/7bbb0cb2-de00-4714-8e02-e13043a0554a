@@ -1,6 +1,10 @@
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useKitMotion } from "@/components/kit/kitMotion";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionStyle } from "motion/react";
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+import TerminalNotch from "@/components/kit/TerminalNotch";
+
+const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type Link = { text: string; href: string };
 type Column = { title: string; links: Link[] };
@@ -16,119 +20,83 @@ type FooterSubscribeWordmarkProps = {
 };
 
 const DEFAULT_COLUMNS: Column[] = [
-  { title: "Product", links: [{ text: "Overview", href: "#" }, { text: "Insights", href: "#" }, { text: "Integrations", href: "#integrations" }, { text: "Pricing", href: "#pricing" }] },
-  { title: "Company", links: [{ text: "About", href: "#" }, { text: "Customers", href: "#testimonial" }, { text: "Careers", href: "#" }, { text: "Contact", href: "#contact" }] },
-  { title: "Resources", links: [{ text: "Guides", href: "#blog" }, { text: "Changelog", href: "#" }, { text: "Help center", href: "#faq" }, { text: "Status", href: "#" }] },
-  { title: "Legal", links: [{ text: "Privacy", href: "#" }, { text: "Terms", href: "#" }, { text: "Security", href: "#" }] },
+  { title: "Navigation", links: [{ text: "Process", href: "#process" }, { text: "Pilot Lab", href: "#pilot" }, { text: "Industries", href: "#industries" }, { text: "Pricing Plans", href: "#pricing" }] },
+  { title: "Services", links: [{ text: "AI Receptionist", href: "#pilot" }, { text: "Google NFC Cards", href: "#offers" }, { text: "Tapline Pro Dashboard", href: "https://tapline-pro.vercel.app" }, { text: "Website Hosting", href: "#offers" }] },
+  { title: "Support", links: [{ text: "FAQ", href: "#faq" }, { text: "Request Demo", href: "#contact" }, { text: "Email Support", href: "mailto:hello@tapline.services" }] },
 ];
 
 export default function FooterSubscribeWordmark({
-  brand = "Veyra",
-  description = "One calm view of your money, built for small teams.",
-  subscribe = { placeholder: "you@company.com", button: "Subscribe" },
+  brand = "Tapline",
+  description = "AI Receptionist pilot & local business tools for Saratoga, Los Gatos, and Campbell.",
   columns = DEFAULT_COLUMNS,
   socials = [
-    { text: "X / Twitter", href: "#" },
-    { text: "LinkedIn", href: "#" },
-    { text: "Dribbble", href: "#" },
+    { text: "Pro Dashboard", href: "https://tapline-pro.vercel.app" },
+    { text: "Email Support", href: "mailto:hello@tapline.services" },
   ],
-  copyright = "© 2026 Veyra. All rights reserved.",
-  className = "",
+  copyright = "© 2026 Tapline Services. All rights reserved.",
+  className,
 }: FooterSubscribeWordmarkProps) {
-  const reduce = useReducedMotion();
-  const { ease, base } = useKitMotion();
   const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const wordY = useTransform(scrollYProgress, [0, 1], ["30%", "22%"]);
-
-  const rise = (i: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 16 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "0px 0px -8% 0px" },
-    transition: { duration: base, ease, delay: i * 0.06 },
-  });
+  const y = useTransform(scrollYProgress, [0, 1], ["-35%", "0%"]);
 
   return (
-    <section ref={ref} aria-label="Footer" className={`relative overflow-hidden pt-[var(--section-space)] ${className}`}>
-      <div className="mx-auto w-[var(--container)]">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-16">
-          <motion.div {...rise(0)} className="max-w-[26rem]">
-            <a href="#" aria-label={brand} className="flex items-center gap-3 text-foreground">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-black">
-                <svg aria-hidden="true" viewBox="0 0 20 20" className="size-5 fill-current">
-                  <circle cx="10" cy="4.5" r="2" />
-                  <circle cx="10" cy="15.5" r="2" />
-                  <circle cx="4.5" cy="10" r="2" />
-                  <circle cx="15.5" cy="10" r="2" />
-                  <circle cx="10" cy="10" r="1.6" />
-                </svg>
+    <footer ref={ref} aria-label={`${brand} footer`} className={cn("relative z-[2] -mt-[1.25rem] text-deep-foreground lg:-mt-[2.5rem]", className)}>
+      <TerminalNotch top={{ from: 1, to: -1 }} className="overflow-hidden bg-deep">
+        <motion.div style={reduce ? undefined : ({ y } as MotionStyle)} className="mx-auto w-[var(--container)] pb-[clamp(1.5rem,3vw,2.5rem)] pt-[calc(var(--section-space)+2.5rem)]">
+          <div className="grid gap-[clamp(3rem,6vw,4rem)] lg:grid-cols-12 lg:gap-x-[var(--gap)]">
+            <div className="flex min-w-0 flex-col items-start gap-[clamp(1.5rem,3vw,2.5rem)] lg:col-span-4">
+              <a href="#" className="block max-w-full">
+                <span className="text-[length:var(--text-h3)] font-bold tracking-[-0.03em] text-white">
+                  {brand}
+                </span>
+              </a>
+              {description && <p className="max-w-[18rem] text-pretty text-[length:var(--text-small)] leading-[1.45] text-deep-foreground/70">{description}</p>}
+            </div>
+
+            {(columns.length > 0 || socials.length > 0) && (
+              <div className="grid min-w-0 grid-cols-2 gap-x-[var(--gap)] gap-y-[clamp(2.5rem,5vw,3rem)] sm:grid-cols-3 lg:col-span-8 lg:col-start-5 xl:col-span-7 xl:col-start-6">
+                {columns.map((column, i) => (
+                  <nav key={`${i}-${column.title}`} aria-label={column.title} className="min-w-0">
+                    <p className="font-mono text-[0.6875rem] font-semibold uppercase leading-none tracking-[var(--label-tracking)] text-white/50">{column.title}</p>
+                    <ul className="mt-[clamp(1.25rem,2.5vw,2rem)] flex flex-col gap-[0.6rem]">
+                      {column.links.map((link, j) => (
+                        <li key={`${j}-${link.text}`}>
+                          <a href={link.href} className="text-[length:var(--text-body)] leading-[1.3] text-deep-foreground/80 transition-colors duration-300 hover:text-accent">
+                            {link.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                ))}
+                {socials.length > 0 && (
+                  <nav aria-label="Links" className="col-span-2 min-w-0 sm:col-span-1">
+                    <p className="font-mono text-[0.6875rem] font-semibold uppercase leading-none tracking-[var(--label-tracking)] text-white/50 mb-[clamp(1.25rem,2.5vw,2rem)]">Direct Links</p>
+                    <ul className="flex flex-wrap gap-x-[1.25rem] gap-y-[0.75rem] sm:flex-col">
+                      {socials.map((social, i) => (
+                        <li key={`${i}-${social.text}`}>
+                          <a href={social.href} className="btn-link text-deep-foreground hover:text-accent">
+                            {social.text}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </nav>
+                )}
               </div>
-              <p className="text-[length:var(--text-h3)] font-medium leading-none tracking-[-0.03em]">{brand}</p>
-            </a>
-            {description && <p className="mt-5 text-balance text-[length:var(--text-body)] leading-[1.55] text-muted-foreground">{description}</p>}
-            <form onSubmit={(event) => event.preventDefault()} className="mt-6 flex h-11 w-full max-w-[22rem] overflow-hidden rounded-lg border border-border bg-card">
-              <input
-                type="email"
-                required
-                aria-label={subscribe.placeholder ?? "Email"}
-                placeholder={subscribe.placeholder}
-                className="min-w-0 flex-1 bg-transparent px-3 text-[length:var(--text-small)] text-foreground outline-none placeholder:text-muted-foreground"
-              />
-              <button type="submit" className="shrink-0 whitespace-nowrap bg-primary px-4 text-[length:var(--text-small)] font-medium text-primary-foreground transition-colors hover:bg-primary/90">
-                {subscribe.button}
-              </button>
-            </form>
-          </motion.div>
-
-          <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
-            {columns.map((column, i) => (
-              <motion.div key={`${column.title}-${i}`} {...rise(1 + i)}>
-                <p className="text-[length:var(--text-small)] text-muted-foreground">{column.title}</p>
-                <ul className="mt-4 flex flex-col gap-3">
-                  {column.links.map((link, j) => (
-                    <li key={`${link.text}-${j}`}>
-                      <a href={link.href} className="text-[length:var(--text-body)] text-foreground/90 transition-colors hover:text-foreground">
-                        {link.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </motion.div>
-            ))}
+            )}
           </div>
-        </div>
 
-        <motion.div
-          initial={reduce ? false : { scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: base, ease }}
-          className="mt-[clamp(3rem,6vw,5rem)] h-px origin-left bg-border"
-        />
-        <motion.div {...rise(2)} className="flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-[length:var(--text-small)] text-muted-foreground">{copyright}</p>
-          {socials.length > 0 && (
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {socials.map((social, i) => (
-                <li key={`${social.text}-${i}`}>
-                  <a href={social.href} className="whitespace-nowrap text-[length:var(--text-small)] text-muted-foreground transition-colors hover:text-foreground">
-                    {social.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
+          <div className="mt-[clamp(3.5rem,8vw,6rem)] flex flex-col gap-[0.5rem] sm:flex-row sm:items-end sm:justify-between sm:gap-[var(--gap)] border-t border-white/10 pt-6">
+            <p className="text-[length:var(--text-small)] leading-[1.6] text-deep-foreground/60">{copyright}</p>
+            <p className="text-[length:var(--text-small)] leading-[1.6] text-deep-foreground/60 sm:text-right">
+              Demonstration Pilot · Saratoga, Los Gatos, Campbell
+            </p>
+          </div>
         </motion.div>
-      </div>
-
-      <div aria-hidden="true" className="relative mt-[clamp(1rem,3vw,3rem)] flex h-[18vw] justify-center overflow-hidden">
-        <motion.p
-          style={reduce ? { y: "22%" } : { y: wordY }}
-          className="whitespace-nowrap text-[length:26vw] font-medium leading-[0.8] tracking-[-0.06em] text-foreground/[0.07] will-change-transform"
-        >
-          {brand}
-        </motion.p>
-      </div>
-    </section>
+      </TerminalNotch>
+    </footer>
   );
 }
