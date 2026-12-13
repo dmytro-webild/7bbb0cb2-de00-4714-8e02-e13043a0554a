@@ -47,7 +47,7 @@ const DEFAULT_ITEMS: Step[] = [
   },
   {
     title: "4. Request for human review",
-    description: "Summarizes the inquiry and alerts your staff so a team member can review all context before calling back.",
+    description: "A lead summary is intended for staff review; automated alerts are not yet enabled.",
     imageSrc: "https://img.b2bpic.net/free-photo/sales-assistant-planning-business-charts-digital-laptop-working-with-e-commerce-e-shopping-management-company-office-manager-using-statistics-develop-creative-project_482257-39076.jpg",
   },
   {

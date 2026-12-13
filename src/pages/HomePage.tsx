@@ -174,7 +174,9 @@ export default function HomePage() {
         data-webild-section="AiReceptionistPilot"
         data-webild-section-id="AiReceptionistPilot-1"
         data-section="ai-receptionist"
+        className="relative"
       >
+        <span id="pilot" className="absolute -top-24" />
         <AiReceptionistPilot />
       </div>
 
@@ -183,7 +185,9 @@ export default function HomePage() {
         data-webild-section="IntegrationsTileGrid"
         data-webild-section-id="IntegrationsTileGrid-1"
         data-section="industries"
+        className="relative"
       >
+        <span id="integrations" className="absolute -top-24" />
         <IntegrationsTileGrid />
       </div>
 
@@ -201,7 +205,10 @@ export default function HomePage() {
         data-webild-section="OtherServices"
         data-webild-section-id="OtherServices-1"
         data-section="other-services"
+        className="relative"
       >
+        <span id="offers" className="absolute -top-24" />
+        <span id="about" className="absolute -top-24" />
         <OtherServices />
       </div>
 
