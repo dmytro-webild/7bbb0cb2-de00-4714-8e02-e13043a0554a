@@ -10,45 +10,41 @@ export default function Layout() {
           brand="tapline.services"
           navItems={[
             {
-              name: "NFC Cards",
-              href: "#hero"
-            },
-            {
-              name: "How it works",
-              href: "#process"
-            },
-            {
-              name: "Card styles",
-              href: "#integrations"
-            },
-            {
-              name: "AI Pilot",
+              name: "AI Receptionist",
               href: "#ai-receptionist"
             },
             {
-              name: "About",
-              href: "#about"
+              name: "How It Works",
+              href: "#process"
             },
             {
               name: "Pricing",
               href: "#pricing"
             },
             {
+              name: "Industries",
+              href: "#industries"
+            },
+            {
+              name: "Other Services",
+              href: "#other-services"
+            },
+            {
               name: "Customer Dashboard",
               href: "https://tapline-pro.vercel.app"
             },
             {
-              name: "FAQ",
-              href: "#faq"
+              name: "Request a Demo",
+              href: "#contact"
             }
           ]}
           primaryButton={{
-            text: "Order NFC Card",
-            href: "#pricing"
+            text: "Request a Demo",
+            href: "#contact"
           }}
           secondaryButton={{
-            text: "Call (415) 530-1293",
-            href: "tel:4155301293"
+            text: "Customer Dashboard",
+            href: "https://tapline-pro.vercel.app"
           }}
         />
       </header>
@@ -58,93 +54,93 @@ export default function Layout() {
       <footer data-webild-section="Footer" data-section="footer">
         <FooterSubscribeWordmark
           brand="tapline.services"
-          description="Custom Google NFC review cards for local shops in Saratoga, Los Gatos, and Campbell. Make it easier for customers to leave honest Google reviews with instant tap cards, plus custom local web design."
+          description="Tapline helps local businesses answer customer inquiries, capture leads, and request appointments with AI receptionist solutions tailored to their business."
           subscribe={{
             placeholder: "hello@tapline.services",
-            button: "Order NFC Card"
+            button: "Request a Demo"
           }}
           columns={[
             {
               title: "Navigation",
               links: [
                 {
-                  text: "Google NFC Cards",
-                  href: "#hero"
-                },
-                {
-                  text: "How it works",
-                  href: "#process"
-                },
-                {
-                  text: "Card styles",
-                  href: "#integrations"
-                },
-                {
-                  text: "AI Receptionist Pilot",
+                  text: "AI Receptionist",
                   href: "#ai-receptionist"
                 },
                 {
-                  text: "About",
-                  href: "#about"
+                  text: "How It Works",
+                  href: "#process"
                 },
                 {
                   text: "Pricing",
                   href: "#pricing"
                 },
                 {
+                  text: "Industries",
+                  href: "#industries"
+                },
+                {
+                  text: "Other Services",
+                  href: "#other-services"
+                },
+                {
                   text: "Customer Dashboard",
                   href: "https://tapline-pro.vercel.app"
+                },
+                {
+                  text: "FAQ",
+                  href: "#faq"
                 }
               ]
             },
             {
-              title: "Products & Services",
+              title: "Proposed Plans",
               links: [
                 {
-                  text: "Google NFC Review Cards",
+                  text: "Starter Plan ($199/mo)",
                   href: "#pricing"
                 },
                 {
-                  text: "Tapline Pro Dashboard",
+                  text: "Growth Plan ($349/mo)",
+                  href: "#pricing"
+                },
+                {
+                  text: "Pro Plan ($499/mo)",
+                  href: "#pricing"
+                },
+                {
+                  text: "Request a Demo",
+                  href: "#contact"
+                },
+                {
+                  text: "Pilot Disclosure",
+                  href: "#ai-receptionist"
+                }
+              ]
+            },
+            {
+              title: "Secondary Offers",
+              links: [
+                {
+                  text: "Google NFC Card ($15)",
+                  href: "#other-services"
+                },
+                {
+                  text: "Tapline Pro ($9.99/mo)",
                   href: "https://tapline-pro.vercel.app"
                 },
                 {
-                  text: "AI Receptionist Pilot",
-                  href: "#ai-receptionist"
+                  text: "Website Hosting ($20/mo)",
+                  href: "#other-services"
                 },
                 {
-                  text: "NFC + Website Bundle",
-                  href: "#pricing"
-                },
-                {
-                  text: "Custom Local Web Design",
-                  href: "#contact"
-                }
-              ]
-            },
-            {
-              title: "Service Areas",
-              links: [
-                {
-                  text: "Saratoga, CA",
-                  href: "#contact"
-                },
-                {
-                  text: "Los Gatos, CA",
-                  href: "#contact"
-                },
-                {
-                  text: "Campbell, CA",
-                  href: "#contact"
-                },
-                {
-                  text: "Get in touch",
+                  text: "Contact Us",
                   href: "mailto:hello@tapline.services"
                 }
               ]
             },
             {
-              title: "Legal",
+              title: "Legal & Support",
               links: [
                 {
                   text: "Privacy inquiries",
@@ -155,8 +151,8 @@ export default function Layout() {
                   href: "mailto:hello@tapline.services"
                 },
                 {
-                  text: "FAQ",
-                  href: "#faq"
+                  text: "hello@tapline.services",
+                  href: "mailto:hello@tapline.services"
                 }
               ]
             }

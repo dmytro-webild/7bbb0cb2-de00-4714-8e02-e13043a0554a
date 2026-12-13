@@ -1,11 +1,12 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowRight, Plus, Sparkle } from "lucide-react";
-import { useKitMotion } from "@/components/kit/kitMotion";
-import MutedAccentTitle from "@/components/kit/MutedAccentTitle";
-import FluidPanel from "@/components/kit/FluidPanel";
+import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
+import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
 
-type FaqItem = { question: string; answer: string };
+const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+
+type FaqItem = { question?: string; title?: string; answer?: string; description?: string };
 
 type ContactCard = { title?: string; description?: string; button?: { text: string; href: string }; imageSrc?: string; imageAlt?: string };
 
@@ -21,150 +22,131 @@ type FaqStickyAccordionProps = {
 };
 
 const defaultItems: FaqItem[] = [
-  { question: "How long does setup take?", answer: "Most teams connect their bank and payment accounts in under ten minutes. Veyra imports the last twelve months so your reports are ready on day one." },
-  { question: "Which banks and tools do you support?", answer: "Over 2,000 banks through open banking, plus Stripe, PayPal, Wise, QuickBooks, Xero and Google Sheets. New connections ship every month." },
-  { question: "Is my financial data safe?", answer: "Data is encrypted in transit and at rest, stored in the EU, and access is read-only. We never move money without your approval." },
-  { question: "Can my accountant use Veyra too?", answer: "Yes. Invite them as a guest at no extra cost. They get clean monthly reports and can export everything they need." },
-  { question: "What does the AI assistant do?", answer: "It drafts invoice reminders, flags unusual spending and writes a short summary of each month. Nothing is sent until you approve it." },
-  { question: "Can I cancel at any time?", answer: "Plans are monthly and you can cancel in one click. Your data stays available to export for 90 days." },
+  { question: "What does the Tapline AI Receptionist do?", answer: "Tapline helps local businesses answer customer inquiries, capture lead details, and collect consented callback requests when your line is busy or after hours." },
+  { question: "Is the AI Receptionist fully automated for lead delivery and scheduling?", answer: "No. The AI receptionist is currently in pilot testing and demonstration only. It collects consented callback and appointment requests for human staff review, and does not automatically deliver leads, transfer calls, book calendars, or process live payments." },
+  { question: "Which industries are supported?", answer: "We specialize in local service businesses including home services, HVAC & plumbing, general contractors, auto repair, and salons & spas across Saratoga, Los Gatos, and Campbell." },
+  { question: "How do the proposed monthly plans work?", answer: "We offer three proposed pilot plans: Starter ($199/mo), Growth ($349/mo), and Pro ($499/mo). All plan buttons allow you to request a free demo to discuss your specific call volume and business needs with zero upfront checkout." },
+  { question: "Are Google NFC Review Cards and Website Services still available?", answer: "Yes! Tapline continues to offer verified Google NFC Review Cards ($15 one-time), Tapline Pro link analytics ($9.99/mo), and custom local website builds ($20/mo) as secondary services." },
 ];
 
 const defaultContact: ContactCard = {
-  title: "Still have questions?",
-  description: "Our team answers within one working day.",
-  button: { text: "Talk to us", href: "#" },
+  title: "Ready to test the AI Receptionist?",
+  description: "Request a pilot demo or email hello@tapline.services to discuss your business phone answering.",
+  button: { text: "Request a free demo", href: "#contact" },
 };
 
-const FaqStickyAccordion = ({
+export default function FaqStickyAccordion({
   label = "FAQ",
-  title = "Questions, answered before you ask.",
-  mutedTitle = "answered before you ask.",
-  description = "Everything teams ask us before they switch their finance to Veyra.",
+  title = "Questions about our AI receptionist.",
+  description = "Clear answers about automated inquiry answering, lead qualification, pilot testing, and secondary offers.",
   items = defaultItems,
   contactCard = defaultContact,
   ariaLabel,
-  className = "",
-}: FaqStickyAccordionProps) => {
-  const reduce = useReducedMotion() ?? false;
-  const kit = useKitMotion();
-  const [open, setOpen] = useState(0);
-  const rise = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 16 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "0px 0px -8% 0px" },
-    transition: { duration: kit.base, ease: kit.ease, delay },
-  });
+  className,
+}: FaqStickyAccordionProps) {
+  const uid = useId();
+  const reduce = useReducedMotion();
+  const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section aria-label={ariaLabel ?? title ?? "FAQ"} className={`relative py-[var(--section-space)] text-foreground ${className}`}>
-      <div className="mx-auto grid w-[var(--container)] gap-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:items-start lg:gap-12">
-        <div className="min-w-0 lg:sticky lg:top-28">
-          {label && (
-            <motion.div {...rise(0)} className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3 py-1.5 text-foreground/85">
-              <Sparkle size={12} fill="currentColor" aria-hidden="true" />
-              <p className="whitespace-nowrap text-[length:var(--text-small)]">{label}</p>
-            </motion.div>
-          )}
-          {title && <MutedAccentTitle as="h2" text={title} muted={mutedTitle} className="mt-5 max-w-[18ch] text-[length:var(--text-h1)]" />}
+    <section id="faq" aria-label={ariaLabel ?? title ?? "FAQ"} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
+      <div className="mx-auto grid w-[var(--container)] grid-cols-1 gap-x-[var(--gap)] gap-y-[clamp(2rem,5vw,3rem)] lg:grid-cols-12">
+        <div className="flex min-w-0 flex-col lg:sticky lg:top-[7.5rem] lg:col-span-5 lg:self-start">
+          {label && <p className="text-[length:var(--text-body-lg)] leading-[1.3] text-muted-foreground">{label}</p>}
+          <TerminalTitleSweep
+            text={title}
+            className={cn("max-w-[16em] text-balance text-[length:var(--text-h1)] leading-none tracking-[-0.05em] [overflow-wrap:anywhere]", label && "mt-[clamp(0.75rem,1.4vw,1.25rem)]")}
+          />
           {description && (
-            <motion.p {...rise(0.12)} className="mt-6 max-w-[28rem] text-balance text-[length:var(--text-body-lg)] leading-[1.55] text-muted-foreground">
-              {description}
-            </motion.p>
+            <p className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[40rem] text-pretty text-[length:var(--text-body)] leading-[1.45] tracking-[0.02em] text-muted-foreground [overflow-wrap:anywhere]">{description}</p>
           )}
-          {contactCard && (
+          {contactCard && (contactCard.title || contactCard.button) && (
             <motion.div
-              initial={reduce ? false : "hide"}
-              whileInView="show"
-              viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-              className="mt-8 hidden lg:block"
+              initial={reduce ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: 0.2 }}
+              className="relative mt-[clamp(2.5rem,5vw,4rem)] max-w-[26rem] rounded-[calc(var(--radius-card)*0.7)] bg-card p-[clamp(1.5rem,2.6vw,2rem)] text-card-foreground"
             >
-              <motion.div
-                variants={{ hide: { clipPath: "inset(48% 0% 48% 0% round 14px)" }, show: { clipPath: "inset(0% 0% 0% 0% round 14px)" } }}
-                transition={{ duration: 0.9, ease: kit.ease }}
-              >
-                <FluidPanel seed={110} imageSrc={contactCard.imageSrc} imageAlt={contactCard.imageAlt} className="flex aspect-[16/10] items-center justify-center rounded-[var(--radius-image)] p-4">
-                  <motion.div
-                    variants={{ hide: { opacity: 0, y: 24, scale: 0.96 }, show: { opacity: 1, y: 0, scale: 1 } }}
-                    transition={{ duration: kit.base, ease: kit.ease, delay: 0.5 }}
-                    className="w-full max-w-[20rem] rounded-[var(--radius)] border border-white/15 bg-black/30 p-4 text-white backdrop-blur-md"
-                  >
-                    {contactCard.title && <h3 className="text-[length:var(--text-h3)] font-medium tracking-[-0.02em]">{contactCard.title}</h3>}
-                    {contactCard.description && <p className="mt-2 text-balance text-[length:var(--text-small)] leading-[1.5] text-white/75">{contactCard.description}</p>}
-                    {contactCard.button && (
-                      <a href={contactCard.button.href} className="mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-white px-4 text-[length:var(--text-small)] font-medium text-black transition-opacity duration-300 hover:opacity-90">
-                        {contactCard.button.text}
-                        <ArrowRight size={14} aria-hidden="true" />
-                      </a>
-                    )}
-                  </motion.div>
-                </FluidPanel>
-              </motion.div>
+              <div aria-hidden="true" className="absolute bottom-[calc(100%-1px)] left-[16%] right-[16%] h-[0.75rem] bg-card [clip-path:polygon(0.75rem_0,calc(100%-0.75rem)_0,100%_100%,0_100%)]" />
+              <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-muted-foreground">Have Questions?</p>
+              {contactCard.title && (
+                <p className="mt-[0.75rem] text-balance text-[length:var(--text-body-lg)] leading-[1.3]">{contactCard.title}</p>
+              )}
+              {contactCard.description && (
+                <p className="mt-2 text-[length:var(--text-small)] text-muted-foreground">{contactCard.description}</p>
+              )}
+              {contactCard.button && (
+                <a href={contactCard.button.href} className="btn-primary mt-[clamp(1.25rem,2.4vw,1.75rem)] min-h-[3rem] w-full">
+                  <span className="btn-label">{contactCard.button.text}</span>
+                </a>
+              )}
             </motion.div>
           )}
         </div>
-
-        <motion.ul
-          initial={reduce ? false : "hide"}
-          whileInView="show"
-          viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-          className="kit-card min-w-0 px-5 py-2 lg:px-6"
-        >
-          {items.map((item, i) => {
-            const isOpen = open === i;
+        <ul className="min-w-0 lg:col-span-7 lg:col-start-6 xl:col-span-6 xl:col-start-7">
+          {items.map((item, index) => {
+            const isOpen = open === index;
+            const q = item.question || item.title || "";
+            const a = item.answer || item.description || "";
             return (
-              <li key={i} className="relative">
-                {i > 0 && (
-                  <motion.div
-                    aria-hidden="true"
-                    variants={{ hide: { scaleX: 0 }, show: { scaleX: 1 } }}
-                    transition={{ duration: 0.8, ease: kit.ease, delay: i * 0.05 }}
-                    className="absolute inset-x-0 top-0 h-px origin-left bg-border"
-                  />
-                )}
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpen(isOpen ? -1 : i)}
-                  className="flex w-full items-start gap-4 py-5 text-left"
-                >
-                  <p aria-hidden="true" className="w-6 shrink-0 pt-[0.15em] text-[length:var(--text-small)] tabular-nums text-muted-foreground">{String(i + 1).padStart(2, "0")}</p>
-                  <p className="min-w-0 flex-1 text-balance text-[length:var(--text-body-lg)] font-medium leading-[1.4] [overflow-wrap:anywhere]">{item.question}</p>
-                  <motion.div
-                    aria-hidden="true"
-                    animate={{ rotate: isOpen ? 45 : 0 }}
-                    transition={{ duration: kit.fast, ease: kit.ease }}
-                    className="grid size-7 shrink-0 place-items-center rounded-md border border-border text-foreground"
+              <motion.li
+                key={index}
+                initial={reduce ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: Math.min(index, 6) * 0.05 }}
+                className="relative"
+              >
+                <h3>
+                  <button
+                    type="button"
+                    id={`${uid}-q${index}`}
+                    aria-expanded={isOpen}
+                    aria-controls={`${uid}-a${index}`}
+                    onClick={() => setOpen(isOpen ? null : index)}
+                    className="flex w-full cursor-pointer items-center justify-between gap-[clamp(1rem,3vw,2.5rem)] py-[clamp(1.5rem,2.6vw,2.25rem)] text-left text-[length:var(--text-body-lg)] leading-[1.4] tracking-normal text-pretty outline-none [font-family:var(--font-body)] [overflow-wrap:anywhere] focus-visible:ring-2 focus-visible:ring-ring/40"
                   >
-                    <Plus size={14} />
-                  </motion.div>
-                </button>
+                    {q}
+                    <div
+                      aria-hidden="true"
+                      className={cn(
+                        "relative size-6 shrink-0 text-muted-foreground/60 transition-transform duration-300 ease-[cubic-bezier(0.19,1,0.22,1)]",
+                        isOpen && "rotate-45",
+                      )}
+                    >
+                      <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-current" />
+                      <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-current" />
+                    </div>
+                  </button>
+                </h3>
                 <AnimatePresence initial={false}>
                   {isOpen && (
                     <motion.div
-                      initial={reduce ? false : { height: 0, opacity: 0 }}
+                      id={`${uid}-a${index}`}
+                      role="region"
+                      aria-labelledby={`${uid}-q${index}`}
+                      initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
                       animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: kit.fast + 0.1, ease: kit.ease }}
+                      exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                      transition={{ duration: 0.35, ease: [0.19, 1, 0.22, 1] }}
                       className="overflow-hidden"
                     >
-                      <motion.p
-                        initial={reduce ? false : { y: 12 }}
-                        animate={{ y: 0 }}
-                        transition={{ duration: kit.base, ease: kit.ease }}
-                        className="pb-6 pl-10 pr-11 text-balance text-[length:var(--text-body)] leading-[1.55] text-muted-foreground"
-                      >
-                        {item.answer}
-                      </motion.p>
+                      <p className="max-w-[40em] pb-[clamp(1.5rem,2.6vw,2.25rem)] pr-[clamp(2rem,5vw,4rem)] text-pretty text-[length:var(--text-body)] leading-[1.45] text-muted-foreground [overflow-wrap:anywhere]">
+                        {a}
+                      </p>
                     </motion.div>
                   )}
                 </AnimatePresence>
-              </li>
+                <div
+                  aria-hidden="true"
+                  className="mx-[clamp(1rem,3vw,2.5rem)] h-px bg-[linear-gradient(90deg,transparent,color-mix(in_srgb,var(--accent)_75%,transparent),transparent)]"
+                />
+              </motion.li>
             );
           })}
-        </motion.ul>
+        </ul>
       </div>
     </section>
   );
-};
-
-export default FaqStickyAccordion;
+}
