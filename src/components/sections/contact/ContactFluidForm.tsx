@@ -1,4 +1,4 @@
-import { useId, useRef } from "react";
+import { useId, useRef, useState } from "react";
 import { CheckCircle2, AlertCircle, Send, Mail, Phone, PhoneCall, MapPin } from "lucide-react";
 import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
@@ -27,7 +27,35 @@ export default function ContactFluidForm({
 }: ContactFluidFormProps) {
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
-  const form = useSiteForm(() => formRef.current?.reset());
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    company: "",
+    phone: "",
+    message: "",
+  });
+  const form = useSiteForm(() => {
+    formRef.current?.reset();
+    setFormData({ name: "", email: "", company: "", phone: "", message: "" });
+  });
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const mailtoSubject = encodeURIComponent(
+    `Demo / Pilot Request from ${formData.name.trim() || "Visitor"}`
+  );
+  const mailtoBody = encodeURIComponent(
+    `Name: ${formData.name.trim() || "[Not provided]"}\n` +
+      `Email: ${formData.email.trim() || "[Not provided]"}\n` +
+      `Business Name & City: ${formData.company.trim() || "[Not provided]"}\n` +
+      `Phone: ${formData.phone.trim() || "[Not provided]"}\n\n` +
+      `Message / Call Needs:\n${formData.message.trim() || "[No additional details provided]"}`
+  );
+  const mailtoUrl = `mailto:support@tapline.services?subject=${mailtoSubject}&body=${mailtoBody}`;
 
   return (
     <section
@@ -102,8 +130,8 @@ export default function ContactFluidForm({
                       </div>
                       <div>
                         <span className="font-medium text-background block">Email Support</span>
-                        <a href="mailto:hello@tapline.services" className="text-accent hover:underline">
-                          hello@tapline.services
+                        <a href="mailto:support@tapline.services" className="text-accent hover:underline">
+                          support@tapline.services
                         </a>
                       </div>
                     </div>
@@ -143,6 +171,8 @@ export default function ContactFluidForm({
                       name="name"
                       type="text"
                       required
+                      value={formData.name}
+                      onChange={handleChange}
                       disabled={form.sent}
                       placeholder="Jane Smith"
                       className="kit-card h-11 w-full rounded-[var(--radius-button)] px-4 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60"
@@ -158,6 +188,8 @@ export default function ContactFluidForm({
                       name="email"
                       type="email"
                       required
+                      value={formData.email}
+                      onChange={handleChange}
                       disabled={form.sent}
                       placeholder=""
                       className="kit-card h-11 w-full rounded-[var(--radius-button)] px-4 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60"
@@ -174,6 +206,8 @@ export default function ContactFluidForm({
                       id={`${uid}-company`}
                       name="company"
                       type="text"
+                      value={formData.company}
+                      onChange={handleChange}
                       disabled={form.sent}
                       placeholder="Apex Plumbing"
                       className="kit-card h-11 w-full rounded-[var(--radius-button)] px-4 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60"
@@ -188,6 +222,8 @@ export default function ContactFluidForm({
                       id={`${uid}-phone`}
                       name="phone"
                       type="tel"
+                      value={formData.phone}
+                      onChange={handleChange}
                       disabled={form.sent}
                       placeholder=""
                       className="kit-card h-11 w-full rounded-[var(--radius-button)] px-4 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60"
@@ -203,6 +239,8 @@ export default function ContactFluidForm({
                     id="contact-message"
                     name="message"
                     rows={4}
+                    value={formData.message}
+                    onChange={handleChange}
                     disabled={form.sent}
                     placeholder="Tell us about your current call volume, missed calls, or requested pricing plan..."
                     className="kit-card min-h-[7rem] w-full resize-none rounded-[var(--radius-button)] px-4 py-3 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60"
@@ -218,28 +256,43 @@ export default function ContactFluidForm({
                 )}
 
                 {form.failed && (
-                  <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-[length:var(--text-small)] flex items-center justify-between gap-3">
+                  <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-[length:var(--text-small)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
                       <AlertCircle className="w-5 h-5 shrink-0" />
-                      <span>Submission failed. Please try again or email hello@tapline.services directly.</span>
+                      <span>Submission failed. Please try again or email support@tapline.services directly.</span>
                     </div>
                     <a
-                      href="mailto:hello@tapline.services"
-                      className="text-xs font-bold underline shrink-0 hover:opacity-80"
+                      href={mailtoUrl}
+                      className="btn-secondary text-xs py-1.5 px-3 rounded-md shrink-0 inline-flex items-center gap-1.5 font-medium"
                     >
-                      Email Direct
+                      <Mail className="w-3.5 h-3.5" />
+                      <span>Email support@tapline.services</span>
                     </a>
                   </div>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={form.sending || form.sent}
-                  className="btn-primary h-12 w-full rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
-                >
-                  <Send className="w-4 h-4" />
-                  <span>{form.sending ? "Sending Request..." : form.sent ? "Request Sent" : submitText}</span>
-                </button>
+                <div className="flex flex-col sm:flex-row gap-3 pt-2">
+                  <button
+                    type="submit"
+                    disabled={form.sending || form.sent}
+                    className="btn-primary h-12 flex-1 rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
+                  >
+                    <Send className="w-4 h-4" />
+                    <span>{form.sending ? "Sending Request..." : form.sent ? "Request Sent" : submitText}</span>
+                  </button>
+
+                  <a
+                    href={mailtoUrl}
+                    className="btn-secondary h-12 flex-1 rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium inline-flex items-center justify-center gap-2 text-center"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>Email your request</span>
+                  </a>
+                </div>
+
+                <p className="text-[11px] text-muted-foreground text-center">
+                  Clicking "Email your request" opens your email app with your filled name, email, business, phone, and message pre-populated for sending directly to support@tapline.services.
+                </p>
               </form>
             </AppearOnScroll>
           </div>
