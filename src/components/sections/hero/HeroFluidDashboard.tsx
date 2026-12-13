@@ -1,252 +1,223 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-import TerminalNotch from "@/components/kit/TerminalNotch";
-
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+import { Phone, ArrowRight, ShieldCheck, CheckCircle2, Volume2 } from "lucide-react";
+import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
+import AppearOnScroll from "@/components/animation/AppearOnScroll";
 
 type Button = { text: string; href: string };
-type Metric = { label: string; value: string; change?: string };
-type EventItem = { time: string; title: string; meta?: string };
-type ChartPoint = { label: string; value: number };
-type DashboardChart = ChartPoint[] | { title?: string; legend?: string[]; bars?: { label: string; value: number; target?: number }[] };
-
-type Dashboard = {
-  metric?: Metric;
-  events?: EventItem[];
-  chart?: DashboardChart;
-  [key: string]: unknown;
-};
 
 type HeroFluidDashboardProps = {
   tag?: string;
   title?: string;
-  mutedTitle?: string;
+  subheadline?: string;
   description?: string;
   primaryButton?: Button;
   secondaryButton?: Button;
-  variant?: "overview" | "board" | "chart";
-  dashboard?: Dashboard;
-  introDelay?: number;
   className?: string;
 };
 
-const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-const EXPO_OUT = [0.19, 1, 0.22, 1] as const;
-
-const useCentreOrigins = (ref: RefObject<HTMLElement | null>, key: string) => {
-  const [origins, setOrigins] = useState<string[]>([]);
-  useEffect(() => {
-    const box = ref.current;
-    if (!box) return;
-    const measure = () => {
-      const cx = box.offsetWidth / 2;
-      const cy = box.offsetHeight / 2;
-      const words = Array.from(box.querySelectorAll<HTMLElement>("[data-word]"));
-      setOrigins(words.map((word) => `${cx - word.offsetLeft}px ${cy - word.offsetTop}px`));
-    };
-    measure();
-    document.fonts?.ready?.then(measure);
-    const observer = new ResizeObserver(measure);
-    observer.observe(box);
-    return () => observer.disconnect();
-  }, [ref, key]);
-  return origins;
-};
-
-const OutWord = ({ index, total, progress, origin, reduce, children }: { index: number; total: number; progress: MotionValue<number>; origin?: string; reduce: boolean; children: ReactNode }) => {
-  const reverse = total - 1 - index;
-  const gap = total > 1 ? Math.min(0.08, 0.32 / (total - 1)) : 0;
-  const length = 1 - (total - 1) * gap;
-  const local = useTransform(progress, (v) => {
-    const t = clamp01((v - reverse * gap) / length);
-    return t * t;
-  });
-  const scale = useTransform(local, (t) => (reduce ? 1 : 1 + t));
-  const opacity = useTransform(local, (t) => 1 - t);
-  const filter = useTransform(local, (t) => (reduce ? "none" : `blur(${8 * t}px)`));
-  return (
-    <motion.div data-word className="inline-block whitespace-nowrap will-change-transform" style={{ scale, opacity, filter, transformOrigin: origin }}>
-      {children}
-    </motion.div>
-  );
-};
-
 export default function HeroFluidDashboard({
-  tag = "AI Receptionist Pilot · tapline.services",
-  title = "Miss fewer calls. Win more customers.",
-  description = "Tapline helps local businesses capture inquiries with an AI receptionist tailored to their business.",
-  primaryButton = { text: "Request a free demo", href: "#contact" },
-  secondaryButton = { text: "View call flow", href: "#process" },
-  dashboard = {
-    metric: { label: "Calls Handled (Pilot Demo)", value: "128", change: "+34% saved" },
-    events: [
-      { time: "09:42 AM", title: "HVAC Repair Inquiry", meta: "Address & Callback Captured" },
-      { time: "11:15 AM", title: "Automated FAQ Answered", meta: "Hours & Location Shared" },
-      { time: "02:08 PM", title: "Service Request Logged", meta: "Staff Review Queue" },
-    ],
-  },
-  introDelay = 0.4,
-  className,
+  tag = "LIVE DEMO AVAILABLE • PROPOSED PILOT CAPABILITIES",
+  title = "Your next customer is calling. Make sure someone answers.",
+  description = "Busy service businesses lose leads when calls hit voicemail. Tapline’s AI receptionist answers inbound calls 24/7, handles common FAQs, and captures consented customer inquiries for staff review.",
+  primaryButton = { text: "Call the live demo", href: "tel:+16692794672" },
+  secondaryButton = { text: "See plans", href: "#pricing" },
+  className = "",
 }: HeroFluidDashboardProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const chars = useRef<(HTMLDivElement | null)[]>([]);
-  const reduce = Boolean(useReducedMotion());
-  const heading = title.trim();
-  const titleWords = heading.split(/\s+/).filter(Boolean);
-  const hasButtons = Boolean(primaryButton || secondaryButton);
-
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end end"] });
-  const out = useTransform(scrollYProgress, [0, 0.32], [0, 1]);
-  const titleOrigins = useCentreOrigins(titleRef, heading);
-
-  useEffect(() => {
-    const list = chars.current.filter((el): el is HTMLDivElement => !!el);
-    if (!list.length || reduce) return;
-    const probe = list[0];
-    const prev = probe.style.color;
-    probe.style.color = "var(--accent)";
-    const accent = getComputedStyle(probe).color;
-    probe.style.color = prev;
-    const white = getComputedStyle(probe).color;
-    const stagger = Math.min(0.045, 1.2 / list.length);
-    const animations = list.map((el, i) =>
-      el.animate(
-        [
-          { opacity: 0, color: accent },
-          { opacity: 1, color: accent, offset: 0.4 },
-          { opacity: 1, color: white },
-        ],
-        { duration: 800, delay: (introDelay + 0.2 + i * stagger) * 1000, easing: "cubic-bezier(0.45, 0, 0.55, 1)", fill: "backwards" },
-      ),
-    );
-    return () => animations.forEach((animation) => animation.cancel());
-  }, [heading, introDelay, reduce]);
-
-  let charIndex = 0;
-
   return (
-    <section ref={sectionRef} data-scene aria-label="Hero" className={cn("relative z-[2] bg-background text-deep-foreground pt-20", className)}>
-      <TerminalNotch bottom={{}} className="-mb-[1.25rem] bg-deep lg:-mb-[2.5rem]">
-        <div className="relative min-h-[90svh] overflow-hidden px-[var(--gutter)] py-[clamp(4rem,10vh,8rem)] text-white">
-          <div className="mx-auto flex max-w-[56rem] flex-col items-center text-center">
-            {tag && (
-              <motion.div
-                initial={reduce ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, ease: EXPO_OUT, delay: introDelay }}
-                className="mb-[clamp(1rem,2vw,1.5rem)] flex items-center gap-[0.625rem]"
-              >
-                <div aria-hidden="true" className="size-[0.5rem] shrink-0 bg-accent" />
-                <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-white/80">
-                  {tag}
-                </p>
-              </motion.div>
-            )}
+    <section
+      id="hero"
+      aria-label="Hero"
+      className={`relative z-10 py-[var(--section-space)] overflow-hidden ${className}`}
+    >
+      <div className="mx-auto w-[var(--container)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          {/* Left Hero Copy */}
+          <div className="lg:col-span-7 flex flex-col items-start pt-6 lg:pt-10">
+            {/* Live Pilot Chip */}
+            <AppearOnScroll variant="fade" delay={0}>
+              <div className="kit-chip inline-flex items-center gap-2 px-3 py-1 rounded-full mb-6">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
+                </span>
+                <span className="text-[length:var(--text-label)] font-medium tracking-[var(--label-tracking)] uppercase">{tag}</span>
+              </div>
+            </AppearOnScroll>
 
-            <h1
-              ref={titleRef}
-              aria-label={heading}
-              className="relative max-w-[min(100%,14em)] text-[length:min(var(--text-display),11vw)] leading-[0.98] tracking-[-0.035em] text-balance"
-            >
-              {titleWords.map((word, w) => (
-                <div key={w} aria-hidden="true" className="inline">
-                  {w > 0 && " "}
-                  <OutWord index={w} total={titleWords.length} progress={out} origin={titleOrigins[w]} reduce={reduce}>
-                    {Array.from(word).map((char) => {
-                      const i = charIndex++;
-                      return (
-                        <div key={i} ref={(el) => void (chars.current[i] = el)} className="inline">
-                          {char}
-                        </div>
-                      );
-                    })}
-                  </OutWord>
-                </div>
-              ))}
-            </h1>
+            {/* Headline */}
+            <AppearOnScroll variant="fade" delay={0.08} className="w-full">
+              <TwoToneSweepTitle
+                tag="h1"
+                title={title}
+                className="text-[length:var(--text-display)] font-medium leading-[1.08] tracking-[var(--heading-tracking)] text-foreground mb-6"
+              />
+            </AppearOnScroll>
 
-            {description && (
-              <motion.p
-                initial={reduce ? false : { opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, ease: EXPO_OUT, delay: introDelay + 0.3 }}
-                className="mt-[clamp(1.25rem,2.5vw,2rem)] max-w-[36rem] text-pretty text-[length:var(--text-body-lg)] leading-[1.45] text-white/75"
-              >
+            {/* Description */}
+            <AppearOnScroll variant="fade" delay={0.16}>
+              <p className="text-[length:var(--text-body-lg)] leading-relaxed text-muted-foreground max-w-2xl mb-8">
                 {description}
-              </motion.p>
-            )}
+              </p>
+            </AppearOnScroll>
 
-            {hasButtons && (
-              <motion.div
-                initial={reduce ? false : { opacity: 0, y: 16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1, ease: EXPO_OUT, delay: introDelay + 0.5 }}
-                className="mt-[clamp(1.75rem,3vw,2.75rem)] flex w-full flex-col items-stretch justify-center gap-[0.75rem] sm:w-auto sm:flex-row"
-              >
-                {primaryButton && (
-                  <a href={primaryButton.href} className="btn-primary min-h-[3.25rem] px-[clamp(1.5rem,3vw,2.5rem)] tracking-[0.12375rem]">
-                    <span className="btn-label">{primaryButton.text}</span>
-                  </a>
-                )}
-                {secondaryButton && (
-                  <a href={secondaryButton.href} className="btn-secondary min-h-[3.25rem] bg-card px-[clamp(1.5rem,3vw,2.5rem)] tracking-[0.12375rem]">
-                    <span className="btn-label">{secondaryButton.text}</span>
-                  </a>
-                )}
-              </motion.div>
-            )}
+            {/* Call to Action Buttons */}
+            <AppearOnScroll variant="fade" delay={0.24} className="w-full sm:w-auto mb-8">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <a
+                  href={primaryButton.href}
+                  className="btn-primary h-12 px-6 rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium inline-flex items-center justify-center gap-2"
+                >
+                  <Phone className="w-4 h-4 animate-pulse" />
+                  <span>{primaryButton.text}</span>
+                  <span className="bg-foreground/15 px-2 py-0.5 rounded text-[11px] font-mono tracking-wider ml-1">
+                    (669) 279-4672
+                  </span>
+                </a>
+
+                <a
+                  href={secondaryButton.href}
+                  className="btn-secondary h-12 px-6 rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium inline-flex items-center justify-center gap-2"
+                >
+                  <span>{secondaryButton.text}</span>
+                  <ArrowRight className="w-4 h-4 text-muted-foreground" />
+                </a>
+              </div>
+            </AppearOnScroll>
+
+            {/* Feature Subtext */}
+            <AppearOnScroll variant="fade" delay={0.32} className="mb-8">
+              <div className="flex items-center gap-2 text-[length:var(--text-small)] text-muted-foreground font-normal">
+                <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
+                <span>Live demo phone line • No signup required • Direct automated answer</span>
+              </div>
+            </AppearOnScroll>
+
+            {/* Bottom 3 Highlights */}
+            <AppearOnScroll variant="fade" delay={0.4} className="w-full">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-foreground/10 w-full">
+                <div className="flex items-center gap-2.5 text-[length:var(--text-small)] text-foreground">
+                  <div className="p-1.5 rounded-md bg-accent/10 text-accent shrink-0">
+                    <Phone className="w-4 h-4" />
+                  </div>
+                  <span>24/7 Inbound Answering</span>
+                </div>
+                <div className="flex items-center gap-2.5 text-[length:var(--text-small)] text-foreground">
+                  <div className="p-1.5 rounded-md bg-accent/10 text-accent shrink-0">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
+                  <span>Consented Inquiry Capture</span>
+                </div>
+                <div className="flex items-center gap-2.5 text-[length:var(--text-small)] text-foreground">
+                  <div className="p-1.5 rounded-md bg-accent/10 text-accent shrink-0">
+                    <Volume2 className="w-4 h-4" />
+                  </div>
+                  <span>Automated FAQ Responses</span>
+                </div>
+              </div>
+            </AppearOnScroll>
+
           </div>
 
-          {/* Live Dashboard Preview Card */}
-          {dashboard && (
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.1, ease: EXPO_OUT, delay: introDelay + 0.7 }}
-              className="mx-auto mt-[clamp(3rem,6vw,5rem)] max-w-[48rem] overflow-hidden rounded-[var(--radius-card)] border border-white/15 bg-black/40 p-6 backdrop-blur-xl shadow-2xl"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-4">
-                <div className="flex items-center gap-3">
-                  <div className="size-3 rounded-full bg-emerald-400 animate-pulse" />
-                  <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-white/90">
-                    ILLUSTRATIVE CALL FLOW — DEMO ONLY
-                  </p>
-                </div>
-                {dashboard.metric && (
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-[length:var(--text-body)] font-medium text-white/60">{dashboard.metric.label}:</span>
-                    <span className="text-[length:var(--text-h3)] font-bold text-accent">{dashboard.metric.value}</span>
-                    {dashboard.metric.change && (
-                      <span className="rounded-full bg-emerald-500/20 px-2 py-0.5 font-mono text-[length:var(--text-label)] text-emerald-300">
-                        {dashboard.metric.change}
-                      </span>
-                    )}
+          {/* Right Demo Card Visual */}
+          <div className="lg:col-span-5">
+            <AppearOnScroll variant="fade" delay={0.15}>
+              <div className="kit-card p-6 sm:p-7 relative overflow-hidden">
+                
+                {/* Header */}
+                <div className="flex items-center justify-between pb-4 border-b border-foreground/10 mb-4">
+                  <div className="flex items-center gap-2">
+                    <span className="relative flex h-2 w-2">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                    </span>
+                    <span className="text-[length:var(--text-label)] font-mono tracking-[var(--label-tracking)] uppercase text-muted-foreground">
+                      ILLUSTRATIVE CALL FLOW — DEMO ONLY
+                    </span>
                   </div>
-                )}
-              </div>
+                  <span className="text-[11px] font-mono text-foreground/80 bg-foreground/5 px-2.5 py-1 rounded-md border border-foreground/10">
+                    (669) 279-4672
+                  </span>
+                </div>
 
-              {dashboard.events && (
-                <ul className="mt-4 flex flex-col gap-3">
-                  {dashboard.events.map((event, i) => (
-                    <li key={i} className="flex flex-col justify-between gap-1 rounded-lg border border-white/10 bg-white/5 p-3 sm:flex-row sm:items-center">
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono text-[length:var(--text-label)] text-white/50">{event.time}</span>
-                        <span className="text-[length:var(--text-small)] font-medium text-white/90">{event.title}</span>
-                      </div>
-                      {event.meta && (
-                        <span className="font-mono text-[length:var(--text-label)] uppercase text-accent/90">{event.meta}</span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </motion.div>
-          )}
+                {/* CSS Audio Waveform Visualizer */}
+                <div className="bg-foreground text-background rounded-xl p-3.5 mb-5 flex items-center justify-between shadow-inner">
+                  <div className="flex items-center gap-2 text-xs font-medium opacity-90">
+                    <Volume2 className="w-4 h-4 text-accent animate-pulse" />
+                    <span>Audio Stream • Live Waveform</span>
+                  </div>
+                  <div className="flex items-center gap-1 h-5">
+                    <span className="w-1 bg-accent rounded-full h-2 animate-[bounce_1s_infinite_100ms]"></span>
+                    <span className="w-1 bg-accent rounded-full h-4 animate-[bounce_1s_infinite_300ms]"></span>
+                    <span className="w-1 bg-accent/80 rounded-full h-3 animate-[bounce_1s_infinite_200ms]"></span>
+                    <span className="w-1 bg-accent rounded-full h-5 animate-[bounce_1s_infinite_400ms]"></span>
+                    <span className="w-1 bg-accent/70 rounded-full h-2.5 animate-[bounce_1s_infinite_150ms]"></span>
+                    <span className="w-1 bg-accent rounded-full h-4 animate-[bounce_1s_infinite_250ms]"></span>
+                    <span className="w-1 bg-accent/90 rounded-full h-3 animate-[bounce_1s_infinite_350ms]"></span>
+                  </div>
+                </div>
+
+                {/* Dialogue Conversation */}
+                <div className="space-y-3 mb-5 text-[length:var(--text-small)]">
+                  
+                  {/* Caller */}
+                  <div className="flex flex-col items-start max-w-[88%]">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mb-1 ml-1">
+                      Caller (Inbound)
+                    </span>
+                    <div className="bg-foreground/5 text-foreground rounded-2xl rounded-tl-xs px-3.5 py-2.5 border border-foreground/10">
+                      "Hi, I have a leaking pipe under my kitchen sink. Can someone come out today?"
+                    </div>
+                  </div>
+
+                  {/* AI Receptionist */}
+                  <div className="flex flex-col items-end ml-auto max-w-[88%]">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-accent mb-1 mr-1">
+                      Tapline AI Receptionist
+                    </span>
+                    <div className="bg-primary text-primary-foreground rounded-2xl rounded-tr-xs px-3.5 py-2.5 shadow-sm">
+                      "Hello! I can definitely help with that. Could I get your address and preferred arrival window so our plumbing technician can review your request?"
+                    </div>
+                  </div>
+
+                  {/* Caller */}
+                  <div className="flex flex-col items-start max-w-[88%]">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground mb-1 ml-1">
+                      Caller (Inbound)
+                    </span>
+                    <div className="bg-foreground/5 text-foreground rounded-2xl rounded-tl-xs px-3.5 py-2.5 border border-foreground/10">
+                      "Sure, 1420 Oak Street in Los Gatos. Anytime after 2 PM works."
+                    </div>
+                  </div>
+
+                  {/* AI Receptionist */}
+                  <div className="flex flex-col items-end ml-auto max-w-[88%]">
+                    <span className="text-[10px] font-mono uppercase tracking-wider text-accent mb-1 mr-1">
+                      Tapline AI Receptionist
+                    </span>
+                    <div className="bg-primary text-primary-foreground rounded-2xl rounded-tr-xs px-3.5 py-2.5 shadow-sm">
+                      "Got it! I’ve logged your request for 1420 Oak Street after 2 PM. Our staff will review and text you to confirm."
+                    </div>
+                  </div>
+
+                </div>
+
+                {/* Status Banner */}
+                <div className="bg-emerald-500/10 border border-emerald-500/20 rounded-xl p-3 flex items-center gap-2.5 text-emerald-600 dark:text-emerald-400 text-xs font-medium mb-3">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>Consented Inquiry Logged • Staff Alert Pending</span>
+                </div>
+
+                {/* Disclaimer */}
+                <p className="text-[11px] text-muted-foreground leading-relaxed text-center">
+                  Demo number (669) 279-4672 is assigned & user-tested. AI features are pilot-phase capabilities and do not replace professional human review or guarantee specific business outcomes.
+                </p>
+
+              </div>
+            </AppearOnScroll>
+          </div>
+
         </div>
-      </TerminalNotch>
+      </div>
     </section>
   );
 }

@@ -1,146 +1,170 @@
-import { motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Globe, Layers, Nfc } from "lucide-react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+import { Nfc, Layers, Globe, Check, ExternalLink } from "lucide-react";
+import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
+import AppearOnScroll from "@/components/animation/AppearOnScroll";
 
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+type ServiceOffer = {
+  id: string;
+  title: string;
+  price: string;
+  period: string;
+  badge: string;
+  description: string;
+  features: string[];
+  ctaText: string;
+  ctaHref: string;
+  isExternal?: boolean;
+  icon: typeof Nfc;
+};
+
+const OFFERS: ServiceOffer[] = [
+  {
+    id: "nfc-cards",
+    title: "Google NFC Review Cards",
+    price: "$15",
+    period: "one-time",
+    badge: "Hardware & Tap Cards",
+    description: "Custom printed tap cards for your checkout counter. Customers tap their smartphone to instantly open your Google review profile.",
+    features: [
+      "Custom printed business card with logo",
+      "Instant tap-to-review NFC chip",
+      "Printed QR code fallback included",
+      "No recurring monthly subscription fees",
+      "Add NFC card to website build for $15",
+    ],
+    ctaText: "Order NFC Review Card",
+    ctaHref: "#contact",
+    icon: Nfc,
+  },
+  {
+    id: "pro-dashboard",
+    title: "Tapline Pro Dashboard",
+    price: "$9.99",
+    period: "/month",
+    badge: "Link & Hardware Analytics",
+    description: "Dynamic NFC destination routing, multi-card management, and live tap analytics for local business owners.",
+    features: [
+      "Editable NFC target URLs & review links",
+      "Multi-location card management",
+      "Real-time tap analytics & link visit tracking",
+      "Testing phase pilot access",
+    ],
+    ctaText: "Open Client Dashboard",
+    ctaHref: "https://tapline-pro.vercel.app",
+    isExternal: true,
+    icon: Layers,
+  },
+  {
+    id: "website-design",
+    title: "Website Hosting & Design",
+    price: "$20",
+    period: "/month",
+    badge: "Founding Website Offer",
+    description: "Mobile-first website build for local service businesses with custom domain setup and Google Maps profile integration. First 3 builds free; then $20/mo, cancel anytime. Add an NFC card for $15 one-time.",
+    features: [
+      "First 3 builds free; then $20/mo, cancel anytime",
+      "Add an NFC card for $15 one-time ($15 + $20/mo bundle)",
+      "Mobile-optimized responsive design",
+      "High-speed hosting & custom domain included",
+      "Google Business & Maps integration",
+    ],
+    ctaText: "Get Website Offer",
+    ctaHref: "#contact",
+    icon: Globe,
+  },
+];
 
 type OtherServicesProps = {
   className?: string;
 };
 
-const pad = (value: number) => String(value).padStart(2, "0");
-
-export default function OtherServices({ className }: OtherServicesProps) {
-  const reduce = useReducedMotion();
-
-  const offers = [
-    {
-      icon: Nfc,
-      title: "Google NFC Review Cards",
-      badge: "Counter Hardware",
-      price: "$15",
-      period: "one-time",
-      description: "Custom printed tap cards for your checkout register. Customers tap their phone to instantly open your Google review link.",
-      features: [
-        "Custom printed logo card",
-        "Instant tap-to-review NFC chip",
-        "Printed QR code fallback",
-        "No monthly recurring fees"
-      ],
-      ctaText: "Order NFC Card",
-      ctaHref: "#contact"
-    },
-    {
-      icon: Layers,
-      title: "Tapline Pro Dashboard",
-      badge: "Link Analytics",
-      price: "$9.99",
-      period: "/month",
-      description: "Dynamic NFC destinations, multiple cards and location management with link-visit analytics.",
-      features: [
-        "Editable NFC target links",
-        "Multiple cards & locations",
-        "Link-visit analytics tracking",
-        "Testing phase pilot access"
-      ],
-      ctaText: "Open Dashboard",
-      ctaHref: "https://tapline-pro.vercel.app",
-      isExternal: true
-    },
-    {
-      icon: Globe,
-      title: "Website Hosting & Design",
-      badge: "Digital Presence",
-      price: "$20",
-      period: "/month",
-      description: "Mobile-first website build for local service businesses with custom domain setup and Google Maps profile integration. First 3 builds free; then $20/mo, cancel anytime. Add an NFC card for $15 one-time.",
-      features: [
-        "First 3 builds free; then $20/mo, cancel anytime",
-        "Add an NFC card for $15 one-time",
-        "Mobile-optimized web design",
-        "Hosting & custom domain included"
-      ],
-      ctaText: "Get Website Offer",
-      ctaHref: "#contact"
-    }
-  ];
-
+export default function OtherServices({ className = "" }: OtherServicesProps) {
   return (
-    <section id="offers" aria-label="Secondary Offers" className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <section
+      id="other-services"
+      aria-label="Secondary Offers & Local Services"
+      className={`py-[var(--section-space)] ${className}`}
+    >
+      <div id="offers" aria-hidden="true" className="sr-only" />
+      <div id="about" aria-hidden="true" className="sr-only" />
+
       <div className="mx-auto w-[var(--container)]">
-        <div className="mx-auto flex max-w-[58rem] flex-col items-center text-center">
-          <p className="text-[length:var(--text-body-lg)] leading-[1.3] text-muted-foreground">Secondary Offers · Tapline Services</p>
-          <TerminalTitleSweep
-            text="Google NFC cards & website hosting."
-            className="mt-[clamp(0.75rem,1.4vw,1.25rem)] max-w-[18em] text-balance text-[length:var(--text-h1)] leading-none tracking-[-0.05em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+        
+        {/* Header */}
+        <div className="flex flex-col items-start mb-12">
+          <div className="flex items-center gap-2 mb-3">
+            <div aria-hidden="true" className="h-1.5 w-3 rounded-full bg-accent" />
+            <p className="text-[length:var(--text-label)] tracking-[var(--label-tracking)] uppercase text-accent font-medium">
+              ADDITIONAL SERVICES & HARDWARE
+            </p>
+          </div>
+          <TwoToneSweepTitle
+            title="Google NFC Cards & Website Services"
+            className="text-[length:var(--text-h1)] leading-[1.08] tracking-[var(--heading-tracking)] font-medium mb-4"
           />
-          <p className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[40rem] text-pretty text-[length:var(--text-body)] leading-[1.4] tracking-[0.02em] text-muted-foreground">
-            In addition to our AI receptionist pilot, Tapline continues to support local merchants with counter NFC review cards, link analytics, and website hosting.
+          <p className="max-w-[36rem] text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed">
+            In addition to our AI receptionist pilot, Tapline supports local merchants with physical counter review cards, link management, and custom website hosting.
           </p>
         </div>
 
-        <div className="mt-[clamp(3rem,6vw,5rem)] grid grid-cols-1 gap-[var(--gap)] md:grid-cols-3">
-          {offers.map((offer, index) => {
+        {/* Offers Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {OFFERS.map((offer, idx) => {
             const Icon = offer.icon;
             return (
-              <motion.div
-                key={offer.title}
-                initial={reduce ? false : { opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: index * 0.08 }}
-                className="kit-card flex flex-col justify-between p-[clamp(1.5rem,2.6vw,2.25rem)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                      {pad(index + 1)}
-                    </p>
-                    <div className="grid size-9 place-items-center rounded-lg border border-border bg-secondary text-foreground">
-                      <Icon size={18} aria-hidden="true" />
+              <AppearOnScroll key={offer.id} variant="fade" delay={idx * 0.08} className="h-full">
+                <div className="kit-card flex h-full flex-col justify-between p-6 lg:p-8 group hover:border-foreground/20 transition-all">
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="p-2.5 rounded-xl bg-accent/10 text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-colors">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-[11px] font-mono text-muted-foreground bg-foreground/5 px-2.5 py-1 rounded-md border border-foreground/10">
+                        {offer.badge}
+                      </span>
                     </div>
+
+                    <h3 className="text-[length:var(--text-h3)] font-medium text-foreground mb-2">
+                      {offer.title}
+                    </h3>
+
+                    <div className="flex items-baseline gap-1 mb-3">
+                      <span className="text-[length:var(--text-h2)] font-medium text-foreground">
+                        {offer.price}
+                      </span>
+                      <span className="text-[length:var(--text-small)] font-mono text-muted-foreground">
+                        {offer.period}
+                      </span>
+                    </div>
+
+                    <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed mb-6">
+                      {offer.description}
+                    </p>
+
+                    <ul className="flex flex-col gap-2.5 pt-4 border-t border-foreground/10 mb-6">
+                      {offer.features.map((feature, fIdx) => (
+                        <li key={fIdx} className="flex items-start gap-2 text-[length:var(--text-small)] text-muted-foreground">
+                          <Check className="mt-0.5 size-4 shrink-0 text-accent" strokeWidth={1.5} />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <h3 className="mt-6 text-[length:var(--text-body-lg)] font-medium leading-[1.25] text-foreground">
-                    {offer.title}
-                  </h3>
-
-                  <div className="mt-3 flex items-baseline gap-1">
-                    <span className="text-[length:var(--text-h2)] font-bold text-foreground">{offer.price}</span>
-                    <span className="font-mono text-[length:var(--text-label)] uppercase text-muted-foreground">{offer.period}</span>
-                  </div>
-
-                  <p className="mt-3 text-[length:var(--text-small)] leading-[1.5] text-muted-foreground">
-                    {offer.description}
-                  </p>
-
-                  <ul className="mt-6 flex flex-col gap-2.5 border-t border-border/60 pt-4">
-                    {offer.features.map((feat, fIdx) => (
-                      <li key={fIdx} className="flex items-center gap-2 text-[length:var(--text-small)] text-foreground/80">
-                        <span className="size-1.5 rounded-full bg-accent shrink-0" aria-hidden="true" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-8 pt-4 border-t border-border/40">
                   <a
                     href={offer.ctaHref}
                     target={offer.isExternal ? "_blank" : undefined}
                     rel={offer.isExternal ? "noopener noreferrer" : undefined}
-                    className="btn-secondary w-full justify-between"
+                    className="btn-secondary h-11 w-full rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium inline-flex items-center justify-center gap-1.5"
                   >
-                    <span className="btn-label">{offer.ctaText}</span>
-                    <ArrowUpRight size={14} aria-hidden="true" />
+                    <span>{offer.ctaText}</span>
+                    {offer.isExternal && <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />}
                   </a>
                 </div>
-              </motion.div>
+              </AppearOnScroll>
             );
           })}
         </div>
+
       </div>
     </section>
   );

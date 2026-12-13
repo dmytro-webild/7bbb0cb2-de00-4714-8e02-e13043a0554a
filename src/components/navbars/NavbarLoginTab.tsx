@@ -1,7 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { Phone, ExternalLink } from "lucide-react";
 import useMenuDialog from "@/components/kit/useMenuDialog";
 import Media from "@/components/kit/Media";
 
@@ -19,54 +20,74 @@ type NavbarLoginTabProps = {
 };
 
 const DEFAULT_NAV: NavItem[] = [
-  { name: "Process", href: "#process" },
-  { name: "Pilot", href: "#pilot" },
+  { name: "AI Receptionist", href: "#ai-receptionist" },
+  { name: "How It Works", href: "#process" },
+  { name: "Pricing", href: "#pricing" },
   { name: "Industries", href: "#industries" },
-  { name: "Plans", href: "#pricing" },
-  { name: "Secondary Offers", href: "#offers" },
-  { name: "FAQ", href: "#faq" },
-  { name: "Contact", href: "#contact" },
+  { name: "Other Services", href: "#other-services" },
+  { name: "Customer Dashboard", href: "https://tapline-pro.vercel.app" },
+  { name: "Request a Demo", href: "#contact" },
 ];
 
 export default function NavbarLoginTab({
-  brand = "Tapline",
+  brand = "tapline.services",
   logoSrc,
   navItems = DEFAULT_NAV,
-  primaryButton = { text: "Request demo", href: "#contact" },
-  secondaryButton = { text: "Pro Dashboard", href: "https://tapline-pro.vercel.app" },
-  menuText = "Menu",
-  closeText = "Close",
+  primaryButton = { text: "Request a Demo", href: "#contact" },
+  secondaryButton = { text: "Customer Dashboard", href: "https://tapline-pro.vercel.app" },
+  menuText = "Open menu",
+  closeText = "Close menu",
 }: NavbarLoginTabProps) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const reduce = useReducedMotion();
-  const toggleRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const { scrollY } = useScroll();
 
   useMenuDialog(open, panelRef, () => setOpen(false));
 
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    setScrolled(latest > 20);
+  });
+
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 p-[var(--gutter)]">
-        <div className="mx-auto flex h-[3.25rem] w-[var(--container)] items-center justify-between rounded-[var(--radius-button)] border border-border bg-background/80 px-4 backdrop-blur-md">
-          <a href="#" className="flex items-center gap-3">
+      <header
+        data-section="navbar"
+        className={`fixed inset-x-0 top-0 z-50 h-16 transition-all duration-300 ${
+          scrolled || open
+            ? "border-b border-foreground/10 bg-background/80 backdrop-blur-md shadow-xs"
+            : "border-b border-transparent bg-transparent"
+        }`}
+      >
+        <div className="mx-auto flex h-full w-[var(--container)] items-center justify-between gap-4">
+          
+          {/* Brand Logo */}
+          <a href="#" className="flex min-w-0 shrink-0 items-center gap-2.5">
             {logoSrc ? (
-              <Media src={logoSrc} alt={brand} className="h-6 w-auto object-contain" />
+              <Media src={logoSrc} alt={brand} className="h-7 w-auto object-contain" />
             ) : (
-              <span className="font-sans text-[length:var(--text-body-lg)] font-bold tracking-[-0.03em] text-foreground">
-                {brand}
-              </span>
+              <div className="flex items-center gap-2">
+                <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-accent text-accent-foreground font-mono text-[11px] font-bold">
+                  AI
+                </div>
+                <span className="text-[length:var(--text-body-lg)] font-medium tracking-tight text-foreground">
+                  {brand}
+                </span>
+              </div>
             )}
           </a>
 
+          {/* Nav Items */}
           {navItems.length > 0 && (
-            <nav className="hidden items-center gap-3.5 min-[1500px]:flex">
+            <nav className="hidden items-center gap-5 min-[1200px]:flex">
               {navItems.map((item) => (
                 <a
                   key={item.name}
                   href={item.href}
                   target={item.href.startsWith("http") ? "_blank" : undefined}
                   rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="font-mono text-[12px] min-[1500px]:text-[13px] font-semibold uppercase tracking-[0.08em] text-muted-foreground transition-colors hover:text-foreground whitespace-nowrap"
+                  className="text-[length:var(--text-small)] font-medium text-foreground/80 hover:text-foreground transition-colors whitespace-nowrap"
                 >
                   {item.name}
                 </a>
@@ -74,78 +95,126 @@ export default function NavbarLoginTab({
             </nav>
           )}
 
-          <div className="flex items-center gap-3">
+          {/* Right Buttons */}
+          <div className="flex shrink-0 items-center gap-3">
+            
+            <a
+              href="tel:+16692794672"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-button)] bg-accent/10 border border-accent/20 text-accent text-[length:var(--text-small)] font-medium hover:bg-accent/20 transition-colors"
+            >
+              <Phone className="w-3.5 h-3.5" />
+              <span>(669) 279-4672</span>
+            </a>
+
             {secondaryButton && (
               <a
                 href={secondaryButton.href}
                 target={secondaryButton.href.startsWith("http") ? "_blank" : undefined}
                 rel={secondaryButton.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="btn-secondary hidden min-[1500px]:inline-flex whitespace-nowrap"
+                className="btn-secondary hidden h-10 px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)] min-[1200px]:inline-flex"
               >
-                <span className="btn-label">{secondaryButton.text}</span>
-              </a>
-            )}
-            {primaryButton && (
-              <a href={primaryButton.href} className="btn-primary hidden sm:inline-flex whitespace-nowrap">
-                <span className="btn-label">{primaryButton.text}</span>
+                <span>{secondaryButton.text}</span>
+                <ExternalLink className="w-3.5 h-3.5 text-muted-foreground ml-1" />
               </a>
             )}
 
+            {primaryButton && (
+              <a
+                href={primaryButton.href}
+                className="btn-primary hidden sm:inline-flex h-10 px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)]"
+              >
+                {primaryButton.text}
+              </a>
+            )}
+
+            {/* Mobile Hamburger Toggle */}
             <button
-              ref={toggleRef}
               type="button"
-              onClick={() => setOpen(!open)}
-              className="btn-secondary min-[1500px]:hidden flex items-center"
               aria-expanded={open}
-              aria-label="Toggle menu"
+              aria-label={open ? closeText : menuText}
+              onClick={() => setOpen(!open)}
+              className="btn-secondary relative flex size-10 items-center justify-center rounded-[var(--radius-button)] min-[1200px]:hidden cursor-pointer"
             >
-              <span className="btn-label">{open ? closeText : menuText}</span>
+              <div aria-hidden="true" className={`absolute h-0.5 w-4 bg-current transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-1"}`} />
+              <div aria-hidden="true" className={`absolute h-0.5 w-4 bg-current transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-1"}`} />
             </button>
           </div>
+
         </div>
       </header>
 
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {open && (
-          <motion.div
-            ref={panelRef}
-            initial={reduce ? false : { opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="fixed inset-x-[var(--gutter)] top-[calc(3.25rem+2*var(--gutter))] z-40 flex flex-col gap-3.5 rounded-[var(--radius-card)] border border-border bg-background/95 p-6 backdrop-blur-xl min-[1500px]:hidden max-h-[calc(100vh-5rem)] overflow-y-auto shadow-2xl"
-          >
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                target={item.href.startsWith("http") ? "_blank" : undefined}
-                rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                onClick={() => setOpen(false)}
-                className="font-mono text-[length:var(--text-body)] font-semibold uppercase tracking-[var(--label-tracking)] text-foreground hover:text-primary transition-colors py-1"
-              >
-                {item.name}
-              </a>
-            ))}
+          <>
+            <motion.div
+              key="overlay"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setOpen(false)}
+              className="fixed inset-0 z-40 bg-black/40 min-[1200px]:hidden backdrop-blur-xs"
+            />
+            <motion.div
+              key="panel"
+              ref={panelRef}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
+              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+              className="fixed inset-x-4 top-18 z-50 min-[1200px]:hidden"
+            >
+              <div className="kit-card p-5 flex flex-col gap-2 shadow-2xl">
+                {navItems.map((item) => (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    onClick={() => setOpen(false)}
+                    className="flex h-11 items-center justify-between border-b border-foreground/10 text-[length:var(--text-body)] font-medium text-foreground hover:text-accent transition-colors"
+                  >
+                    <span>{item.name}</span>
+                    {item.href.startsWith("http") && <ExternalLink className="w-3.5 h-3.5 text-muted-foreground" />}
+                  </a>
+                ))}
 
-            <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4">
-              {primaryButton && (
-                <a href={primaryButton.href} onClick={() => setOpen(false)} className="btn-primary w-full text-center justify-center">
-                  <span className="btn-label">{primaryButton.text}</span>
-                </a>
-              )}
-              {secondaryButton && (
-                <a
-                  href={secondaryButton.href}
-                  target={secondaryButton.href.startsWith("http") ? "_blank" : undefined}
-                  rel={secondaryButton.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  onClick={() => setOpen(false)}
-                  className="btn-secondary w-full text-center justify-center"
-                >
-                  <span className="btn-label">{secondaryButton.text}</span>
-                </a>
-              )}
-            </div>
-          </motion.div>
+                <div className="mt-3 flex flex-col gap-2 pt-2">
+                  <a
+                    href="tel:+16692794672"
+                    onClick={() => setOpen(false)}
+                    className="w-full py-3 px-4 rounded-[var(--radius-button)] bg-accent/10 border border-accent/20 text-accent font-medium text-[length:var(--text-small)] flex items-center justify-center gap-2"
+                  >
+                    <Phone className="w-4 h-4" />
+                    <span>Call Live Demo: (669) 279-4672</span>
+                  </a>
+
+                  {primaryButton && (
+                    <a
+                      href={primaryButton.href}
+                      onClick={() => setOpen(false)}
+                      className="btn-primary w-full h-11 rounded-[var(--radius-button)] text-[length:var(--text-small)]"
+                    >
+                      {primaryButton.text}
+                    </a>
+                  )}
+
+                  {secondaryButton && (
+                    <a
+                      href={secondaryButton.href}
+                      target={secondaryButton.href.startsWith("http") ? "_blank" : undefined}
+                      rel={secondaryButton.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                      onClick={() => setOpen(false)}
+                      className="btn-secondary w-full h-11 rounded-[var(--radius-button)] text-[length:var(--text-small)]"
+                    >
+                      <span>{secondaryButton.text}</span>
+                      <ExternalLink className="w-3.5 h-3.5 text-muted-foreground ml-1" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>

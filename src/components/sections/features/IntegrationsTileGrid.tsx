@@ -1,122 +1,147 @@
-import { motion, useReducedMotion } from "motion/react";
-import {
-  Building,
-  Car,
-  Heart,
-  Home,
-  Leaf,
-  Scissors,
-  Wrench,
-  Zap,
-  type LucideIcon,
-} from "lucide-react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+import { Home, Wrench, Building, Car, Scissors, Zap, Leaf, Shield } from "lucide-react";
+import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
+import AppearOnScroll from "@/components/animation/AppearOnScroll";
 
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+type Industry = {
+  name: string;
+  description: string;
+  icon: typeof Home;
+  tag: string;
+};
 
-type Integration = { name: string; category?: string; icon?: string };
+const INDUSTRIES: Industry[] = [
+  {
+    name: "Property Management",
+    description: "Leasing, Maintenance, Tenant inquiries",
+    icon: Building,
+    tag: "Real Estate & Leasing",
+  },
+  {
+    name: "HVAC & Plumbing",
+    description: "Emergency leaks, heating/AC repair, dispatch calls",
+    icon: Wrench,
+    tag: "Trade Services",
+  },
+  {
+    name: "Auto Repair & Towing",
+    description: "Mechanic quotes, oil changes, vehicle drop-offs",
+    icon: Car,
+    tag: "Automotive",
+  },
+  {
+    name: "Electricians & Lighting",
+    description: "Electrical outages, panel upgrades, quote requests",
+    icon: Zap,
+    tag: "Trade Services",
+  },
+  {
+    name: "Home Cleaning & Repair",
+    description: "Handyman bookings, maid service estimates, scheduling",
+    icon: Home,
+    tag: "Residential",
+  },
+  {
+    name: "Salons, Spas & Barbers",
+    description: "Appointment inquiries, pricing, operating hours",
+    icon: Scissors,
+    tag: "Personal Care",
+  },
+  {
+    name: "Landscaping & Tree Care",
+    description: "Lawn maintenance, tree trimming, seasonal quotes",
+    icon: Leaf,
+    tag: "Outdoor Services",
+  },
+  {
+    name: "Professional Contracting",
+    description: "Roofing, remodeling, painting project inquiries",
+    icon: Shield,
+    tag: "Construction",
+  },
+];
 
 type IntegrationsTileGridProps = {
   label?: string;
   title?: string;
-  mutedTitle?: string;
   description?: string;
-  button?: { text: string; href: string };
-  items?: Integration[];
   className?: string;
 };
 
-const ICONS: Record<string, LucideIcon> = {
-  home: Home,
-  wrench: Wrench,
-  building: Building,
-  car: Car,
-  scissors: Scissors,
-  zap: Zap,
-  leaf: Leaf,
-  heart: Heart,
-};
-
-const DEFAULT_ITEMS: Integration[] = [
-  { name: "Home Services", category: "Handyman, Cleaning, Repair", icon: "home" },
-  { name: "HVAC & Plumbing", category: "Heating, AC, Leaks", icon: "wrench" },
-  { name: "Contractors", category: "Roofing, Remodeling, Painting", icon: "building" },
-  { name: "Auto Repair", category: "Mechanics, Oil Change, Body", icon: "car" },
-  { name: "Salons & Spas", category: "Hair Salons, Barber, Nails", icon: "scissors" },
-  { name: "Electricians", category: "Electrical, Lighting, Panel", icon: "zap" },
-  { name: "Landscaping", category: "Lawn Care, Tree, Patio", icon: "leaf" },
-  { name: "Property Management", category: "Leasing, Maintenance, Tenant inquiries", icon: "building" },
-];
-
-const pad = (value: number) => String(value).padStart(2, "0");
-
 export default function IntegrationsTileGrid({
-  label = "Target Industries",
-  title = "AI receptionist built for your industry.",
-  description = "Tailored call workflows and pre-trained FAQ handling for key local service industries across Saratoga, Los Gatos, and Campbell.",
-  button = { text: "Request a free demo", href: "#contact" },
-  items = DEFAULT_ITEMS,
-  className,
+  label = "INDUSTRIES SERVED",
+  title = "AI Call Workflows Built for Your Industry",
+  description = "Tailored call flows, inquiry routing, and FAQ handling pre-configured for local service providers.",
+  className = "",
 }: IntegrationsTileGridProps) {
-  const reduce = useReducedMotion();
-
   return (
-    <section id="industries" aria-label={label || title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <section
+      id="industries"
+      aria-label="Target Industries"
+      className={`py-[var(--section-space)] ${className}`}
+    >
+      <div id="integrations" aria-hidden="true" className="sr-only" />
+
       <div className="mx-auto w-[var(--container)]">
-        <div className="mx-auto flex max-w-[58rem] flex-col items-center text-center">
-          {label && <p className="text-[length:var(--text-body-lg)] leading-[1.3] text-muted-foreground">{label}</p>}
-          <TerminalTitleSweep
-            text={title}
-            className="mt-[clamp(0.75rem,1.4vw,1.25rem)] max-w-[16em] text-balance text-[length:var(--text-h1)] leading-none tracking-[-0.05em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+        
+        {/* Header */}
+        <div className="flex flex-col items-start mb-12">
+          {label && (
+            <div className="flex items-center gap-2 mb-3">
+              <div aria-hidden="true" className="h-1.5 w-3 rounded-full bg-accent" />
+              <p className="text-[length:var(--text-label)] tracking-[var(--label-tracking)] uppercase text-accent font-medium">
+                {label}
+              </p>
+            </div>
+          )}
+          <TwoToneSweepTitle
+            title={title}
+            className="text-[length:var(--text-h1)] leading-[1.08] tracking-[var(--heading-tracking)] font-medium mb-4"
           />
           {description && (
-            <p className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[40rem] text-pretty text-[length:var(--text-body)] leading-[1.4] tracking-[0.02em] text-muted-foreground">{description}</p>
-          )}
-          {button && (
-            <div className="mt-6">
-              <a href={button.href} className="btn-primary">
-                <span className="btn-label">{button.text}</span>
-              </a>
-            </div>
+            <p className="max-w-[36rem] text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed">
+              {description}
+            </p>
           )}
         </div>
 
-        <ul className="mt-[clamp(3rem,6vw,5rem)] grid grid-cols-1 gap-[var(--gap)] sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((item, index) => {
-            const Icon = (item.icon && ICONS[item.icon]) || Home;
+        {/* Industry Cards Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {INDUSTRIES.map((item, idx) => {
+            const Icon = item.icon;
             return (
-              <motion.li
-                key={`${item.name}-${index}`}
-                initial={reduce ? false : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, ease: [0.19, 1, 0.22, 1], delay: index * 0.05 }}
-                className="kit-card flex flex-col justify-between p-[clamp(1.25rem,2.4vw,2rem)]"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                      {pad(index + 1)}
-                    </p>
-                    <div className="grid size-9 place-items-center rounded-lg border border-border bg-secondary text-foreground">
-                      <Icon size={18} aria-hidden="true" />
+              <AppearOnScroll key={item.name} variant="fade" delay={idx * 0.05} className="h-full">
+                <div className="kit-card flex h-full flex-col justify-between p-6 group hover:border-foreground/20 transition-all">
+                  <div>
+                    <div className="flex items-center justify-between mb-4">
+                      <div className="p-2.5 rounded-xl bg-accent/10 text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-colors">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="text-[length:var(--text-small)] font-mono text-muted-foreground font-medium">
+                        0{idx + 1}
+                      </span>
                     </div>
-                  </div>
-                  <h3 className="mt-6 text-[length:var(--text-body-lg)] font-medium leading-[1.25] text-foreground">
-                    {item.name}
-                  </h3>
-                  {item.category && (
-                    <p className="mt-2 text-[length:var(--text-small)] leading-[1.45] text-muted-foreground">
-                      {item.category}
+
+                    <h3 className="text-[length:var(--text-h3)] font-medium text-foreground mb-1.5">
+                      {item.name}
+                    </h3>
+
+                    <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed mb-4">
+                      {item.description}
                     </p>
-                  )}
+                  </div>
+
+                  <div className="pt-3 border-t border-foreground/10 flex items-center justify-between text-[length:var(--text-small)] font-normal text-muted-foreground">
+                    <span>{item.tag}</span>
+                    <span className="text-accent font-medium group-hover:underline">
+                      View workflow &rarr;
+                    </span>
+                  </div>
                 </div>
-              </motion.li>
+              </AppearOnScroll>
             );
           })}
-        </ul>
+        </div>
+
       </div>
     </section>
   );

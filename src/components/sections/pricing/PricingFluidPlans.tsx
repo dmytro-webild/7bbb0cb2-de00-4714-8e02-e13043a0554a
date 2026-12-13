@@ -1,174 +1,188 @@
-import { motion, useReducedMotion } from "motion/react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
-
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+import { Check, Sparkles, ShieldCheck } from "lucide-react";
+import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
+import AppearOnScroll from "@/components/animation/AppearOnScroll";
 
 type Plan = {
+  id: string;
   name: string;
   price: string;
-  period?: string;
-  description?: string;
-  note?: string;
-  features?: string[];
-  button?: { text: string; href: string };
-  imageSrc?: string;
-  imageAlt?: string;
+  period: string;
+  popular?: boolean;
+  description: string;
+  features: string[];
+  ctaText: string;
+  ctaHref: string;
 };
+
+const PLANS: Plan[] = [
+  {
+    id: "starter",
+    name: "Starter",
+    price: "$199",
+    period: "/month",
+    description: "Essential 24/7 inbound AI receptionist coverage for single-location local businesses.",
+    features: [
+      "Up to 300 call minutes / month",
+      "24/7 Inbound AI Call Answering",
+      "Business FAQ, Hours & Location info",
+      "Consented caller inquiry capture",
+      "Structured email lead summaries",
+      "Standard carrier phone line forwarding",
+    ],
+    ctaText: "Choose Starter Plan",
+    ctaHref: "#contact",
+  },
+  {
+    id: "growth",
+    name: "Growth",
+    price: "$349",
+    period: "/month",
+    popular: true,
+    description: "Advanced call handling and appointment-request workflows for growing service providers.",
+    features: [
+      "Up to 800 call minutes / month",
+      "Everything in Starter plan",
+      "Appointment & callback timing capture",
+      "Service area & pricing guidance rules",
+      "Priority staff email lead alerts",
+      "Custom knowledge base training",
+      "Monthly call flow optimizations",
+    ],
+    ctaText: "Choose Growth Plan",
+    ctaHref: "#contact",
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    price: "$499",
+    period: "/month",
+    description: "Full-service AI receptionist capacity for high-volume or multi-location teams.",
+    features: [
+      "Up to 1,500 call minutes / month",
+      "Everything in Growth plan",
+      "Multi-location call handling",
+      "Custom CRM & calendar export formats",
+      "Dedicated account manager",
+      "Priority onboarding & setup",
+      "24/7 urgent call routing logic",
+    ],
+    ctaText: "Choose Pro Plan",
+    ctaHref: "#contact",
+  },
+];
 
 type PricingFluidPlansProps = {
   label?: string;
   title?: string;
-  mutedTitle?: string;
   description?: string;
-  button?: { text: string; href: string };
-  items?: Plan[];
   className?: string;
 };
 
-const DEFAULT_ITEMS: Plan[] = [
-  {
-    name: "Starter",
-    price: "$199",
-    period: "/month",
-    description: "AI receptionist for common questions and inquiry capture.",
-    features: [
-      "AI receptionist for common questions",
-      "Basic call flow & inquiry capture",
-      "After-hours call answering",
-      "Web dashboard inquiry log",
-      "Human review workflow"
-    ],
-    button: { text: "Request a demo", href: "#contact" },
-  },
-  {
-    name: "Growth",
-    price: "$349",
-    period: "/month",
-    description: "Add appointment-request workflows and lead summaries.",
-    features: [
-      "Everything in Starter",
-      "Appointment-request workflows",
-      "Detailed lead qualification summaries",
-      "Custom service catalog & FAQ training",
-      "Priority callback request routing"
-    ],
-    button: { text: "Request a demo", href: "#contact" },
-  },
-  {
-    name: "Pro",
-    price: "$499",
-    period: "/month",
-    description: "Add consented follow-up workflows and customized integrations.",
-    features: [
-      "Everything in Growth",
-      "Consented follow-up workflows",
-      "Customized CRM & calendar integrations",
-      "Multi-location call handling",
-      "Dedicated pilot onboarding & support"
-    ],
-    button: { text: "Discuss plan", href: "#contact" },
-  },
-];
-
-const pad = (value: number) => String(value).padStart(2, "0");
-
 export default function PricingFluidPlans({
-  label = "Proposed Monthly Plans",
-  title = "Simple, transparent AI receptionist plans.",
-  description = "Proposed monthly plans, subject to pilot scope and availability. Request a demo or discuss a plan to fit your business — no checkout required.",
-  button,
-  items = DEFAULT_ITEMS,
-  className,
+  label = "PROPOSED PILOT PRICING",
+  title = "Simple, Transparent AI Receptionist Plans",
+  description = "Proposed monthly plans for local service businesses. Request a pilot demo to tailor a plan to your business—no upfront payment or credit card required.",
+  className = "",
 }: PricingFluidPlansProps) {
-  const reduce = useReducedMotion();
-  const count = items.length;
-  const cols = count === 1 ? "lg:mx-auto lg:max-w-[36rem]" : count === 2 ? "lg:grid-cols-2" : count === 3 ? "lg:grid-cols-3" : "lg:grid-cols-2 xl:grid-cols-4";
-
   return (
-    <section id="pricing" aria-label={label || title} className={cn("relative py-[var(--section-space)] text-foreground", className)}>
+    <section
+      id="pricing"
+      aria-label="Pricing Plans"
+      className={`py-[var(--section-space)] ${className}`}
+    >
       <div className="mx-auto w-[var(--container)]">
-        <div className="mx-auto flex max-w-[58rem] flex-col items-center text-center">
-          {label && <p className="text-[length:var(--text-body-lg)] leading-[1.3] text-muted-foreground">{label}</p>}
-          <TerminalTitleSweep
-            text={title}
-            className="mt-[clamp(0.75rem,1.4vw,1.25rem)] max-w-[16em] text-balance text-[length:var(--text-h1)] leading-none tracking-[-0.05em] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] [overflow-wrap:anywhere]"
+        
+        {/* Header */}
+        <div className="flex flex-col items-center text-center mb-12">
+          {label && (
+            <div className="flex items-center gap-2 mb-3">
+              <div aria-hidden="true" className="h-1.5 w-3 rounded-full bg-accent" />
+              <p className="text-[length:var(--text-label)] tracking-[var(--label-tracking)] uppercase text-accent font-medium">{label}</p>
+            </div>
+          )}
+          <TwoToneSweepTitle
+            title={title}
+            className="text-[length:var(--text-h1)] leading-[1.08] tracking-[var(--heading-tracking)] font-medium mb-4"
           />
           {description && (
-            <p className="mt-[clamp(1.25rem,2.4vw,2rem)] max-w-[40rem] text-pretty text-[length:var(--text-body)] leading-[1.4] tracking-[0.02em] text-muted-foreground">{description}</p>
-          )}
-          {button && (
-            <div className="mt-6">
-              <a href={button.href} className="btn-primary">
-                <span className="btn-label">{button.text}</span>
-              </a>
-            </div>
+            <p className="max-w-[34rem] text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed">
+              {description}
+            </p>
           )}
         </div>
 
-        <ul className={cn("mt-[clamp(3rem,6vw,5rem)] grid gap-[var(--gap)]", cols)}>
-          {items.map((plan, index) => (
-            <motion.li
-              key={`${index}-${plan.name}`}
-              initial={reduce ? false : { opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, ease: [0.19, 1, 0.22, 1], delay: index * 0.1 }}
-              className="min-w-0"
-            >
-              <article className="kit-card @container flex h-full flex-col p-[clamp(1.5rem,2.8vw,2.5rem)]">
-                <div className="font-mono text-[length:var(--text-label)] uppercase leading-[1.3] tracking-[var(--label-tracking)] text-muted-foreground">
-                  <p aria-hidden="true" className="inline">{pad(index + 1)}</p>{" "}<p className="inline">{plan.name}</p>
-                </div>
-
-                {plan.price && (
-                  <div className="mt-[clamp(1.25rem,2vw,1.75rem)] flex min-w-0 flex-col gap-1">
-                    <p className="text-[length:var(--text-h1)] font-medium leading-none tracking-[var(--heading-tracking)] tabular-nums [font-family:var(--font-heading)]">
-                      {plan.price}
-                    </p>
-                    {plan.period && (
-                      <p className="font-mono text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] text-muted-foreground">
-                        {plan.period}
-                      </p>
-                    )}
+        {/* Pricing Cards Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch mb-8">
+          {PLANS.map((plan, i) => (
+            <AppearOnScroll key={plan.id} variant="fade" delay={i * 0.08} className="h-full">
+              <div
+                className={`kit-card relative flex h-full flex-col justify-between p-6 lg:p-8 ${
+                  plan.popular ? "border-2 border-accent/60 shadow-lg" : ""
+                }`}
+              >
+                {plan.popular && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent text-accent-foreground text-[10px] font-mono font-medium tracking-wider uppercase">
+                    <Sparkles className="w-3 h-3" />
+                    <span>MOST POPULAR PILOT PLAN</span>
                   </div>
                 )}
 
-                {plan.description && (
-                  <p className="mt-[clamp(1rem,1.6vw,1.5rem)] text-[length:var(--text-body)] leading-[1.45] text-muted-foreground">
+                <div>
+                  <div className="flex items-center justify-between mb-4 pt-1">
+                    <h3 className="text-[length:var(--text-h3)] font-medium text-foreground">{plan.name}</h3>
+                    <span className="text-[11px] font-mono text-muted-foreground uppercase">
+                      Pilot Tier
+                    </span>
+                  </div>
+
+                  <div className="flex items-baseline gap-1 mb-3">
+                    <span className="text-[length:var(--text-h1)] font-medium leading-none text-foreground">
+                      {plan.price}
+                    </span>
+                    <span className="text-[length:var(--text-small)] text-muted-foreground font-normal">
+                      {plan.period}
+                    </span>
+                  </div>
+
+                  <p className="text-[length:var(--text-body)] text-muted-foreground leading-relaxed mb-6">
                     {plan.description}
                   </p>
-                )}
 
-                {plan.features && plan.features.length > 0 && (
-                  <ul className="mt-[clamp(1.5rem,2.4vw,2.25rem)] flex flex-col gap-3 border-t border-border/60 pt-5">
-                    {plan.features.map((feature, featureIndex) => (
-                      <li key={`${featureIndex}-${feature}`} className="flex items-baseline gap-3">
-                        <div aria-hidden="true" className="size-[0.5rem] shrink-0 translate-y-[-0.1em] rounded-full bg-accent" />
-                        <p className="min-w-0 text-[length:var(--text-small)] leading-[1.45] text-foreground/90">{feature}</p>
+                  <a
+                    href={plan.ctaHref}
+                    className={`inline-flex h-11 w-full items-center justify-center px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium transition-all ${
+                      plan.popular ? "btn-primary" : "btn-secondary"
+                    }`}
+                  >
+                    {plan.ctaText}
+                  </a>
+
+                  <div aria-hidden="true" className="my-6 h-px w-full bg-foreground/10" />
+
+                  <ul className="flex flex-col gap-3">
+                    {plan.features.map((feature, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5">
+                        <Check className="mt-1 size-4 shrink-0 text-accent" strokeWidth={1.5} />
+                        <p className="text-[length:var(--text-body)] text-muted-foreground">{feature}</p>
                       </li>
                     ))}
                   </ul>
-                )}
-
-                {plan.button && (
-                  <div className="mt-auto pt-[clamp(1.75rem,2.4vw,2.25rem)]">
-                    <a href={plan.button.href} className="btn-primary w-full min-h-[3.25rem]">
-                      <span className="btn-label">{plan.button.text}</span>
-                    </a>
-                  </div>
-                )}
-
-                {plan.note && (
-                  <p className="mt-3 text-[length:var(--text-small)] font-medium text-amber-400 text-center">
-                    {plan.note}
-                  </p>
-                )}
-              </article>
-            </motion.li>
+                </div>
+              </div>
+            </AppearOnScroll>
           ))}
-        </ul>
+        </div>
+
+        {/* Footer Note */}
+        <AppearOnScroll variant="fade" delay={0.3}>
+          <div className="kit-card p-4 text-center text-[length:var(--text-small)] text-muted-foreground max-w-2xl mx-auto flex items-center justify-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-muted-foreground shrink-0" />
+            <span>
+              All plans are proposed pilot tiers. No payment is collected online; custom pricing and call volumes can be tailored during your demo call.
+            </span>
+          </div>
+        </AppearOnScroll>
+
       </div>
     </section>
   );

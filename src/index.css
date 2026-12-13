@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400;600&family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&display=swap");
 @import "tailwindcss";
 @import "./styles/animations.css";
 @import "./styles/masks.css";
@@ -7,17 +7,16 @@
   --breakpoint-lg: 55rem;
 }
 
-/* webild:theme-ai */
 :root {
-  --primary-cta: #38bdf8;
-  --primary-cta-text: #050b14;
-  --secondary-cta: #131b2e;
-  --secondary-cta-text: #f0f6fe;
+  --primary-cta: #2563eb;
+  --primary-cta-text: #ffffff;
+  --secondary-cta: #f1f5f9;
+  --secondary-cta-text: #0f172a;
   --background-accent: #2563eb;
 
-  --background: #080b11;
-  --foreground: #f0f4fc;
-  --card: #101623;
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --card: #ffffff;
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -25,53 +24,56 @@
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #162032;
-  --muted-foreground: #8fa0be;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
   --accent: var(--primary-cta);
-  --accent-foreground: #050b14;
-  --deep: #050811;
-  --deep-foreground: #f0f4fc;
-  --destructive: #f87171;
-  --destructive-foreground: #0c0c0e;
-  --border: #1d283a;
-  --input: #151d2e;
+  --accent-foreground: #ffffff;
+  --deep: #0f172a;
+  --deep-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e2e8f0;
+  --input: #ffffff;
   --ring: var(--primary-cta);
 
-  --font-heading: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-body: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-label: "Geist Mono", ui-monospace, Menlo, monospace;
-  --heading-weight: 400;
-  --heading-tracking: -0.04em;
-  --heading-leading: 1;
-  --text-display: clamp(3.625rem, 3.06rem + 2.32vw, 5.25rem);
-  --text-h1: clamp(2.5rem, 1.8rem + 2.857vw, 4.375rem);
-  --text-h2: clamp(1.875rem, 1.457rem + 1.714vw, 3rem);
-  --text-h3: clamp(1.5rem, 1.256rem + 1vw, 2.156rem);
-  --text-body-lg: clamp(1.125rem, 1.009rem + 0.476vw, 1.4375rem);
-  --text-body: clamp(1rem, 0.953rem + 0.19vw, 1.125rem);
-  --text-small: clamp(0.875rem, 0.851rem + 0.095vw, 0.9375rem);
-  --text-label: 0.8125rem;
-  --label-tracking: 0.18em;
+  --strand-tint: #3b82f6;
+
+  --font-heading: "Onest", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Onest", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-label: "Onest", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-accent: "Onest", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --heading-weight: 500;
+  --heading-tracking: -0.035em;
+  --heading-leading: 1.08;
+  --text-display: clamp(2.875rem, 2.5rem + 1.6vw, 3.875rem);
+  --text-h1: clamp(2.45rem, 2.24rem + 0.98vw, 3.25rem);
+  --text-h2: clamp(1.75rem, 1.65rem + 0.45vw, 2.25rem);
+  --text-h3: clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem);
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+  --label-tracking: 0.06em;
   --label-case: uppercase;
 
-  --gutter: clamp(1.25rem, 0.3625rem + 3.646vw, 3.5rem);
-  --max-w: 1280px;
+  --gutter: clamp(1rem, 0.4rem + 2.2vw, 2.25rem);
+  --max-w: 1120px;
   --container: min(100% - 2 * var(--gutter), var(--max-w));
-  --section-space: clamp(5rem, 4.6rem + 1.1vw, 5.625rem);
-  --gap: clamp(1.25rem, 1.11rem + 0.57vw, 1.625rem);
+  --section-space: clamp(4.5rem, 4rem + 1.6vw, 6rem);
+  --gap: clamp(0.875rem, 0.7rem + 0.6vw, 1.25rem);
   --grid-columns: 12;
 
-  --radius: 0.5rem;
-  --radius-card: 1.5rem;
-  --radius-button: 0.5rem;
-  --radius-image: 0.75rem;
+  --radius: 1rem;
+  --radius-card: 1.25rem;
+  --radius-button: 0.75rem;
+  --radius-image: 0.875rem;
 
-  --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
-  --ease-in-out: cubic-bezier(0.52, 0, 0, 1);
-  --dur-fast: 0.3s;
-  --dur-base: 0.7s;
-  --dur-slow: 1.2s;
-  --reveal-distance: 2rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 0.35s;
+  --dur-base: 0.8s;
+  --dur-slow: 1.3s;
+  --reveal-distance: 1.5rem;
 }
 
 @theme inline {
@@ -99,7 +101,9 @@
 
   --font-sans: var(--font-body);
   --font-mono: var(--font-label);
+  --font-serif: var(--font-accent);
 
+  --radius: var(--radius);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -109,7 +113,11 @@
 @layer base {
   * {
     border-color: var(--color-border);
-    outline-color: color-mix(in srgb, var(--color-ring) 30%, transparent);
+    outline-color: color-mix(in srgb, var(--color-ring) 40%, transparent);
+  }
+
+  html {
+    background-color: var(--background);
   }
 
   ::selection {
@@ -123,7 +131,7 @@
     color: var(--foreground);
     font-family: var(--font-body);
     font-weight: 400;
-    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
     min-height: 100vh;
   }
 
@@ -141,210 +149,163 @@
 @layer components {
   .btn-primary,
   .btn-secondary {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    min-height: 2.625rem;
-    padding: 0.5rem min(1.458vw, 2.333rem);
     border-radius: var(--radius-button);
-    font-family: var(--font-label);
-    font-size: 0.6875rem;
-    font-weight: 600;
+    font-family: var(--font-body);
+    font-weight: 500;
     line-height: 1.2;
-    letter-spacing: 0.1125rem;
-    text-align: center;
-    text-transform: var(--label-case);
     white-space: nowrap;
     cursor: pointer;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     transition:
-      color var(--dur-fast) cubic-bezier(0.39, 0.575, 0.565, 1),
-      background-color var(--dur-fast) cubic-bezier(0.39, 0.575, 0.565, 1);
+      color 0.45s var(--ease-out),
+      border-color 0.45s var(--ease-out);
   }
 
   .btn-primary::before,
   .btn-secondary::before {
     content: "";
     position: absolute;
-    top: -1px;
-    left: -1px;
-    width: calc(100% + 2px);
-    height: calc(100% + 2px);
+    inset: -1px;
     z-index: -1;
-    background: var(--primary);
-    clip-path: inset(100% 0 0 0);
-    transition: clip-path var(--dur-base) var(--ease-out);
-  }
-
-  .btn-primary:hover,
-  .btn-secondary:hover,
-  .btn-primary:focus-visible,
-  .btn-secondary:focus-visible {
-    background-color: transparent;
-    transition:
-      color var(--dur-fast) cubic-bezier(0.39, 0.575, 0.565, 1),
-      background-color var(--dur-fast) cubic-bezier(0.39, 0.575, 0.565, 1) 0.2s;
+    border-radius: inherit;
+    clip-path: inset(100% 0 0 0 round 40% 40% 0 0);
+    transition: clip-path 0.6s var(--ease-out);
   }
 
   .btn-primary:hover::before,
   .btn-secondary:hover::before,
   .btn-primary:focus-visible::before,
   .btn-secondary:focus-visible::before {
-    clip-path: inset(0 0 0 0);
-  }
-
-  .btn-label {
-    position: relative;
-    display: inline-block;
-    margin: 0;
-  }
-
-  .btn-label::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -0.1875rem;
-    width: 100%;
-    height: 1px;
-    background-color: currentColor;
-    transform: scaleX(0);
-    transform-origin: right center;
-    transition: transform var(--dur-base) var(--ease-out);
-  }
-
-  .btn-primary:hover .btn-label::after,
-  .btn-secondary:hover .btn-label::after,
-  .btn-primary:focus-visible .btn-label::after,
-  .btn-secondary:focus-visible .btn-label::after {
-    transform: scaleX(1);
-    transform-origin: left center;
+    clip-path: inset(0 0 0 0 round 0);
   }
 
   .btn-primary {
-    background: var(--accent);
-    color: var(--accent-foreground);
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .btn-primary::before {
+    background: var(--foreground);
   }
 
   .btn-primary:hover,
   .btn-primary:focus-visible {
-    color: var(--accent);
+    color: var(--background);
+    outline: none;
   }
 
   .btn-secondary {
-    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    background: color-mix(in srgb, var(--background) 40%, transparent);
     color: var(--foreground);
+    border: 1px solid color-mix(in srgb, var(--foreground) 14%, transparent);
+  }
+
+  .btn-secondary::before {
+    background: var(--foreground);
   }
 
   .btn-secondary:hover,
   .btn-secondary:focus-visible {
-    color: var(--accent);
+    color: var(--background);
+    border-color: var(--foreground);
+    outline: none;
+  }
+
+  .card {
+    background: color-mix(in srgb, var(--card) 68%, transparent);
+    border: 1px solid transparent;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--foreground) 10%, transparent),
+      inset 0 1px 0 0 color-mix(in srgb, var(--foreground) 8%, transparent);
+    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+  }
+
+  .card.w-fit {
+    background: color-mix(in srgb, var(--foreground) 6%, var(--background));
+    border-color: color-mix(in srgb, var(--foreground) 12%, transparent);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .card .card {
+    background: color-mix(in srgb, var(--foreground) 5%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 9%, transparent);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  [data-appear] :is(.card, h1, h2, h3, h4, p, img, video, a, button, input, textarea, svg) {
+    opacity: var(--appear, 1);
+  }
+
+  [data-section="navbar"] {
+    border-bottom: 1px solid transparent;
+    transition:
+      height 0.5s ease-in-out,
+      background-color 0.5s ease-in-out,
+      backdrop-filter 0.5s ease-in-out,
+      border-color 0.5s ease-in-out;
   }
 
   .btn-link {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: var(--font-label);
-    font-size: var(--text-label);
-    font-weight: 600;
+    font-family: var(--font-body);
+    font-size: var(--text-small);
     line-height: 1.2;
-    letter-spacing: var(--label-tracking);
-    text-transform: var(--label-case);
-    color: var(--foreground);
+    color: currentColor;
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 0% 1px;
     background-position: 0 100%;
     background-repeat: no-repeat;
-    padding-bottom: 0.3rem;
+    padding-bottom: 0.25rem;
     transition: background-size var(--dur-base) var(--ease-out);
   }
 
-  .btn-link:hover {
+  .btn-link:hover,
+  .btn-link:focus-visible {
     background-size: 100% 1px;
-  }
-
-  [data-button="solid"] .btn-primary {
-    background: var(--primary);
-    color: var(--primary-foreground);
-  }
-
-  [data-button="solid"] .btn-primary::before,
-  [data-button="solid"] .btn-secondary::before {
-    background: var(--accent);
-  }
-
-  [data-button="solid"] .btn-primary:hover,
-  [data-button="solid"] .btn-secondary:hover,
-  [data-button="solid"] .btn-primary:focus-visible,
-  [data-button="solid"] .btn-secondary:focus-visible {
-    color: var(--accent-foreground);
-  }
-
-  [data-button="pill"] .btn-primary,
-  [data-button="pill"] .btn-secondary {
-    border-radius: 999px;
-    padding-inline: 1.75rem;
+    outline: none;
   }
 
   .kit-card {
-    background: var(--card);
+    background:
+      radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--foreground) 4%, transparent), transparent 70%),
+      color-mix(in srgb, var(--card) 85%, transparent);
     color: var(--card-foreground);
     border-radius: var(--radius-card);
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--foreground) 12%, transparent),
+      inset 0 1px 0 0 color-mix(in srgb, var(--foreground) 8%, transparent);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
   }
 
-  [data-card="outline"] .kit-card {
-    background: transparent;
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 15%, transparent);
+  .kit-card .kit-card {
+    background: color-mix(in srgb, var(--foreground) 3%, var(--card));
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
-  [data-card="deep"] .kit-card {
-    background: var(--deep);
-    color: var(--deep-foreground);
-  }
-
-  .kit-pattern {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  main:has(> .kit-pattern) {
-    position: relative;
-    isolation: isolate;
-  }
-
-  [data-pattern="crosses"] .kit-pattern {
-    display: block;
-    background-color: color-mix(in srgb, var(--foreground) 22%, transparent);
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 54.5v11M54.5 60h11' stroke='black' stroke-width='1'/%3E%3C/svg%3E");
-    mask-size: 7.5rem 7.5rem;
-    mask-repeat: repeat;
-    mask-position: center top;
-  }
-
-  [data-pattern="grid"] .kit-pattern {
-    display: block;
-    background-image:
-      linear-gradient(to right, color-mix(in srgb, var(--foreground) 7%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in srgb, var(--foreground) 7%, transparent) 1px, transparent 1px);
-    background-size: 7.5rem 7.5rem;
-    mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+  .kit-chip {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .btn-primary,
   .btn-secondary,
-  .btn-primary::before,
-  .btn-secondary::before,
-  .btn-label::after,
-  .btn-link,
-  .kit-card {
+  .btn-link {
     transition: none;
   }
 }
