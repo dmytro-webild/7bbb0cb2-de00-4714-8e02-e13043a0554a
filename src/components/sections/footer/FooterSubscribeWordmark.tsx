@@ -1,102 +1,141 @@
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform, type MotionStyle } from "motion/react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-import TerminalNotch from "@/components/kit/TerminalNotch";
+import { Phone, ArrowUpRight } from "lucide-react";
 
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
+type LinkItem = { text: string; href: string; isExternal?: boolean };
 
-type Link = { text: string; href: string };
-type Column = { title: string; links: Link[] };
+type Column = { title: string; links: LinkItem[] };
+
+const DEFAULT_COLUMNS: Column[] = [
+  {
+    title: "Navigation",
+    links: [
+      { text: "AI Receptionist", href: "#ai-receptionist" },
+      { text: "How It Works", href: "#process" },
+      { text: "Pricing", href: "#pricing" },
+      { text: "Industries", href: "#industries" },
+      { text: "Other Services", href: "#other-services" },
+      { text: "Customer Dashboard", href: "https://tapline-pro.vercel.app", isExternal: true },
+      { text: "FAQ", href: "#faq" },
+    ],
+  },
+  {
+    title: "Proposed Plans",
+    links: [
+      { text: "Starter Plan ($199/mo)", href: "#pricing" },
+      { text: "Growth Plan ($349/mo)", href: "#pricing" },
+      { text: "Pro Plan ($499/mo)", href: "#pricing" },
+      { text: "Request a Demo", href: "#contact" },
+      { text: "Pilot Disclosure", href: "#ai-receptionist" },
+    ],
+  },
+  {
+    title: "Secondary Offers",
+    links: [
+      { text: "Google NFC Card ($15)", href: "#other-services" },
+      { text: "Tapline Pro ($9.99/mo)", href: "https://tapline-pro.vercel.app", isExternal: true },
+      { text: "Website Hosting ($20/mo)", href: "#other-services" },
+      { text: "Contact Us", href: "mailto:hello@tapline.services" },
+    ],
+  },
+  {
+    title: "Legal & Support",
+    links: [
+      { text: "Privacy inquiries", href: "mailto:hello@tapline.services" },
+      { text: "Service terms inquiries", href: "mailto:hello@tapline.services" },
+      { text: "hello@tapline.services", href: "mailto:hello@tapline.services" },
+    ],
+  },
+];
 
 type FooterSubscribeWordmarkProps = {
   brand?: string;
   description?: string;
   subscribe?: { placeholder?: string; button?: string };
   columns?: Column[];
-  socials?: Link[];
+  socials?: LinkItem[];
   copyright?: string;
   className?: string;
 };
 
-const DEFAULT_COLUMNS: Column[] = [
-  { title: "Navigation", links: [{ text: "Process", href: "#process" }, { text: "Pilot Lab", href: "#pilot" }, { text: "Industries", href: "#industries" }, { text: "Pricing Plans", href: "#pricing" }] },
-  { title: "Services", links: [{ text: "AI Receptionist", href: "#pilot" }, { text: "Google NFC Cards", href: "#offers" }, { text: "Tapline Pro Dashboard", href: "https://tapline-pro.vercel.app" }, { text: "Website Hosting", href: "#offers" }] },
-  { title: "Support", links: [{ text: "FAQ", href: "#faq" }, { text: "Request Demo", href: "#contact" }, { text: "Email Support", href: "mailto:hello@tapline.services" }] },
-];
-
 export default function FooterSubscribeWordmark({
-  brand = "Tapline",
-  description = "AI Receptionist pilot & local business tools for Saratoga, Los Gatos, and Campbell.",
+  brand = "tapline.services",
+  description = "Tapline helps local service businesses answer customer inquiries, handle common FAQs, and capture consented lead details with automated AI receptionist solutions.",
   columns = DEFAULT_COLUMNS,
-  socials = [
-    { text: "Pro Dashboard", href: "https://tapline-pro.vercel.app" },
-    { text: "Email Support", href: "mailto:hello@tapline.services" },
-  ],
-  copyright = "© 2026 Tapline Services. All rights reserved.",
-  className,
+  copyright = "© 2026 tapline.services. All rights reserved.",
+  className = "",
 }: FooterSubscribeWordmarkProps) {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end end"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-35%", "0%"]);
-
   return (
-    <footer ref={ref} aria-label={`${brand} footer`} className={cn("relative z-[2] -mt-[1.25rem] text-deep-foreground lg:-mt-[2.5rem]", className)}>
-      <TerminalNotch top={{ from: 1, to: -1 }} className="overflow-hidden bg-deep">
-        <motion.div style={reduce ? undefined : ({ y } as MotionStyle)} className="mx-auto w-[var(--container)] pb-[clamp(1.5rem,3vw,2.5rem)] pt-[calc(var(--section-space)+2.5rem)]">
-          <div className="grid gap-[clamp(3rem,6vw,4rem)] lg:grid-cols-12 lg:gap-x-[var(--gap)]">
-            <div className="flex min-w-0 flex-col items-start gap-[clamp(1.5rem,3vw,2.5rem)] lg:col-span-4">
-              <a href="#" className="block max-w-full">
-                <span className="text-[length:var(--text-h3)] font-bold tracking-[-0.03em] text-white">
+    <footer
+      aria-label="Site Footer"
+      className={`relative pt-[var(--section-space)] pb-[var(--gutter)] text-foreground ${className}`}
+    >
+      <div className="kit-card mx-auto w-[var(--container)] px-6 pt-10 pb-6 lg:px-10 lg:pt-14 lg:pb-8">
+        
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-10 border-b border-foreground/10">
+          
+          {/* Brand Column */}
+          <div className="lg:col-span-4 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center gap-2 mb-3">
+                <p className="text-[length:var(--text-h2)] leading-[1.2] font-medium tracking-tight text-foreground">
                   {brand}
+                </p>
+                <span className="text-[10px] font-mono font-medium uppercase bg-accent/10 text-accent px-2 py-0.5 rounded border border-accent/20">
+                  PILOT
                 </span>
-              </a>
-              {description && <p className="max-w-[18rem] text-pretty text-[length:var(--text-small)] leading-[1.45] text-deep-foreground/70">{description}</p>}
+              </div>
+              <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed max-w-sm mb-6">
+                {description}
+              </p>
             </div>
 
-            {(columns.length > 0 || socials.length > 0) && (
-              <div className="grid min-w-0 grid-cols-2 gap-x-[var(--gap)] gap-y-[clamp(2.5rem,5vw,3rem)] sm:grid-cols-3 lg:col-span-8 lg:col-start-5 xl:col-span-7 xl:col-start-6">
-                {columns.map((column, i) => (
-                  <nav key={`${i}-${column.title}`} aria-label={column.title} className="min-w-0">
-                    <p className="font-mono text-[0.6875rem] font-semibold uppercase leading-none tracking-[var(--label-tracking)] text-white/50">{column.title}</p>
-                    <ul className="mt-[clamp(1.25rem,2.5vw,2rem)] flex flex-col gap-[0.6rem]">
-                      {column.links.map((link, j) => (
-                        <li key={`${j}-${link.text}`}>
-                          <a href={link.href} className="text-[length:var(--text-body)] leading-[1.3] text-deep-foreground/80 transition-colors duration-300 hover:text-accent">
-                            {link.text}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                ))}
-                {socials.length > 0 && (
-                  <nav aria-label="Links" className="col-span-2 min-w-0 sm:col-span-1">
-                    <p className="font-mono text-[0.6875rem] font-semibold uppercase leading-none tracking-[var(--label-tracking)] text-white/50 mb-[clamp(1.25rem,2.5vw,2rem)]">Direct Links</p>
-                    <ul className="flex flex-wrap gap-x-[1.25rem] gap-y-[0.75rem] sm:flex-col">
-                      {socials.map((social, i) => (
-                        <li key={`${i}-${social.text}`}>
-                          <a href={social.href} className="btn-link text-deep-foreground hover:text-accent">
-                            {social.text}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </nav>
-                )}
+            <div className="p-4 rounded-[var(--radius-button)] bg-foreground/5 border border-foreground/10 text-[length:var(--text-small)]">
+              <div className="flex items-center gap-2 font-medium text-foreground mb-1">
+                <Phone className="w-3.5 h-3.5 text-accent" />
+                <span>Live Demo Phone Line</span>
               </div>
-            )}
+              <a href="tel:+16692794672" className="text-accent font-mono font-medium hover:underline">
+                (669) 279-4672
+              </a>
+            </div>
           </div>
 
-          <div className="mt-[clamp(3.5rem,8vw,6rem)] flex flex-col gap-[0.5rem] sm:flex-row sm:items-end sm:justify-between sm:gap-[var(--gap)] border-t border-white/10 pt-6">
-            <p className="text-[length:var(--text-small)] leading-[1.6] text-deep-foreground/60">{copyright}</p>
-            <p className="text-[length:var(--text-small)] leading-[1.6] text-deep-foreground/60 sm:text-right">
-              Demonstration Pilot · Saratoga, Los Gatos, Campbell
-            </p>
+          {/* Nav Columns */}
+          <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6">
+            {columns.map((col, idx) => (
+              <div key={idx} className="flex flex-col gap-3">
+                <h4 className="text-[length:var(--text-body-lg)] font-normal text-foreground">
+                  {col.title}
+                </h4>
+                <ul className="flex flex-col gap-2.5">
+                  {col.links.map((link, lIdx) => (
+                    <li key={lIdx}>
+                      <a
+                        href={link.href}
+                        target={link.isExternal ? "_blank" : undefined}
+                        rel={link.isExternal ? "noopener noreferrer" : undefined}
+                        className="text-[length:var(--text-small)] text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:text-foreground inline-flex items-center gap-1"
+                      >
+                        <span>{link.text}</span>
+                        {link.isExternal && <ArrowUpRight className="w-3 h-3 text-muted-foreground" />}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        </motion.div>
-      </TerminalNotch>
+
+        </div>
+
+        {/* Footer Bottom */}
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[length:var(--text-small)] text-muted-foreground">
+          <p>{copyright}</p>
+          <p className="text-center sm:text-right">
+            AI Receptionist features are proposed pilot-phase capabilities. Saratoga, Los Gatos & Campbell, CA.
+          </p>
+        </div>
+
+      </div>
     </footer>
   );
 }

@@ -1,204 +1,237 @@
 import { useId, useRef } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-import TerminalTitleSweep from "@/components/kit/TerminalTitleSweep";
+import { CheckCircle2, AlertCircle, Send, Mail, Phone, MapPin } from "lucide-react";
+import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
+import AppearOnScroll from "@/components/animation/AppearOnScroll";
 import { useSiteForm } from "@/components/kit/submitForm";
-
-const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
-
-type Avatar = { imageSrc?: string; imageAlt?: string; initials?: string };
-type Calendar = { title?: string; days?: { label: string; date: string }[]; activeDay?: number; slots?: string[]; buttonText?: string; href?: string };
-type Status = { online?: string; responseLabel?: string; responseValue?: string; queue?: { title: string; meta: string; done?: boolean }[] };
 
 type ContactFluidFormProps = {
   tag?: string;
   title?: string;
-  mutedTitle?: string;
   nameLabel?: string;
   emailLabel?: string;
   companyLabel?: string;
   messageLabel?: string;
   submitText?: string;
-  variant?: "reply" | "calendar" | "status";
-  avatars?: Avatar[];
-  note?: string;
-  calendar?: Calendar;
-  status?: Status;
-  imageSrc?: string;
-  imageAlt?: string;
-  ariaLabel?: string;
   className?: string;
 };
 
 export default function ContactFluidForm({
-  tag = "Request a Demo",
-  title = "Request a free pilot demo.",
-  nameLabel = "Your name",
-  emailLabel = "Email address",
-  companyLabel = "Business name & city",
-  messageLabel = "Tell us about your business & requested plan",
-  submitText = "Request a Demo",
-  note = "Pilot demonstration only · hello@tapline.services",
-  ariaLabel,
-  className,
+  tag = "REQUEST A PILOT DEMO",
+  title = "Ready to test the AI Receptionist for your business?",
+  nameLabel = "Full Name",
+  emailLabel = "Email Address",
+  companyLabel = "Business Name & City",
+  messageLabel = "Tell us about your service business & call needs",
+  submitText = "Request Free Demo",
+  className = "",
 }: ContactFluidFormProps) {
   const uid = useId();
-  const reduce = useReducedMotion();
-  const sectionRef = useRef<HTMLElement>(null);
-
-  const form = useSiteForm();
-
-  const items = [
-    "Pilot testing for Saratoga, Los Gatos, & Campbell local businesses",
-    "Gathers consented caller inquiries and callback requests for review",
-    "Zero automated bookings, transfers, or live payment processing",
-  ];
+  const formRef = useRef<HTMLFormElement>(null);
+  const form = useSiteForm(() => formRef.current?.reset());
 
   return (
-    <section id="contact" ref={sectionRef} aria-label={ariaLabel ?? title} className={cn("relative bg-background py-[var(--section-space)] text-foreground", className)}>
-      <div className="mx-auto flex w-[var(--container)] flex-col items-center">
-        {tag && <p className="text-center text-[length:var(--text-body-lg)] leading-[1.3] text-muted-foreground">{tag}</p>}
-        <TerminalTitleSweep
-          text={title}
-          className={cn("max-w-[16em] text-balance text-center text-[length:var(--text-h1)] leading-none tracking-[-0.05em] [overflow-wrap:anywhere]", tag && "mt-[clamp(0.75rem,1.4vw,1.25rem)]")}
-        />
-
-        <div className="mt-[clamp(2.5rem,6vw,5rem)] grid w-full grid-cols-1 gap-x-[clamp(2rem,6vw,7rem)] gap-y-[clamp(2rem,6vw,4rem)] lg:grid-cols-2">
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="flex min-w-0 flex-col gap-[clamp(1.75rem,4vw,3rem)] lg:pt-[1.75rem]"
-          >
-            <div className="flex flex-col gap-[1rem]">
-              <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-muted-foreground">
-                Pilot Details
+    <section
+      id="contact"
+      aria-label="Request a Demo"
+      className={`py-[var(--section-space)] ${className}`}
+    >
+      <div className="mx-auto w-[var(--container)]">
+        
+        {/* Header */}
+        <div className="flex flex-col items-center text-center mb-12">
+          {tag && (
+            <div className="flex items-center gap-2 mb-3">
+              <div aria-hidden="true" className="h-1.5 w-3 rounded-full bg-accent" />
+              <p className="text-[length:var(--text-label)] tracking-[var(--label-tracking)] uppercase text-accent font-medium">
+                {tag}
               </p>
-              <ol className="border-b border-border">
-                {items.map((item, index) => (
-                  <li key={index} className="flex items-baseline gap-[clamp(1rem,2.4vw,2rem)] border-t border-border py-[clamp(0.75rem,1.8vw,1.375rem)]">
-                    <p aria-hidden="true" className="w-[2.5ch] shrink-0 font-mono text-[length:var(--text-label)] font-semibold leading-none tracking-[var(--label-tracking)] text-muted-foreground">
-                      {String(index + 1).padStart(2, "0")}
-                    </p>
-                    <p className="min-w-0 text-[length:var(--text-body-lg)] leading-[1.3]">{item}</p>
-                  </li>
-                ))}
-              </ol>
             </div>
+          )}
+          <TwoToneSweepTitle
+            title={title}
+            className="text-[length:var(--text-h1)] leading-[1.08] tracking-[var(--heading-tracking)] font-medium mb-4"
+          />
+          <p className="max-w-[34rem] text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed">
+            Fill out the form below or call our demo line at (669) 279-4672. No credit card required.
+          </p>
+        </div>
 
-            {note && (
-              <div className="flex items-center gap-[0.75rem]">
-                <div aria-hidden="true" className="size-[0.5rem] shrink-0 animate-pulse rounded-full bg-accent shadow-[0_0_0_0.25rem_color-mix(in_srgb,var(--accent)_25%,transparent)]" />
-                <p className="font-mono text-[length:var(--text-label)] font-semibold uppercase leading-[1.3] tracking-[var(--label-tracking)] text-muted-foreground">{note}</p>
+        {/* Grid Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+          
+          {/* Info Side Panel */}
+          <div className="lg:col-span-5">
+            <AppearOnScroll variant="fade" delay={0} className="h-full">
+              <div className="kit-card bg-foreground text-background p-6 lg:p-8 flex flex-col justify-between h-full">
+                <div>
+                  <span className="text-[length:var(--text-label)] font-mono uppercase tracking-[var(--label-tracking)] text-accent font-medium block mb-2">
+                    Pilot Program Details
+                  </span>
+                  <h3 className="text-[length:var(--text-h2)] font-medium text-background mb-6">
+                    Let’s build your custom call flow.
+                  </h3>
+
+                  <div className="space-y-6 text-[length:var(--text-small)] text-background/80">
+                    <div className="flex items-start gap-3">
+                      <div className="p-2 rounded-lg bg-background/10 text-accent shrink-0 mt-0.5">
+                        <Phone className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <span className="font-medium text-background block">Live Demo Phone Number</span>
+                        <a href="tel:+16692794672" className="text-accent hover:underline">
+                          (669) 279-4672
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <div className="p-2 rounded-lg bg-background/10 text-accent shrink-0 mt-0.5">
+                        <Mail className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <span className="font-medium text-background block">Email Support</span>
+                        <a href="mailto:hello@tapline.services" className="text-accent hover:underline">
+                          hello@tapline.services
+                        </a>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <div className="p-2 rounded-lg bg-background/10 text-accent shrink-0 mt-0.5">
+                        <MapPin className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <span className="font-medium text-background block">Service Coverage</span>
+                        <span>Saratoga, Los Gatos, Campbell & South Bay Local Businesses</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mt-8 pt-6 border-t border-background/15 text-[11px] text-background/60 leading-relaxed">
+                  * AI receptionist capabilities are pilot-phase tools. Staff reviews all inquiry notes before taking customer action.
+                </div>
               </div>
-            )}
-          </motion.div>
+            </AppearOnScroll>
+          </div>
 
-          <motion.div
-            initial={reduce ? false : { opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.215, 0.61, 0.355, 1] }}
-            className="relative mt-[0.875rem] min-w-0 rounded-[calc(var(--radius-card)*0.7)] bg-deep px-[clamp(1.25rem,3.4vw,3rem)] py-[clamp(1.75rem,3.4vw,3rem)] text-deep-foreground shadow-2xl"
-          >
-            <div aria-hidden="true" className="absolute bottom-[calc(100%-1px)] left-[16%] right-[16%] h-[0.875rem] bg-deep [clip-path:polygon(0.875rem_0,calc(100%-0.875rem)_0,100%_100%,0_100%)]" />
-            
-            <form onSubmit={form.onSubmit} className="flex flex-col gap-[clamp(1.25rem,2.6vw,2.25rem)]">
-              {form.honeypot}
+          {/* Form Panel */}
+          <div className="lg:col-span-7">
+            <AppearOnScroll variant="fade" delay={0.1} className="h-full">
+              <form ref={formRef} onSubmit={form.onSubmit} className="kit-card flex h-full flex-col gap-5 p-6 lg:p-8">
+                {form.honeypot}
 
-              <div className="grid grid-cols-1 gap-[clamp(1.25rem,2.6vw,2.25rem)] sm:grid-cols-2 sm:gap-x-[clamp(1.5rem,2.8vw,2.5rem)]">
-                <div className="flex min-w-0 flex-col gap-2">
-                  <label htmlFor={`${uid}-name`} className="text-[length:var(--text-body)] leading-[1.4]">
-                    {nameLabel} *
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor={`${uid}-name`} className="text-[length:var(--text-small)] font-medium text-foreground">
+                      {nameLabel} *
+                    </label>
+                    <input
+                      id={`${uid}-name`}
+                      name="name"
+                      type="text"
+                      required
+                      disabled={form.sent}
+                      placeholder="Jane Smith"
+                      className="kit-card h-11 w-full rounded-[var(--radius-button)] px-4 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor={`${uid}-email`} className="text-[length:var(--text-small)] font-medium text-foreground">
+                      {emailLabel} *
+                    </label>
+                    <input
+                      id={`${uid}-email`}
+                      name="email"
+                      type="email"
+                      required
+                      disabled={form.sent}
+                      placeholder=""
+                      className="kit-card h-11 w-full rounded-[var(--radius-button)] px-4 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor={`${uid}-company`} className="text-[length:var(--text-small)] font-medium text-foreground">
+                      {companyLabel}
+                    </label>
+                    <input
+                      id={`${uid}-company`}
+                      name="company"
+                      type="text"
+                      disabled={form.sent}
+                      placeholder="Apex Plumbing, Los Gatos"
+                      className="kit-card h-11 w-full rounded-[var(--radius-button)] px-4 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60"
+                    />
+                  </div>
+
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor={`${uid}-phone`} className="text-[length:var(--text-small)] font-medium text-foreground">
+                      Phone Number
+                    </label>
+                    <input
+                      id={`${uid}-phone`}
+                      name="phone"
+                      type="tel"
+                      disabled={form.sent}
+                      placeholder=""
+                      className="kit-card h-11 w-full rounded-[var(--radius-button)] px-4 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label htmlFor={`${uid}-message`} className="text-[length:var(--text-small)] font-medium text-foreground">
+                    {messageLabel}
                   </label>
-                  <input
-                    id={`${uid}-name`}
-                    name="name"
-                    type="text"
-                    required
-                    autoComplete="name"
-                    placeholder="Your name"
+                  <textarea
+                    id={`${uid}-message`}
+                    name="message"
+                    rows={4}
                     disabled={form.sent}
-                    className="w-full min-w-0 border-0 border-b border-deep-foreground/25 bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-deep-foreground outline-none transition-colors duration-300 placeholder:text-deep-foreground/50 focus:border-accent disabled:opacity-60"
+                    placeholder="Tell us about your current call volume, missed calls, or requested pricing plan..."
+                    className="kit-card min-h-[7rem] w-full resize-none rounded-[var(--radius-button)] px-4 py-3 text-[length:var(--text-body)] text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-60"
                   />
                 </div>
 
-                <div className="flex min-w-0 flex-col gap-2">
-                  <label htmlFor={`${uid}-email`} className="text-[length:var(--text-body)] leading-[1.4]">
-                    {emailLabel} *
-                  </label>
-                  <input
-                    id={`${uid}-email`}
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    placeholder="you@email.com"
-                    disabled={form.sent}
-                    className="w-full min-w-0 border-0 border-b border-deep-foreground/25 bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-deep-foreground outline-none transition-colors duration-300 placeholder:text-deep-foreground/50 focus:border-accent disabled:opacity-60"
-                  />
-                </div>
-              </div>
+                {/* Status Messages */}
+                {form.sent && (
+                  <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[length:var(--text-small)] flex items-center gap-3">
+                    <CheckCircle2 className="w-5 h-5 shrink-0" />
+                    <span>Thank you! Your demo request has been received. Our team will contact you shortly.</span>
+                  </div>
+                )}
 
-              <div className="flex min-w-0 flex-col gap-2">
-                <label htmlFor={`${uid}-company`} className="text-[length:var(--text-body)] leading-[1.4]">
-                  {companyLabel}
-                </label>
-                <input
-                  id={`${uid}-company`}
-                  name="company"
-                  type="text"
-                  autoComplete="organization"
-                  placeholder="e.g. Saratoga Plumbing, Campbell"
-                  disabled={form.sent}
-                  className="w-full min-w-0 border-0 border-b border-deep-foreground/25 bg-transparent pb-3 pt-1 text-[length:var(--text-body)] text-deep-foreground outline-none transition-colors duration-300 placeholder:text-deep-foreground/50 focus:border-accent disabled:opacity-60"
-                />
-              </div>
+                {form.failed && (
+                  <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-[length:var(--text-small)] flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <AlertCircle className="w-5 h-5 shrink-0" />
+                      <span>Submission failed. Please try again or email hello@tapline.services directly.</span>
+                    </div>
+                    <a
+                      href="mailto:hello@tapline.services"
+                      className="text-xs font-bold underline shrink-0 hover:opacity-80"
+                    >
+                      Email Direct
+                    </a>
+                  </div>
+                )}
 
-              <div className="flex min-w-0 flex-col gap-2">
-                <label htmlFor={`${uid}-message`} className="text-[length:var(--text-body)] leading-[1.4]">
-                  {messageLabel}
-                </label>
-                <textarea
-                  id={`${uid}-message`}
-                  name="message"
-                  rows={3}
-                  placeholder="Tell us about your business & requested plan..."
-                  disabled={form.sent}
-                  className="w-full min-w-0 resize-none border-0 border-b border-deep-foreground/25 bg-transparent pb-3 pt-1 text-[length:var(--text-body)] leading-[1.4] text-deep-foreground outline-none transition-colors duration-300 placeholder:text-deep-foreground/50 focus:border-accent disabled:opacity-60"
-                />
-              </div>
-
-              <div className="mt-[clamp(0.25rem,1vw,0.75rem)] flex flex-col gap-3">
                 <button
                   type="submit"
-                  disabled={form.sent || form.sending}
-                  aria-live="polite"
-                  className="btn-primary min-h-[3.5rem] w-full tracking-[0.12375rem] disabled:cursor-default disabled:opacity-60"
+                  disabled={form.sending || form.sent}
+                  className="btn-primary h-12 w-full rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60"
                 >
-                  <span className="btn-label">
-                    {form.sending ? "Sending..." : form.failed ? "Error - Retry" : form.sent ? "Demo Requested!" : submitText}
-                  </span>
+                  <Send className="w-4 h-4" />
+                  <span>{form.sending ? "Sending Request..." : form.sent ? "Request Sent" : submitText}</span>
                 </button>
+              </form>
+            </AppearOnScroll>
+          </div>
 
-                <AnimatePresence>
-                  {form.sent && (
-                    <motion.p
-                      role="status"
-                      initial={reduce ? false : { opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.5, ease: [0.33, 1, 0.68, 1] }}
-                      className="text-center text-[length:var(--text-body)] leading-[1.4] text-emerald-400 font-medium"
-                    >
-                      Thank you! Your demo request was sent successfully. We will be in touch soon.
-                    </motion.p>
-                  )}
-                </AnimatePresence>
-              </div>
-            </form>
-          </motion.div>
         </div>
       </div>
     </section>
