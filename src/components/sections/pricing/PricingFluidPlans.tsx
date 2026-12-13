@@ -1,4 +1,5 @@
-import { Check, Sparkles, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import { Check, Sparkles, ShieldCheck, Lock, ExternalLink, Info } from "lucide-react";
 import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
 
@@ -12,6 +13,7 @@ type Plan = {
   features: string[];
   ctaText: string;
   ctaHref: string;
+  stripeUrl: string;
 };
 
 const PLANS: Plan[] = [
@@ -30,6 +32,7 @@ const PLANS: Plan[] = [
     ],
     ctaText: "Choose Starter Plan",
     ctaHref: "#contact",
+    stripeUrl: "https://buy.stripe.com/8x2dR96kj1L48Gv8l63oA00",
   },
   {
     id: "growth",
@@ -46,6 +49,7 @@ const PLANS: Plan[] = [
     ],
     ctaText: "Choose Growth Plan",
     ctaHref: "#contact",
+    stripeUrl: "https://buy.stripe.com/4gM3cv0ZZ0H07Cr8l63oA01",
   },
   {
     id: "pro",
@@ -61,6 +65,7 @@ const PLANS: Plan[] = [
     ],
     ctaText: "Choose Pro Plan",
     ctaHref: "#contact",
+    stripeUrl: "https://buy.stripe.com/28E00jbEDfBU7Cr0SE3oA02",
   },
 ];
 
@@ -77,11 +82,28 @@ export default function PricingFluidPlans({
   description = "Proposed monthly plans for local service businesses. Request a pilot demo to tailor a plan to your business—no upfront payment or credit card required.",
   className = "",
 }: PricingFluidPlansProps) {
+  const [agreed, setAgreed] = useState(false);
+  const [showWarning, setShowWarning] = useState(false);
+
   const handleSelectPlan = (planName: string) => {
     const el = document.getElementById("contact-message") as HTMLTextAreaElement | null;
     if (el) {
       el.value = `Selected plan: ${planName}. `;
       el.focus();
+    }
+  };
+
+  const handleSubscribeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!agreed) {
+      e.preventDefault();
+      setShowWarning(true);
+      const checkboxEl = document.getElementById("scope-confirmation-checkbox");
+      if (checkboxEl) {
+        checkboxEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        checkboxEl.focus();
+      }
+    } else {
+      setShowWarning(false);
     }
   };
 
@@ -149,15 +171,36 @@ export default function PricingFluidPlans({
                     {plan.description}
                   </p>
 
-                  <a
-                    href={plan.ctaHref}
-                    onClick={() => handleSelectPlan(plan.name)}
-                    className={`inline-flex h-11 w-full items-center justify-center px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium transition-all ${
-                      plan.popular ? "btn-primary" : "btn-secondary"
-                    }`}
-                  >
-                    {plan.ctaText}
-                  </a>
+                  <div className="flex flex-col gap-2.5">
+                    {/* Primary CTA */}
+                    <a
+                      href={plan.ctaHref}
+                      onClick={() => handleSelectPlan(plan.name)}
+                      className={`inline-flex h-11 w-full items-center justify-center px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium transition-all ${
+                        plan.popular ? "btn-primary" : "btn-secondary"
+                      }`}
+                    >
+                      {plan.ctaText}
+                    </a>
+
+                    {/* Secondary Stripe Subscribe Link */}
+                    <a
+                      href={agreed ? plan.stripeUrl : "#pricing"}
+                      target={agreed ? "_blank" : undefined}
+                      rel={agreed ? "noopener noreferrer" : undefined}
+                      onClick={(e) => handleSubscribeClick(e)}
+                      className={`inline-flex h-10 w-full items-center justify-center gap-1.5 px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium transition-all border ${
+                        agreed
+                          ? "bg-accent/10 hover:bg-accent/20 text-accent border-accent/40 shadow-xs"
+                          : "bg-muted/30 text-muted-foreground/70 border-border/40 hover:bg-muted/50 cursor-pointer opacity-80"
+                      }`}
+                      aria-disabled={!agreed}
+                    >
+                      <Lock className="w-3.5 h-3.5" />
+                      <span>Subscribe ({plan.price}/mo)</span>
+                      <ExternalLink className="w-3.5 h-3.5 opacity-70" />
+                    </a>
+                  </div>
 
                   <div aria-hidden="true" className="my-6 h-px w-full bg-foreground/10" />
 
@@ -175,9 +218,90 @@ export default function PricingFluidPlans({
           ))}
         </div>
 
+        {/* Already Approved Plan Scope & Direct Stripe Checkout Section */}
+        <AppearOnScroll variant="fade" delay={0.25}>
+          <div className="kit-card p-6 md:p-8 max-w-3xl mx-auto border border-border/80 bg-background/60 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-4 border-b border-foreground/10">
+              <div>
+                <h4 className="text-[length:var(--text-h3)] font-medium text-foreground flex items-center gap-2">
+                  <ShieldCheck className="w-5 h-5 text-accent shrink-0" />
+                  Already approved your plan scope?
+                </h4>
+                <p className="text-[length:var(--text-small)] text-muted-foreground mt-1">
+                  Direct Stripe subscription links for prospects who have already confirmed their plan scope.
+                </p>
+              </div>
+            </div>
+
+            {/* Scope Confirmation Checkbox */}
+            <div className="mb-6 p-4 rounded-lg bg-muted/30 border border-border/60">
+              <label
+                htmlFor="scope-confirmation-checkbox"
+                className="flex items-start gap-3 cursor-pointer group"
+              >
+                <input
+                  type="checkbox"
+                  id="scope-confirmation-checkbox"
+                  checked={agreed}
+                  onChange={(e) => {
+                    setAgreed(e.target.checked);
+                    if (e.target.checked) setShowWarning(false);
+                  }}
+                  className="mt-1 h-4 w-4 shrink-0 rounded border-border text-accent focus:ring-accent accent-accent cursor-pointer"
+                />
+                <span className="text-[length:var(--text-small)] text-foreground/90 leading-snug font-normal select-none">
+                  I have received and agreed to my plan scope, call usage allowance, onboarding timeline and cancellation terms from Tapline
+                </span>
+              </label>
+
+              {showWarning && !agreed && (
+                <p className="mt-2 text-[length:var(--text-small)] text-amber-600 dark:text-amber-400 font-medium flex items-center gap-1.5 animate-pulse">
+                  <Info className="w-4 h-4 shrink-0" />
+                  Please toggle the confirmation checkbox above to activate the Stripe checkout links.
+                </p>
+              )}
+            </div>
+
+            {/* Compact Quick-Subscribe Buttons */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+              {PLANS.map((plan) => (
+                <a
+                  key={`direct-${plan.id}`}
+                  href={agreed ? plan.stripeUrl : "#pricing"}
+                  target={agreed ? "_blank" : undefined}
+                  rel={agreed ? "noopener noreferrer" : undefined}
+                  onClick={(e) => handleSubscribeClick(e)}
+                  className={`inline-flex h-10 items-center justify-center gap-1.5 px-3 rounded-[var(--radius-button)] text-[length:var(--text-small)] font-medium transition-all border ${
+                    agreed
+                      ? "btn-primary shadow-xs"
+                      : "bg-muted/50 text-muted-foreground border-border/60 cursor-pointer opacity-75"
+                  }`}
+                  aria-disabled={!agreed}
+                >
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>Subscribe {plan.name} ({plan.price})</span>
+                </a>
+              ))}
+            </div>
+
+            {/* Payment & Terms Notice */}
+            <div className="text-[12px] text-muted-foreground leading-relaxed flex flex-col gap-1.5 pt-2 border-t border-foreground/5">
+              <p>
+                • <strong>Payment Terms:</strong> Payments are processed via secure Stripe-hosted checkout (no card details collected on site). Stripe bills monthly until canceled.
+              </p>
+              <p>
+                • <strong>New Prospects:</strong> These checkout links do not represent a legal agreement or automatic provisioning by themselves. New prospects should select a plan above to request a written quote and confirmed scope before subscribing.
+              </p>
+              <p>
+                • <strong>Onboarding:</strong> Onboarding and forwarding setup follow your agreed written plan scope.
+              </p>
+            </div>
+          </div>
+        </AppearOnScroll>
+
         {/* Footer Note */}
-        <AppearOnScroll variant="fade" delay={0.3}>
-          <div className="kit-card p-4 text-center text-[length:var(--text-small)] text-muted-foreground max-w-2xl mx-auto flex items-center justify-center gap-2">
+        <AppearOnScroll variant="fade" delay={0.35}>
+          <div className="kit-card p-4 text-center text-[length:var(--text-small)] text-muted-foreground max-w-2xl mx-auto flex items-center justify-center gap-2 mt-6">
             <ShieldCheck className="w-4 h-4 text-muted-foreground shrink-0" />
             <span>
               All plans are proposed pilot tiers. Call usage allowances and any additional charges are agreed in writing before signup.
