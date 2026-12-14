@@ -77,9 +77,9 @@ type PricingFluidPlansProps = {
 };
 
 export default function PricingFluidPlans({
-  label = "PROPOSED PILOT PRICING",
-  title = "Simple, Transparent AI Receptionist Plans",
-  description = "Proposed monthly plans for local service businesses. Request a pilot demo to tailor a plan to your business—no upfront payment or credit card required.",
+  label = "TRANSPARENT PRICING",
+  title = "AI Receptionist Pricing Plans for US Businesses",
+  description = "TapLine offers three monthly plans for US service businesses nationwide: Starter ($199/mo), Growth ($349/mo), and Pro ($499/mo). Individual plan scope and setup terms are verified prior to activation.",
   className = "",
 }: PricingFluidPlansProps) {
   const [agreed, setAgreed] = useState(false);

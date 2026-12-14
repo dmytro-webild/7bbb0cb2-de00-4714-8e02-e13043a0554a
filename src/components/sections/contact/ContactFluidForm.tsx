@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from "react";
-import { CheckCircle2, AlertCircle, Send, Mail, Phone, PhoneCall, MapPin } from "lucide-react";
+import { CheckCircle2, AlertCircle, Send, Mail, Phone, PhoneCall, MapPin, ClipboardList, ExternalLink } from "lucide-react";
 import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
 import { useSiteForm } from "@/components/kit/submitForm";
@@ -16,8 +16,8 @@ type ContactFluidFormProps = {
 };
 
 export default function ContactFluidForm({
-  tag = "REQUEST A PILOT DEMO",
-  title = "Ready to test the AI Receptionist for your business?",
+  tag = "REQUEST A DEMO OR ONBOARD",
+  title = "Ready to set up your AI Receptionist?",
   nameLabel = "Full Name",
   emailLabel = "Email Address",
   companyLabel = "Business Name & City",
@@ -79,9 +79,24 @@ export default function ContactFluidForm({
             title={title}
             className="text-[length:var(--text-h1)] leading-[1.08] tracking-[var(--heading-tracking)] font-medium mb-4"
           />
-          <p className="max-w-[36rem] text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed">
+          <p className="max-w-[36rem] text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed mb-4">
             Fill out the form below, call our AI demo line at (669) 279-4672, or talk to a real person at (415) 530-1293. No credit card required.
           </p>
+
+          {/* Accessible Intake Form Link Callout */}
+          <div className="inline-flex flex-col sm:flex-row items-center gap-2 p-3 rounded-xl bg-accent/10 border border-accent/20 text-[length:var(--text-small)] text-foreground">
+            <span className="font-medium text-muted-foreground">Ready to configure your business hours & rules?</span>
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLSc_i_DbYeMDAKHv9pdNezpmMxdVXFNK5jieXZ45knVMPgSIEA/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent hover:underline font-semibold inline-flex items-center gap-1"
+            >
+              <ClipboardList className="w-4 h-4 shrink-0" />
+              <span>Complete client setup intake</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </a>
+          </div>
         </div>
 
         {/* Grid Layout */}
@@ -93,13 +108,33 @@ export default function ContactFluidForm({
               <div className="kit-card bg-foreground text-background p-6 lg:p-8 flex flex-col justify-between h-full">
                 <div>
                   <span className="text-[length:var(--text-label)] font-mono uppercase tracking-[var(--label-tracking)] text-accent font-medium block mb-2">
-                    Pilot Program Details
+                    Client Onboarding & Support
                   </span>
                   <h3 className="text-[length:var(--text-h2)] font-medium text-background mb-6">
                     Let’s build your custom call flow.
                   </h3>
 
                   <div className="space-y-6 text-[length:var(--text-small)] text-background/80">
+                    <div className="flex items-start gap-3">
+                      <div className="p-2 rounded-lg bg-background/10 text-accent shrink-0 mt-0.5">
+                        <ClipboardList className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <span className="font-medium text-background block">Client Setup Intake</span>
+                        <a
+                          href="https://docs.google.com/forms/d/e/1FAIpQLSc_i_DbYeMDAKHv9pdNezpmMxdVXFNK5jieXZ45knVMPgSIEA/viewform"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-accent hover:underline font-semibold inline-flex items-center gap-1 mt-0.5"
+                        >
+                          <span>Complete client setup intake &rarr;</span>
+                        </a>
+                        <span className="block text-[11px] text-background/60 mt-0.5">
+                          Opens public intake form (no payment or credentials requested)
+                        </span>
+                      </div>
+                    </div>
+
                     <div className="flex items-start gap-3">
                       <div className="p-2 rounded-lg bg-background/10 text-accent shrink-0 mt-0.5">
                         <PhoneCall className="w-4 h-4" />
@@ -149,7 +184,7 @@ export default function ContactFluidForm({
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-background/15 text-[11px] text-background/60 leading-relaxed">
-                  * AI receptionist capabilities are pilot-phase tools. Staff reviews all inquiry notes before taking customer action.
+                  * AI receptionist setup begins with your completed intake rules. Staff reviews all inquiry notes before taking customer action.
                 </div>
               </div>
             </AppearOnScroll>

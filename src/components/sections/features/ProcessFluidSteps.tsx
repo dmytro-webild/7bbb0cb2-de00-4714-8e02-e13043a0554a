@@ -13,24 +13,24 @@ type Step = {
 const STEPS: Step[] = [
   {
     number: "01",
-    title: "Connect Your Business Phone Line",
-    description: "Forward missed or after-hours calls to your dedicated Tapline AI receptionist line with standard carrier call forwarding after testing.",
-    icon: PhoneForwarded,
-    highlight: "Standard carrier call forwarding",
+    title: "Complete Client Setup Intake & Config",
+    description: "Submit your business details and business-hours config. You can complete the client setup intake form anytime to specify your service operating rules.",
+    icon: Settings2,
+    highlight: "Initial intake & configuration",
   },
   {
     number: "02",
-    title: "Configure FAQ & Service Knowledge",
-    description: "Specify your business hours, service areas, emergency protocols, and common customer FAQs so your AI receptionist answers caller questions accurately.",
-    icon: Settings2,
-    highlight: "Tailored to your service business",
+    title: "Configure FAQ & Call Handling Rules",
+    description: "Specify your business operating hours, service areas, emergency protocols, and common customer FAQs so your AI receptionist responds accurately to caller questions.",
+    icon: ClipboardCheck,
+    highlight: "Tailored business FAQ rules",
   },
   {
     number: "03",
-    title: "Receive Structured Lead Summaries",
-    description: "Inbound customer inquiries are recorded with caller consent, providing structured inquiry summaries for staff review; automatic notifications are not yet enabled.",
-    icon: ClipboardCheck,
-    highlight: "Consented inquiry capture",
+    title: "Test Call & Carrier Forwarding Setup",
+    description: "Perform test call verification on your dedicated line, then activate standard carrier call forwarding (AT&T, Verizon, T-Mobile) for missed or after-hours calls.",
+    icon: PhoneForwarded,
+    highlight: "Standard carrier call forwarding",
   },
 ];
 
@@ -42,9 +42,9 @@ type ProcessFluidStepsProps = {
 };
 
 export default function ProcessFluidSteps({
-  tag = "HOW IT WORKS",
-  title = "From missed call to qualified customer lead.",
-  description = "Tapline’s AI receptionist pilot handles inbound caller inquiries, answers business FAQs, and captures consented lead details for human review.",
+  tag = "ONBOARDING & PROCESS",
+  title = "How TapLine AI Receptionists Work for US Businesses",
+  description = "TapLine's onboarding process takes your service business from initial configuration and FAQ setup to live inbound call answering and consented lead intake.",
   className = "",
 }: ProcessFluidStepsProps) {
   return (

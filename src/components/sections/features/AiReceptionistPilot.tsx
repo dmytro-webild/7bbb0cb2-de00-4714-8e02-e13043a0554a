@@ -17,37 +17,37 @@ const CAPABILITIES: Capability[] = [
     id: "inbound",
     number: "01",
     title: "Inbound Call Answering",
-    subtitle: "Consented inquiry intake",
-    description: "Answers incoming business calls with natural voice interaction. Greets callers professionally, identifies their immediate needs, and operates after hours or during peak staff times following setup.",
+    subtitle: "24/7 natural voice response",
+    description: "Answers incoming business phone calls with natural voice interaction 24/7. Greets callers professionally, identifies customer needs, and operates after hours or during peak call volumes.",
     icon: PhoneCall,
-    tags: ["Inbound Answering", "Natural Speech", "Caller Intake"],
+    tags: ["24/7 Inbound Answering", "Natural Voice Response", "After-Hours Answering"],
   },
   {
     id: "faq",
     number: "02",
-    title: "Instant FAQ & Pricing Guidance",
-    subtitle: "Automated business information",
-    description: "Configured with your custom business rules to answer common questions regarding operating hours, service areas, general pricing structure, and location directions without interrupting staff.",
+    title: "Business-Hours & FAQ Guidance",
+    subtitle: "Automated business rules",
+    description: "Configured with your custom business rules to answer common questions regarding operating hours, service areas, general pricing structure, and location directions without staff interruption.",
     icon: HelpCircle,
-    tags: ["Business Hours", "Service Areas", "Pricing Guidance"],
+    tags: ["Business-Hours Config", "Service Area FAQ", "Pricing Guidance"],
   },
   {
     id: "capture",
     number: "03",
-    title: "Consented Lead Capture",
-    subtitle: "Structured inquiry notes",
-    description: "Captures essential caller details—including customer name, phone number, issue description, and job site address—with explicit caller consent for accurate staff recordkeeping.",
+    title: "Consented Lead Intake",
+    subtitle: "Structured caller details",
+    description: "Captures essential caller details—including customer name, phone number, service request, and job address—with explicit caller consent for accurate staff recordkeeping.",
     icon: UserCheck,
-    tags: ["Consent Verification", "Caller Contact Info", "Problem Description"],
+    tags: ["Consented Intake", "Caller Contact Info", "Structured Lead Notes"],
   },
   {
     id: "appointments",
     number: "04",
-    title: "Callback & Appointment Requests",
-    subtitle: "Structured summaries for staff review",
-    description: "Logs caller availability and requested dates into structured inquiry summaries for staff review; automatic notifications are not yet enabled.",
+    title: "Demo & Calendar Scheduling",
+    subtitle: "15-minute demos & scoped setup",
+    description: "TapLine's own demo agent can check availability and confirm real 15-minute live demos when callers agree. Customer-specific booking and calendar integrations require individual scoping, setup, and verification before activation.",
     icon: Calendar,
-    tags: ["Requested Timing", "Staff Review Queue", "Structured Summaries"],
+    tags: ["Real 15-Min Demos", "Calendar Integration Scoping", "Staff Verification"],
   },
 ];
 
@@ -59,7 +59,7 @@ export default function AiReceptionistPilot({ className = "" }: AiReceptionistPi
   return (
     <section
       id="ai-receptionist"
-      aria-label="AI Receptionist Pilot Capabilities"
+      aria-label="AI Receptionist Capabilities"
       className={`py-[var(--section-space)] ${className}`}
     >
       <div id="pilot" aria-hidden="true" className="sr-only" />
@@ -71,15 +71,15 @@ export default function AiReceptionistPilot({ className = "" }: AiReceptionistPi
           <div className="flex items-center gap-2 mb-3">
             <div aria-hidden="true" className="h-1.5 w-3 rounded-full bg-accent" />
             <p className="text-[length:var(--text-label)] tracking-[var(--label-tracking)] uppercase text-accent font-medium">
-              PROPOSED PILOT CAPABILITIES
+              FEATURED CAPABILITIES
             </p>
           </div>
           <TwoToneSweepTitle
-            title="AI Receptionist Built for Local Service Businesses"
+            title="AI Receptionist for US Businesses"
             className="text-[length:var(--text-h1)] leading-[1.08] tracking-[var(--heading-tracking)] font-medium mb-4"
           />
           <p className="max-w-[36rem] text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed">
-            Tapline’s pilot features are engineered to handle repetitive inbound phone inquiries, deliver consistent information, and help business owners win more local customers.
+            TapLine provides 24/7 AI receptionists for service businesses across the United States to handle inbound calls, answer business FAQs, capture customer intake, and schedule live demos.
           </p>
         </div>
 
