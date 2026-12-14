@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tapline.services/sitemap.xml
+Sitemap: https://www.tapline.services/sitemap.xml
