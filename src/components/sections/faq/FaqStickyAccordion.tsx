@@ -11,32 +11,32 @@ type FaqItem = {
 
 const FAQ_ITEMS: FaqItem[] = [
   {
-    question: "What does the Tapline AI Receptionist do?",
-    answer: "Tapline provides an automated AI phone receptionist that answers inbound calls, responds to common business FAQs (hours, service areas, pricing structure), and records consented caller inquiry details for staff review.",
+    question: "What is TapLine's AI Receptionist for US businesses?",
+    answer: "TapLine provides a 24/7 AI receptionist for US businesses that automatically answers inbound phone calls, responds to business-hours and service FAQs, captures consented customer intake, and schedules live product demos.",
   },
   {
-    question: "What geographic areas does Tapline serve?",
-    answer: "Tapline serves local service businesses nationwide across the United States. Based in the Bay Area, California, our AI receptionist solutions and Google NFC review cards are available to merchants anywhere in the U.S.",
+    question: "How does demo scheduling versus customer calendar integration work?",
+    answer: "TapLine's own demo agent can check availability and confirm real 15-minute live demos when the caller agrees. Customer-specific booking and calendar integrations for your business require individual scoping, setup, and verification before activation.",
   },
   {
-    question: "Is the AI Receptionist fully automated for live customer dispatch?",
-    answer: "No. The AI receptionist is currently in pilot testing. It logs consented callback and appointment requests for human staff review. It does not automatically dispatch crews, book unverified calendars, or process live payment cards.",
+    question: "What geographic areas does TapLine serve?",
+    answer: "TapLine serves local service businesses nationwide across the United States. Based in the Bay Area, California, our 24/7 AI receptionist solution, client onboarding, and physical Google NFC review cards are available to merchants in all 50 states.",
   },
   {
-    question: "How does caller forwarding work with my existing phone number?",
-    answer: "You simply configure standard conditional call forwarding with your existing phone carrier (AT&T, Verizon, T-Mobile, etc.) to forward unanswered or after-hours calls to your assigned Tapline demo line (669-279-4672 or your dedicated pilot line). For onboarding assistance, talk to a real person at (415) 530-1293.",
+    question: "How does call forwarding and business-hours configuration work?",
+    answer: "Onboarding begins with setting up your business operating hours, service areas, and custom FAQ rules. You then enable standard carrier call forwarding (AT&T, Verizon, T-Mobile, etc.) to forward unanswered or after-hours calls to your dedicated TapLine receptionist number.",
   },
   {
-    question: "Which local service industries are supported?",
-    answer: "We specialize in local service businesses nationwide including Property Management (leasing & maintenance), HVAC & Plumbing, Auto Repair & Towing, Electricians, Cleaning, Salons & Spas, and Landscaping.",
+    question: "Where can I complete the client setup intake form?",
+    answer: "You can complete the public client setup intake form online at https://docs.google.com/forms/d/e/1FAIpQLSc_i_DbYeMDAKHv9pdNezpmMxdVXFNK5jieXZ45knVMPgSIEA/viewform . This form collects your business operating hours and call handling preferences (no payment or sensitive credentials requested).",
   },
   {
-    question: "How do the proposed monthly pricing plans work?",
-    answer: "We offer three proposed pilot plans: Starter ($199/mo), Growth ($349/mo), and Pro ($499/mo). All plans allow you to test custom call flows with zero upfront credit card requirement. Pricing is finalized upon pilot setup.",
+    question: "What are TapLine's pricing plans for AI receptionists?",
+    answer: "TapLine offers three transparent monthly plans for US businesses: Starter ($199/mo), Growth ($349/mo), and Pro ($499/mo). All plans include inbound call answering, business-hours FAQ configuration, and consented lead intake. Specific scope and call usage allowances are verified prior to subscription.",
   },
   {
     question: "Are Google NFC Review Cards and Website Services still available?",
-    answer: "Yes! Tapline continues to offer verified Google NFC Review Cards ($19.99 one-time plus $3.99 U.S. shipping), Tapline Pro link analytics ($9.99/mo), and custom local website builds ($29.99/mo) as secondary services.",
+    answer: "Yes. TapLine continues to offer physical Google NFC Review Cards ($19.99 one-time plus $3.99 U.S. shipping), TapLine Pro link management ($9.99/mo), and custom local business website hosting ($29.99/mo) alongside our AI receptionist service.",
   },
 ];
 

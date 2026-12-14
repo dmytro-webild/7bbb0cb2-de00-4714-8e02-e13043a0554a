@@ -118,6 +118,17 @@ export default function Footer3Column({
                   Request a demo
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://docs.google.com/forms/d/e/1FAIpQLSc_i_DbYeMDAKHv9pdNezpmMxdVXFNK5jieXZ45knVMPgSIEA/viewform"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[length:var(--text-small)] text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:text-foreground inline-flex items-center gap-1.5"
+                >
+                  <span>Complete client setup intake</span>
+                  <ArrowUpRight className="w-3 h-3 text-muted-foreground" />
+                </a>
+              </li>
             </ul>
           </div>
 
