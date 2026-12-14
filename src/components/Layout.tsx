@@ -7,7 +7,7 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground" data-button="default" data-card="filled" data-pattern="none">
       <header data-webild-section="Header">
         <NavbarLoginTab
-          brand="tapline.services"
+          brand="TapLine"
           navItems={[
             {
               name: "AI Receptionist",
@@ -52,7 +52,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer data-webild-section="Footer" data-section="footer">
-        <Footer3Column brand="tapline.services" copyright="© 2026 tapline.services. All rights reserved." />
+        <Footer3Column brand="TapLine" copyright="© 2026 TapLine. All rights reserved." />
       </footer>
     </div>
   );
