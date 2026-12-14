@@ -7,8 +7,8 @@ type Footer3ColumnProps = {
 };
 
 export default function Footer3Column({
-  brand = "tapline.services",
-  copyright = "© 2026 tapline.services. All rights reserved.",
+  brand = "TapLine",
+  copyright = "© 2026 TapLine. All rights reserved.",
   className = "",
 }: Footer3ColumnProps) {
   return (

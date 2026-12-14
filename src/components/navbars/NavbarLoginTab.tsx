@@ -30,7 +30,7 @@ const DEFAULT_NAV: NavItem[] = [
 ];
 
 export default function NavbarLoginTab({
-  brand = "tapline.services",
+  brand = "TapLine",
   logoSrc,
   navItems = DEFAULT_NAV,
   primaryButton = { text: "Request a Demo", href: "#contact" },
