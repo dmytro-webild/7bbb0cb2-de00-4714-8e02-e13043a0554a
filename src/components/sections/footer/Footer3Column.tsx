@@ -77,7 +77,15 @@ export default function Footer3Column({
             <ul className="flex flex-col gap-2.5">
               <li>
                 <a
-                  href="#pricing"
+                  href="/about"
+                  className="text-[length:var(--text-small)] text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:text-foreground inline-flex items-center gap-1.5 font-medium text-accent"
+                >
+                  About TapLine
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#pricing"
                   className="text-[length:var(--text-small)] text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:text-foreground inline-flex items-center gap-1.5"
                 >
                   Pricing
@@ -85,7 +93,7 @@ export default function Footer3Column({
               </li>
               <li>
                 <a
-                  href="#process"
+                  href="/#process"
                   className="text-[length:var(--text-small)] text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:text-foreground inline-flex items-center gap-1.5"
                 >
                   How it works
@@ -93,7 +101,7 @@ export default function Footer3Column({
               </li>
               <li>
                 <a
-                  href="#other-services"
+                  href="/#other-services"
                   className="text-[length:var(--text-small)] text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:text-foreground inline-flex items-center gap-1.5"
                 >
                   Other services
@@ -112,7 +120,7 @@ export default function Footer3Column({
               </li>
               <li>
                 <a
-                  href="#contact"
+                  href="/#contact"
                   className="text-[length:var(--text-small)] text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:text-foreground inline-flex items-center gap-1.5"
                 >
                   Request a demo

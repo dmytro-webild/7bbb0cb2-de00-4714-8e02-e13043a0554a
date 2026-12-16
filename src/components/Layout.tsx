@@ -11,23 +11,23 @@ export default function Layout() {
           navItems={[
             {
               name: "AI Receptionist",
-              href: "#ai-receptionist"
+              href: "/#ai-receptionist"
             },
             {
               name: "How It Works",
-              href: "#process"
+              href: "/#process"
             },
             {
               name: "Pricing",
-              href: "#pricing"
+              href: "/#pricing"
             },
             {
               name: "Industries",
-              href: "#industries"
+              href: "/#industries"
             },
             {
               name: "Other Services",
-              href: "#other-services"
+              href: "/#other-services"
             },
             {
               name: "Customer Dashboard",
@@ -35,12 +35,12 @@ export default function Layout() {
             },
             {
               name: "Request a Demo",
-              href: "#contact"
+              href: "/#contact"
             }
           ]}
           primaryButton={{
             text: "Request a Demo",
-            href: "#contact"
+            href: "/#contact"
           }}
           secondaryButton={{
             text: "Customer Dashboard",

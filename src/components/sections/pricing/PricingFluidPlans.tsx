@@ -250,7 +250,7 @@ export default function PricingFluidPlans({
                   className="mt-1 h-4 w-4 shrink-0 rounded border-border text-accent focus:ring-accent accent-accent cursor-pointer"
                 />
                 <span className="text-[length:var(--text-small)] text-foreground/90 leading-snug font-normal select-none">
-                  I have received and agreed to my plan scope, call usage allowance, onboarding timeline and cancellation terms from Tapline
+                  I have received and agreed to my plan scope, call usage allowance, onboarding timeline and cancellation terms from TapLine
                 </span>
               </label>
 

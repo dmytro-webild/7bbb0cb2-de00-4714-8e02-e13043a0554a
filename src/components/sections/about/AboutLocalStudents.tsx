@@ -16,8 +16,8 @@ export default function AboutLocalStudents({
   label = "About Us",
   title = "Local students building for local shops.",
   mutedTitle = "building for local shops.",
-  description = "Tapline is run by Kian Soltani and Corey Chiang. We provide custom Google NFC review cards, website management, and AI receptionist solutions for local service businesses nationwide across the United States, based in California.",
-  ariaLabel = "About Tapline",
+  description = "TapLine is run by Kian Soltani and Corey Chiang. We provide custom Google NFC review cards, website management, and AI receptionist solutions for local service businesses nationwide across the United States, based in California.",
+  ariaLabel = "About TapLine",
   className = "",
 }: AboutLocalStudentsProps) {
   const reduce = useReducedMotion() ?? false;
