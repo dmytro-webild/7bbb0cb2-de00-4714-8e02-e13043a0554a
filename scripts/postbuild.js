@@ -18,7 +18,7 @@ if (!fs.existsSync(aboutDir)) {
 let indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
 
 const aboutTitle = "About TapLine | AI Receptionists for Small Businesses";
-const aboutDesc = "Learn how TapLine provides 24/7 AI receptionists for small businesses across the United States to answer routine questions, collect caller callback details, and keep staff focused on work.";
+const aboutDesc = "Meet TapLine, a Bay Area team offering 24/7 AI receptionists across the US. Learn how we handle calls and what happens after a callback request.";
 const aboutUrl = "https://www.tapline.services/about";
 
 let aboutHtml = indexHtml;
