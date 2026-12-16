@@ -2,10 +2,14 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
   ],
-  "buildCommand": "vite build",
+  "buildCommand": "tsc -b && vite build && node scripts/postbuild.js",
   "installCommand": "pnpm install --no-frozen-lockfile"
 }

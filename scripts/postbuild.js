@@ -65,6 +65,21 @@ aboutHtml = aboutHtml.replace(
   `<meta name="twitter:description" content="${aboutDesc}" />`
 );
 
+// Replace #root contents with About-specific fallback
+const aboutRootFallback = `<div id="root">
+      <header>
+        <nav>
+          <a href="/">Home</a> | <a href="/about">About</a>
+        </nav>
+      </header>
+      <main>
+        <h1>About TapLine</h1>
+        <p>TapLine helps small businesses across the United States answer calls while their teams are working. Our AI receptionist answers routine questions and collects caller details with permission so staff can follow up.</p>
+      </main>
+    </div>`;
+
+aboutHtml = aboutHtml.replace(/<div id="root">[\s\S]*?<\/div>/i, aboutRootFallback);
+
 // Add AboutPage schema if script tag exists
 const aboutSchema = {
   "@context": "https://schema.org",
@@ -90,7 +105,8 @@ const schemaScriptTag = `<script type="application/ld+json">\n${JSON.stringify(a
 aboutHtml = aboutHtml.replace('</head>', `  ${schemaScriptTag}\n</head>`);
 
 fs.writeFileSync(path.join(aboutDir, 'index.html'), aboutHtml, 'utf8');
-console.log('Successfully created static build output at dist/about/index.html');
+fs.writeFileSync(path.join(distDir, 'about.html'), aboutHtml, 'utf8');
+console.log('Successfully created static build output at dist/about/index.html and dist/about.html');
 
 // 2. Ensure dist/tapline-social.png exists and is copied from public/ if missing
 const publicSocialPng = path.resolve(process.cwd(), 'public/tapline-social.png');
