@@ -2,57 +2,12 @@ import { useEffect } from "react";
 import { Phone, PhoneCall, Mail, ArrowLeft, Sliders, MessageSquareText, MapPin, AlertCircle, CheckCircle2 } from "lucide-react";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
 import StrandField from "@/components/kit/StrandField";
+import { updateRouteMetadata, ABOUT_ROUTE_META, HOME_ROUTE_META } from "@/utils/meta";
 
 export default function AboutPage() {
   useEffect(() => {
     // Page metadata setup for /about
-    document.title = "About TapLine | AI Receptionists for Small Businesses";
-
-    let metaDesc = document.querySelector('meta[name="description"]');
-    if (!metaDesc) {
-      metaDesc = document.createElement("meta");
-      metaDesc.setAttribute("name", "description");
-      document.head.appendChild(metaDesc);
-    }
-    metaDesc.setAttribute(
-      "content",
-      "Learn how TapLine provides 24/7 AI receptionists for small businesses across the United States to answer routine questions, collect caller callback details, and keep staff focused on work."
-    );
-
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement("link");
-      canonical.setAttribute("rel", "canonical");
-      document.head.appendChild(canonical);
-    }
-    canonical.setAttribute("href", "https://www.tapline.services/about");
-
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (!ogUrl) {
-      ogUrl = document.createElement("meta");
-      ogUrl.setAttribute("property", "og:url");
-      document.head.appendChild(ogUrl);
-    }
-    ogUrl.setAttribute("content", "https://www.tapline.services/about");
-
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (!ogTitle) {
-      ogTitle = document.createElement("meta");
-      ogTitle.setAttribute("property", "og:title");
-      document.head.appendChild(ogTitle);
-    }
-    ogTitle.setAttribute("content", "About TapLine | AI Receptionists for Small Businesses");
-
-    let ogDesc = document.querySelector('meta[property="og:description"]');
-    if (!ogDesc) {
-      ogDesc = document.createElement("meta");
-      ogDesc.setAttribute("property", "og:description");
-      document.head.appendChild(ogDesc);
-    }
-    ogDesc.setAttribute(
-      "content",
-      "Learn how TapLine provides 24/7 AI receptionists for small businesses across the United States to answer routine questions, collect caller callback details, and keep staff focused on work."
-    );
+    updateRouteMetadata(ABOUT_ROUTE_META);
 
     // Inject AboutPage JSON-LD referencing Organization
     const scriptId = "json-ld-about-page";
@@ -90,8 +45,8 @@ export default function AboutPage() {
     window.scrollTo(0, 0);
 
     return () => {
-      // Revert title when unmounting if needed
-      document.title = "TapLine | AI Receptionist for Small Businesses";
+      // Revert metadata when unmounting back to homepage metadata
+      updateRouteMetadata(HOME_ROUTE_META);
       if (script && script.parentNode) {
         script.parentNode.removeChild(script);
       }

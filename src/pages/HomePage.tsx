@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import StrandField from "@/components/kit/StrandField";
 import HeroFluidDashboard from "@/components/sections/hero/HeroFluidDashboard";
 import ProcessFluidSteps from "@/components/sections/features/ProcessFluidSteps";
@@ -7,8 +8,13 @@ import PricingFluidPlans from "@/components/sections/pricing/PricingFluidPlans";
 import OtherServices from "@/components/sections/about/OtherServices";
 import FaqStickyAccordion from "@/components/sections/faq/FaqStickyAccordion";
 import ContactFluidForm from "@/components/sections/contact/ContactFluidForm";
+import { updateRouteMetadata, HOME_ROUTE_META } from "@/utils/meta";
 
 export default function HomePage() {
+  useEffect(() => {
+    updateRouteMetadata(HOME_ROUTE_META);
+  }, []);
+
   return (
     <div className="relative isolate bg-background text-foreground min-h-screen overflow-x-clip">
       <StrandField />
