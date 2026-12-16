@@ -179,7 +179,7 @@ export default function LocalAssociations({
   label = "West Valley Community Standing",
   title = "Recognized by local chambers & verified business networks.",
   mutedTitle = "verified business networks.",
-  description = "Tapline serves local service businesses nationwide across the United States, based in the Bay Area, California.",
+  description = "TapLine serves local service businesses nationwide across the United States, based in the Bay Area, California.",
   button = { text: "Get free mockup", href: "#contact" },
   items = DEFAULT_ITEMS,
   className = "",

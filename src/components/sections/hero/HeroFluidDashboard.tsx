@@ -17,7 +17,7 @@ type HeroFluidDashboardProps = {
 export default function HeroFluidDashboard({
   tag = "24/7 AI RECEPTIONIST FOR US BUSINESSES",
   title = "Your next customer is calling. Make sure someone answers.",
-  description = "TapLine provides 24/7 AI receptionists for US service businesses nationwide. Our AI receptionist answers inbound phone calls, responds to business-hours FAQs, captures consented customer intake, and confirms real 15-minute live demos.",
+  description = "TapLine provides 24/7 AI receptionists for US small businesses. Our AI receptionist answers inbound calls, handles routine FAQs, and captures consented caller details for team follow-up. Live 15-minute demo scheduling is available; custom client calendar integration requires individual scoping.",
   primaryButton = { text: "Call the live demo", href: "tel:+16692794672" },
   secondaryButton = { text: "See plans", href: "#pricing" },
   className = "",

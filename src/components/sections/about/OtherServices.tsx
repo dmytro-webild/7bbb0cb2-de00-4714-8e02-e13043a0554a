@@ -41,7 +41,7 @@ const OFFERS: ServiceOffer[] = [
   },
   {
     id: "pro-dashboard",
-    title: "Tapline Pro Dashboard",
+    title: "TapLine Pro Dashboard",
     price: "$9.99",
     period: "/month",
     badge: "Link & Hardware Analytics",
@@ -109,7 +109,7 @@ export default function OtherServices({ className = "" }: OtherServicesProps) {
             className="text-[length:var(--text-h1)] leading-[1.08] tracking-[var(--heading-tracking)] font-medium mb-4"
           />
           <p className="max-w-[36rem] text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed">
-            In addition to our AI receptionist pilot, Tapline supports local merchants nationwide with physical counter review cards, link management, and custom website hosting.
+            In addition to our AI receptionist pilot, TapLine supports local merchants nationwide with physical counter review cards, link management, and custom website hosting.
           </p>
         </div>
 
@@ -190,7 +190,7 @@ export default function OtherServices({ className = "" }: OtherServicesProps) {
                             onChange={(e) => setWebAgreed(e.target.checked)}
                             className="mt-0.5 h-3.5 w-3.5 shrink-0 rounded border-border text-accent accent-accent cursor-pointer"
                           />
-                          <span>I have agreed to my website project scope, setup timeline and terms with Tapline</span>
+                          <span>I have agreed to my website project scope, setup timeline and terms with TapLine</span>
                         </label>
                         <a
                           href={webAgreed ? offer.stripeUrl : "#other-services"}

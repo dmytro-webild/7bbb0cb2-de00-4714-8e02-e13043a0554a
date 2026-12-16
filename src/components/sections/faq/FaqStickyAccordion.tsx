@@ -38,6 +38,14 @@ const FAQ_ITEMS: FaqItem[] = [
     question: "Are Google NFC Review Cards and Website Services still available?",
     answer: "Yes. TapLine continues to offer physical Google NFC Review Cards ($19.99 one-time plus $3.99 U.S. shipping), TapLine Pro link management ($9.99/mo), and custom local business website hosting ($29.99/mo) alongside our AI receptionist service.",
   },
+  {
+    question: "What information can TapLine collect for a callback?",
+    answer: "For example, a mobile detailer can set up TapLine to collect the customer's vehicle details, requested service (such as interior detailing or ceramic coating), city, caller name, and callback number with explicit permission so staff can return the call with accurate details.",
+  },
+  {
+    question: "Does a callback request mean a job is booked?",
+    answer: "No. A callback request collects caller information for staff follow-up and does not constitute a confirmed job booking. Only confirmed appointments are bookings. Note that TapLine's own 15-minute live demo booking is separate from client calendar integration, which requires individual setup and scoping.",
+  },
 ];
 
 type FaqStickyAccordionProps = {
