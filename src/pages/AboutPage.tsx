@@ -369,7 +369,7 @@ export default function AboutPage() {
             </div>
 
             <p className="text-[length:var(--text-body-lg)] text-muted-foreground leading-relaxed max-w-3xl mb-8">
-              AI receptionist services are available nationwide in the US. We also build websites and visit businesses in California’s South Bay for NFC review cards.
+              AI receptionist services are available nationwide in the US. We also build websites and visit businesses across the San Francisco Bay Area for NFC review cards.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -399,14 +399,14 @@ export default function AboutPage() {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <h3 className="text-[length:var(--text-h3)] font-medium text-foreground">
-                    South Bay & Additional Services
+                    San Francisco Bay Area & Additional Services
                   </h3>
                 </div>
                 <p className="text-[length:var(--text-small)] text-muted-foreground leading-relaxed mb-4">
-                  In addition to AI receptionist services, we build custom business websites and physically visit local merchants in California’s South Bay (Campbell, San Jose, Santa Clara, Sunnyvale, Cupertino, Saratoga, Los Gatos) for Google NFC review card setups.
+                  In addition to AI receptionist services, we build custom business websites and physically visit local merchants across the San Francisco Bay Area (not only South Bay cities like Campbell, San Jose, Santa Clara, Sunnyvale, Cupertino, Saratoga, and Los Gatos) for Google NFC review card setups.
                 </p>
                 <div className="flex flex-wrap gap-2 text-[11px] font-mono text-muted-foreground">
-                  <span className="bg-foreground/5 px-2.5 py-1 rounded border border-foreground/10">South Bay In-Person Visits</span>
+                  <span className="bg-foreground/5 px-2.5 py-1 rounded border border-foreground/10">Bay Area In-Person Visits</span>
                   <span className="bg-foreground/5 px-2.5 py-1 rounded border border-foreground/10">Google NFC Review Cards</span>
                   <span className="bg-foreground/5 px-2.5 py-1 rounded border border-foreground/10">Custom Business Websites</span>
                 </div>
