@@ -60,13 +60,13 @@ export function updateRouteMetadata(config: RouteMetadata) {
 
 export const HOME_ROUTE_META: RouteMetadata = {
   title: "TapLine | AI Receptionist for Small Businesses",
-  description: "TapLine provides 24/7 AI receptionists for US businesses to answer inbound calls, capture customer intake, configure business hours, and schedule live demos nationwide.",
+  description: "TapLine’s 24/7 AI receptionist answers calls, handles common questions and takes callback details for US small businesses. Try the live demo.",
   canonicalUrl: "https://www.tapline.services/",
   ogUrl: "https://www.tapline.services/",
   ogTitle: "TapLine | AI Receptionist for Small Businesses",
-  ogDescription: "TapLine provides 24/7 AI receptionists for US businesses to answer inbound calls, capture customer intake, configure business hours, and schedule live demos nationwide.",
+  ogDescription: "TapLine’s 24/7 AI receptionist answers calls, handles common questions and takes callback details for US small businesses. Try the live demo.",
   twitterTitle: "TapLine | AI Receptionist for Small Businesses",
-  twitterDescription: "TapLine provides 24/7 AI receptionists for US businesses to answer inbound calls, capture customer intake, configure business hours, and schedule live demos nationwide.",
+  twitterDescription: "TapLine’s 24/7 AI receptionist answers calls, handles common questions and takes callback details for US small businesses. Try the live demo.",
   ogImage: "https://www.tapline.services/tapline-social.png",
   twitterImage: "https://www.tapline.services/tapline-social.png",
   imageAlt: "TapLine 24/7 AI Receptionist",
@@ -78,13 +78,13 @@ export const HOME_ROUTE_META: RouteMetadata = {
 
 export const ABOUT_ROUTE_META: RouteMetadata = {
   title: "About TapLine | AI Receptionists for Small Businesses",
-  description: "Learn how TapLine provides 24/7 AI receptionists for small businesses across the United States to answer routine questions, collect caller callback details, and keep staff focused on work.",
+  description: "Meet TapLine, a Bay Area team offering 24/7 AI receptionists across the US. Learn how we handle calls and what happens after a callback request.",
   canonicalUrl: "https://www.tapline.services/about",
   ogUrl: "https://www.tapline.services/about",
   ogTitle: "About TapLine | AI Receptionists for Small Businesses",
-  ogDescription: "Learn how TapLine provides 24/7 AI receptionists for small businesses across the United States to answer routine questions, collect caller callback details, and keep staff focused on work.",
+  ogDescription: "Meet TapLine, a Bay Area team offering 24/7 AI receptionists across the US. Learn how we handle calls and what happens after a callback request.",
   twitterTitle: "About TapLine | AI Receptionists for Small Businesses",
-  twitterDescription: "Learn how TapLine provides 24/7 AI receptionists for small businesses across the United States to answer routine questions, collect caller callback details, and keep staff focused on work.",
+  twitterDescription: "Meet TapLine, a Bay Area team offering 24/7 AI receptionists across the US. Learn how we handle calls and what happens after a callback request.",
   ogImage: "https://www.tapline.services/tapline-social.png",
   twitterImage: "https://www.tapline.services/tapline-social.png",
   imageAlt: "TapLine 24/7 AI Receptionist",

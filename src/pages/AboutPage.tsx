@@ -26,7 +26,7 @@ export default function AboutPage() {
       "url": "https://www.tapline.services/about",
       "name": "About TapLine | AI Receptionists for Small Businesses",
       "description":
-        "Learn how TapLine provides 24/7 AI receptionists for small businesses across the United States to answer routine questions, collect caller callback details, and keep staff focused on work.",
+        "Meet TapLine, a Bay Area team offering 24/7 AI receptionists across the US. Learn how we handle calls and what happens after a callback request.",
       "isPartOf": {
         "@type": "WebSite",
         "name": "TapLine",
