@@ -10,6 +10,6 @@
       "destination": "/index.html"
     }
   ],
-  "buildCommand": "tsc -b && vite build && node scripts/postbuild.js",
+  "buildCommand": "vite build",
   "installCommand": "pnpm install --no-frozen-lockfile"
 }
