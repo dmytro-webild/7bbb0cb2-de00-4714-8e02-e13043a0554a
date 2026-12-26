@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import StrandField from "@/components/kit/StrandField";
 import HeroFluidDashboard from "@/components/sections/hero/HeroFluidDashboard";
+import GoogleNfcReviewCards from "@/components/sections/features/GoogleNfcReviewCards";
 import ProcessFluidSteps from "@/components/sections/features/ProcessFluidSteps";
 import AiReceptionistPilot from "@/components/sections/features/AiReceptionistPilot";
 import IntegrationsTileGrid from "@/components/sections/features/IntegrationsTileGrid";
@@ -39,6 +40,15 @@ export default function HomePage() {
             href: "#pricing",
           }}
         />
+      </div>
+
+      {/* Featured Google NFC Review Cards Section */}
+      <div
+        data-webild-section="GoogleNfcReviewCards"
+        data-webild-section-id="GoogleNfcReviewCards-1"
+        data-section="nfc-cards"
+      >
+        <GoogleNfcReviewCards />
       </div>
 
       {/* How It Works / Onboarding Process Section */}
