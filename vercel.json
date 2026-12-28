@@ -6,10 +6,18 @@
       "destination": "/about/index.html"
     },
     {
+      "source": "/thank-you",
+      "destination": "/thank-you/index.html"
+    },
+    {
+      "source": "/thank-you/",
+      "destination": "/thank-you/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
   ],
-  "buildCommand": "vite build",
+  "buildCommand": "vite build && node scripts/postbuild.js",
   "installCommand": "pnpm install --no-frozen-lockfile"
 }

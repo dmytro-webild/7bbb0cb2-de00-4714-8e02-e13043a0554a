@@ -108,6 +108,78 @@ fs.writeFileSync(path.join(aboutDir, 'index.html'), aboutHtml, 'utf8');
 fs.writeFileSync(path.join(distDir, 'about.html'), aboutHtml, 'utf8');
 console.log('Successfully created static build output at dist/about/index.html and dist/about.html');
 
+// 1b. Create static /thank-you/index.html with noindex and standalone fallback
+const thankYouDir = path.join(distDir, 'thank-you');
+if (!fs.existsSync(thankYouDir)) {
+  fs.mkdirSync(thankYouDir, { recursive: true });
+}
+
+const thankYouTitle = "Thank you | Tapline";
+const thankYouDesc = "One last step to personalize your Google Review Cards from TapLine.";
+const thankYouUrl = "https://www.tapline.services/thank-you";
+
+let thankYouHtml = indexHtml;
+
+thankYouHtml = thankYouHtml.replace(
+  /<link rel="canonical" href="[^"]*"\s*\/?>/i,
+  `<link rel="canonical" href="${thankYouUrl}" />\n    <meta name="robots" content="noindex" />`
+);
+thankYouHtml = thankYouHtml.replace(
+  /<title>[^<]*<\/title>/i,
+  `<title>${thankYouTitle}</title>`
+);
+thankYouHtml = thankYouHtml.replace(
+  /<meta name="description" content="[^"]*"\s*\/?>/i,
+  `<meta name="description" content="${thankYouDesc}" />`
+);
+thankYouHtml = thankYouHtml.replace(
+  /<meta property="og:url" content="[^"]*"\s*\/?>/i,
+  `<meta property="og:url" content="${thankYouUrl}" />`
+);
+thankYouHtml = thankYouHtml.replace(
+  /<meta property="og:title" content="[^"]*"\s*\/?>/i,
+  `<meta property="og:title" content="${thankYouTitle}" />`
+);
+thankYouHtml = thankYouHtml.replace(
+  /<meta property="og:description" content="[^"]*"\s*\/?>/i,
+  `<meta property="og:description" content="${thankYouDesc}" />`
+);
+thankYouHtml = thankYouHtml.replace(
+  /<meta name="twitter:title" content="[^"]*"\s*\/?>/i,
+  `<meta name="twitter:title" content="${thankYouTitle}" />`
+);
+thankYouHtml = thankYouHtml.replace(
+  /<meta name="twitter:description" content="[^"]*"\s*\/?>/i,
+  `<meta name="twitter:description" content="${thankYouDesc}" />`
+);
+thankYouHtml = thankYouHtml.replace(
+  /\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
+  ''
+);
+
+const thankYouRootFallback = `<div id="root">
+      <header>
+        <a href="/">TapLine</a>
+      </header>
+      <main>
+        <h1>Thank you for your order!</h1>
+        <p>One last step to personalize your Google Review Cards.</p>
+        <ol>
+          <li>Use the email address you used at checkout.</li>
+          <li>Include your business name and Google review link.</li>
+          <li>Attach your logo if you want it printed.</li>
+        </ol>
+        <p><a href="mailto:support@tapline.services?subject=Google%20Review%20Card%20setup">Email my card details</a> (support@tapline.services)</p>
+        <p><a href="/">Back to Tapline</a></p>
+      </main>
+    </div>`;
+
+thankYouHtml = thankYouHtml.replace(/<div id="root">[\s\S]*?<\/div>/i, thankYouRootFallback);
+
+fs.writeFileSync(path.join(thankYouDir, 'index.html'), thankYouHtml, 'utf8');
+fs.writeFileSync(path.join(distDir, 'thank-you.html'), thankYouHtml, 'utf8');
+console.log('Successfully created static build output at dist/thank-you/index.html and dist/thank-you.html');
+
 // 2. Ensure dist/tapline-social.png exists and is copied from public/ if missing
 const publicSocialPng = path.resolve(process.cwd(), 'public/tapline-social.png');
 const distSocialPng = path.join(distDir, 'tapline-social.png');

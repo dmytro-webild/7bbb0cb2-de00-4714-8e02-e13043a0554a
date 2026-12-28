@@ -5,6 +5,7 @@ import { routes } from './routes'
 import Layout from './components/Layout'
 
 const pages = import.meta.glob('./pages/*.tsx')
+const ThankYouPage = lazy(() => import('./pages/ThankYouPage'))
 
 function getPageComponent(pageFile: string) {
   const key = `./pages/${pageFile}.tsx`
@@ -225,6 +226,7 @@ function App() {
           }
         >
           <Routes>
+            <Route path="/thank-you" element={<ThankYouPage />} />
             <Route element={<Layout />}>
               {routes.map((route) => {
                 const Page = getPageComponent(route.pageFile)
