@@ -14,6 +14,7 @@ export interface RouteMetadata {
   imageHeight?: string;
   ogType?: string;
   twitterCard?: string;
+  robots?: string;
 }
 
 export function updateRouteMetadata(config: RouteMetadata) {
@@ -29,6 +30,13 @@ export function updateRouteMetadata(config: RouteMetadata) {
     el.setAttribute("content", content);
   };
 
+  const removeMeta = (attrName: 'name' | 'property', attrValue: string) => {
+    const el = document.querySelector(`meta[${attrName}="${attrValue}"]`);
+    if (el && el.parentNode) {
+      el.parentNode.removeChild(el);
+    }
+  };
+
   const setLink = (rel: string, href: string) => {
     let el = document.querySelector(`link[rel="${rel}"]`);
     if (!el) {
@@ -41,6 +49,12 @@ export function updateRouteMetadata(config: RouteMetadata) {
 
   setLink("canonical", config.canonicalUrl);
   setMeta("name", "description", config.description);
+
+  if (config.robots) {
+    setMeta("name", "robots", config.robots);
+  } else {
+    removeMeta("name", "robots");
+  }
 
   setMeta("property", "og:type", config.ogType || "website");
   setMeta("property", "og:url", config.ogUrl);
@@ -92,4 +106,23 @@ export const ABOUT_ROUTE_META: RouteMetadata = {
   imageHeight: "630",
   ogType: "website",
   twitterCard: "summary_large_image"
+};
+
+export const THANK_YOU_ROUTE_META: RouteMetadata = {
+  title: "Thank you | Tapline",
+  description: "One last step to personalize your Google Review Cards from TapLine.",
+  canonicalUrl: "https://www.tapline.services/thank-you",
+  ogUrl: "https://www.tapline.services/thank-you",
+  ogTitle: "Thank you | Tapline",
+  ogDescription: "One last step to personalize your Google Review Cards from TapLine.",
+  twitterTitle: "Thank you | Tapline",
+  twitterDescription: "One last step to personalize your Google Review Cards from TapLine.",
+  ogImage: "https://www.tapline.services/tapline-social.png",
+  twitterImage: "https://www.tapline.services/tapline-social.png",
+  imageAlt: "TapLine 24/7 AI Receptionist",
+  imageWidth: "1200",
+  imageHeight: "630",
+  ogType: "website",
+  twitterCard: "summary_large_image",
+  robots: "noindex"
 };
