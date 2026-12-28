@@ -18,6 +18,6 @@
       "destination": "/index.html"
     }
   ],
-  "buildCommand": "vite build && node scripts/postbuild.js",
+  "buildCommand": "vite build",
   "installCommand": "pnpm install --no-frozen-lockfile"
 }
