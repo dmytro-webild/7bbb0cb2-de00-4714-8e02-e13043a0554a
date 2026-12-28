@@ -10,6 +10,10 @@ export default function Layout() {
           brand="TapLine"
           navItems={[
             {
+              name: "Review Cards",
+              href: "/#nfc-cards"
+            },
+            {
               name: "AI Receptionist",
               href: "/#ai-receptionist"
             },
@@ -28,14 +32,6 @@ export default function Layout() {
             {
               name: "Other Services",
               href: "/#other-services"
-            },
-            {
-              name: "Customer Dashboard",
-              href: "https://tapline-pro.vercel.app"
-            },
-            {
-              name: "Request a Demo",
-              href: "/#contact"
             }
           ]}
           primaryButton={{

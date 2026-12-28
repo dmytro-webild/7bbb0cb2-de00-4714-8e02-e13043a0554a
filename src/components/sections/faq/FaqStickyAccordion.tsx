@@ -36,7 +36,7 @@ const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: "Are Google NFC Review Cards and Website Services still available?",
-    answer: "Yes. TapLine continues to offer physical Google NFC Review Cards ($19.99 one-time plus $3.99 U.S. shipping), TapLine Pro link management ($9.99/mo), and custom local business website hosting ($29.99/mo) alongside our AI receptionist service.",
+    answer: "Yes. TapLine continues to offer physical Google Review Cards ($20 each for 1–5, $15 each for 6–10, and $10 for each additional card; US standard shipping is $3.99 for 1–4 cards or free for 5+, tax at checkout), TapLine Pro link management ($9.99/mo), and custom local business website hosting ($29.99/mo) alongside our AI receptionist service.",
   },
   {
     question: "What information can TapLine collect for a callback?",

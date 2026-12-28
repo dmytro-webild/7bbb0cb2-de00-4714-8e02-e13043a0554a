@@ -21,22 +21,21 @@ type ServiceOffer = {
 const OFFERS: ServiceOffer[] = [
   {
     id: "nfc-cards",
-    title: "Google NFC Review Cards",
-    price: "$19.99",
-    period: "one-time",
+    title: "Google Review Cards",
+    price: "$20",
+    period: "each (1–5)",
     badge: "Hardware & Tap Cards",
-    description: "Custom printed tap cards for your checkout counter. Customers tap their smartphone to instantly open your Google review profile. Ships anywhere in the U.S. ($3.99 standard U.S. shipping, 3–6 business days, tax calculated at checkout).",
+    description: "Customers tap or scan to open your Google review page. Custom logo included. No subscription. First 5 at $20 each, next 5 at $15 each, then $10 each. US standard shipping $3.99 (1–4) or free (5+).",
     features: [
       "Custom printed business card with logo",
       "Instant tap-to-review NFC chip & QR fallback",
-      "Standard U.S. shipping $3.99 (3–6 business days)",
+      "Volume pricing: $20 (1–5) · $15 (6–10) · $10 (11+)",
+      "US standard shipping $3.99 (1–4) · Free for 5+",
       "No recurring monthly subscription fees",
-      "Add NFC card to website build for $19.99",
     ],
-    ctaText: "Buy NFC Card — $19.99",
-    ctaHref: "https://buy.stripe.com/28EeVdgYX3Tcg8X44Q3oA03",
-    stripeUrl: "https://buy.stripe.com/28EeVdgYX3Tcg8X44Q3oA03",
-    isExternal: true,
+    ctaText: "Select quantity & buy",
+    ctaHref: "#nfc-cards",
+    isExternal: false,
     icon: Nfc,
   },
   {
@@ -66,7 +65,7 @@ const OFFERS: ServiceOffer[] = [
     description: "Mobile-first website build for local service businesses with custom domain setup and Google Maps profile integration. First 3 builds free; then $29.99/mo, cancel anytime.",
     features: [
       "First 3 builds free; then $29.99/mo, cancel anytime",
-      "Add an NFC card for $19.99 one-time ($19.99 + $29.99/mo bundle)",
+      "Add a Google Review Card from $20 one-time ($20 + $29.99/mo bundle)",
       "Mobile-optimized responsive design",
       "High-speed hosting & custom domain included",
       "Google Business & Maps integration",
@@ -173,10 +172,10 @@ export default function OtherServices({ className = "" }: OtherServicesProps) {
                     {offer.id === "nfc-cards" && (
                       <div className="mt-3 text-center">
                         <a
-                          href="#contact"
+                          href="mailto:support@tapline.services?subject=Bulk%20Google%20Review%20Cards%20Order%20(12%2B)"
                           className="text-[12px] text-muted-foreground hover:text-foreground underline transition-colors"
                         >
-                          Request custom design or bulk quote
+                          12+ cards? Email support@tapline.services
                         </a>
                       </div>
                     )}

@@ -54,7 +54,7 @@ export default function AboutPage() {
   }, []);
 
   return (
-    <div className="relative isolate bg-background text-foreground min-h-screen overflow-x-clip pt-24 pb-[var(--section-space)]">
+    <div className="relative isolate bg-background text-foreground min-h-screen overflow-x-clip pt-24 md:pt-32 pb-[var(--section-space)]">
       <StrandField />
 
       <div className="mx-auto w-[var(--container)] px-4 sm:px-6">
