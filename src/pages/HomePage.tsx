@@ -19,7 +19,16 @@ export default function HomePage() {
   return (
     <div className="relative isolate bg-background text-foreground min-h-screen overflow-x-clip">
       <StrandField />
-      
+
+      {/* Featured Google Review Cards Section */}
+      <div
+        data-webild-section="GoogleNfcReviewCards"
+        data-webild-section-id="GoogleNfcReviewCards-1"
+        data-section="nfc-cards"
+      >
+        <GoogleNfcReviewCards />
+      </div>
+
       {/* Hero Section */}
       <div
         id="hero"
@@ -40,15 +49,6 @@ export default function HomePage() {
             href: "#pricing",
           }}
         />
-      </div>
-
-      {/* Featured Google NFC Review Cards Section */}
-      <div
-        data-webild-section="GoogleNfcReviewCards"
-        data-webild-section-id="GoogleNfcReviewCards-1"
-        data-section="nfc-cards"
-      >
-        <GoogleNfcReviewCards />
       </div>
 
       {/* How It Works / Onboarding Process Section */}

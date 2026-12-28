@@ -20,13 +20,12 @@ type NavbarLoginTabProps = {
 };
 
 const DEFAULT_NAV: NavItem[] = [
-  { name: "AI Receptionist", href: "#ai-receptionist" },
-  { name: "How It Works", href: "#process" },
-  { name: "Pricing", href: "#pricing" },
-  { name: "Industries", href: "#industries" },
-  { name: "Other Services", href: "#other-services" },
-  { name: "Customer Dashboard", href: "https://tapline-pro.vercel.app" },
-  { name: "Request a Demo", href: "#contact" },
+  { name: "Review Cards", href: "/#nfc-cards" },
+  { name: "AI Receptionist", href: "/#ai-receptionist" },
+  { name: "How It Works", href: "/#process" },
+  { name: "Pricing", href: "/#pricing" },
+  { name: "Industries", href: "/#industries" },
+  { name: "Other Services", href: "/#other-services" },
 ];
 
 export default function NavbarLoginTab({
@@ -54,24 +53,45 @@ export default function NavbarLoginTab({
     <>
       <header
         data-section="navbar"
-        className={`fixed inset-x-0 top-0 z-50 h-16 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
           scrolled || open
-            ? "border-b border-foreground/10 bg-background/80 backdrop-blur-md shadow-xs"
-            : "border-b border-transparent bg-transparent"
+            ? "border-b border-foreground/10 bg-background/85 backdrop-blur-md shadow-xs"
+            : "border-b border-transparent bg-background/70 backdrop-blur-xs"
         }`}
       >
-        <div className="mx-auto flex h-full w-[var(--container)] items-center justify-between gap-4">
+        {/* Top Phone Bar (tablet & desktop) */}
+        <div className="hidden md:block h-8 border-b border-foreground/10 bg-foreground/[0.025]">
+          <div className="mx-auto flex h-full w-[var(--container)] items-center justify-end gap-4 text-[12px]">
+            <a
+              href="tel:+16692794672"
+              className="inline-flex items-center gap-1.5 font-medium text-accent hover:underline transition-colors whitespace-nowrap"
+            >
+              <Phone className="w-3 h-3 shrink-0" />
+              <span>Call AI demo: (669) 279-4672</span>
+            </a>
+            <span aria-hidden="true" className="h-3 w-px bg-foreground/15" />
+            <a
+              href="tel:+14155301293"
+              className="inline-flex items-center gap-1.5 font-medium text-foreground/85 hover:text-foreground hover:underline transition-colors whitespace-nowrap"
+            >
+              <PhoneCall className="w-3 h-3 text-accent shrink-0" />
+              <span>Talk to a real person: (415) 530-1293</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="mx-auto flex h-16 w-[var(--container)] items-center justify-between gap-2 sm:gap-4">
           
           {/* Brand Logo */}
-          <a href="#" className="flex min-w-0 shrink-0 items-center gap-2.5">
+          <a href="#" className="flex min-w-0 shrink-0 items-center gap-2">
             {logoSrc ? (
               <Media src={logoSrc} alt={brand} className="h-7 w-auto object-contain" />
             ) : (
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-accent text-accent-foreground font-mono text-[11px] font-bold">
                   AI
                 </div>
-                <span className="text-[length:var(--text-body-lg)] font-medium tracking-tight text-foreground">
+                <span className="text-[15px] sm:text-[length:var(--text-body-lg)] font-medium tracking-tight text-foreground">
                   {brand}
                 </span>
               </div>
@@ -80,39 +100,36 @@ export default function NavbarLoginTab({
 
           {/* Nav Items */}
           {navItems.length > 0 && (
-            <nav className="hidden items-center gap-5 min-[1200px]:flex">
-              {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  target={item.href.startsWith("http") ? "_blank" : undefined}
-                  rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="text-[length:var(--text-small)] font-medium text-foreground/80 hover:text-foreground transition-colors whitespace-nowrap"
-                >
-                  {item.name}
-                </a>
-              ))}
+            <nav className="hidden items-center gap-3 min-[1200px]:flex">
+              {navItems.map((item) => {
+                const isReviewCards = item.href.endsWith("#nfc-cards");
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target={item.href.startsWith("http") ? "_blank" : undefined}
+                    rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className={
+                      isReviewCards
+                        ? "inline-flex items-center px-2.5 py-1 rounded-full bg-accent/10 border border-accent/25 text-accent text-[13px] font-semibold hover:bg-accent/20 transition-colors whitespace-nowrap"
+                        : "text-[13px] font-medium text-foreground/80 hover:text-foreground transition-colors whitespace-nowrap"
+                    }
+                  >
+                    {item.name}
+                  </a>
+                );
+              })}
             </nav>
           )}
 
           {/* Right Buttons */}
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            {/* Always-visible Review Cards shortcut on phones & tablets */}
             <a
-              href="tel:+16692794672"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-button)] bg-accent/10 border border-accent/20 text-accent text-[length:var(--text-small)] font-medium hover:bg-accent/20 transition-colors whitespace-nowrap"
-              title="Call AI demo"
+              href="/#nfc-cards"
+              className="min-[1200px]:hidden inline-flex items-center h-8 sm:h-9 px-2.5 sm:px-3 rounded-full bg-accent/10 border border-accent/25 text-accent text-[12px] sm:text-[13px] font-semibold hover:bg-accent/20 transition-colors whitespace-nowrap shrink-0"
             >
-              <Phone className="w-3.5 h-3.5" />
-              <span>Call AI demo: (669) 279-4672</span>
-            </a>
-
-            <a
-              href="tel:+14155301293"
-              className="hidden min-[1350px]:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[var(--radius-button)] bg-primary/10 border border-primary/20 text-foreground text-[length:var(--text-small)] font-medium hover:bg-primary/20 transition-colors whitespace-nowrap"
-            >
-              <PhoneCall className="w-3.5 h-3.5 text-accent" />
-              <span>Talk to a real person: (415) 530-1293</span>
+              Review Cards
             </a>
 
             {secondaryButton && (
@@ -120,17 +137,17 @@ export default function NavbarLoginTab({
                 href={secondaryButton.href}
                 target={secondaryButton.href.startsWith("http") ? "_blank" : undefined}
                 rel={secondaryButton.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="btn-secondary hidden h-10 px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)] min-[1200px]:inline-flex"
+                className="btn-secondary hidden h-9 px-3 rounded-[var(--radius-button)] text-[13px] min-[1200px]:inline-flex"
               >
                 <span>{secondaryButton.text}</span>
-                <ExternalLink className="w-3.5 h-3.5 text-muted-foreground ml-1" />
+                <ExternalLink className="w-3.5 h-3.5 text-muted-foreground ml-0.5" />
               </a>
             )}
 
             {primaryButton && (
               <a
                 href={primaryButton.href}
-                className="btn-primary hidden sm:inline-flex h-10 px-4 rounded-[var(--radius-button)] text-[length:var(--text-small)]"
+                className="btn-primary hidden sm:inline-flex h-9 px-3.5 rounded-[var(--radius-button)] text-[13px]"
               >
                 {primaryButton.text}
               </a>
@@ -142,7 +159,7 @@ export default function NavbarLoginTab({
               aria-expanded={open}
               aria-label={open ? closeText : menuText}
               onClick={() => setOpen(!open)}
-              className="btn-secondary relative flex size-10 items-center justify-center rounded-[var(--radius-button)] min-[1200px]:hidden cursor-pointer"
+              className="btn-secondary relative flex size-9 sm:size-10 items-center justify-center rounded-[var(--radius-button)] min-[1200px]:hidden cursor-pointer shrink-0"
             >
               <div aria-hidden="true" className={`absolute h-0.5 w-4 bg-current transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-1"}`} />
               <div aria-hidden="true" className={`absolute h-0.5 w-4 bg-current transition-transform duration-300 ${open ? "-rotate-45" : "translate-y-1"}`} />
@@ -171,7 +188,7 @@ export default function NavbarLoginTab({
               animate={{ opacity: 1, y: 0 }}
               exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-x-4 top-18 z-50 min-[1200px]:hidden"
+              className="fixed inset-x-4 top-18 md:top-[6.5rem] z-50 min-[1200px]:hidden"
             >
               <div className="kit-card p-5 flex flex-col gap-2 shadow-2xl">
                 {navItems.map((item) => (

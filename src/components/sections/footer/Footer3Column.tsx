@@ -77,6 +77,14 @@ export default function Footer3Column({
             <ul className="flex flex-col gap-2.5">
               <li>
                 <a
+                  href="/#nfc-cards"
+                  className="text-[length:var(--text-small)] text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:text-foreground inline-flex items-center gap-1.5"
+                >
+                  Review Cards
+                </a>
+              </li>
+              <li>
+                <a
                   href="/about"
                   className="text-[length:var(--text-small)] text-muted-foreground transition-colors duration-[var(--dur-fast)] hover:text-foreground inline-flex items-center gap-1.5 font-medium text-accent"
                 >
