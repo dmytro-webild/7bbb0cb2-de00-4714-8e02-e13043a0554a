@@ -1,7 +1,12 @@
 import { useState } from "react";
+import { useLenis } from "lenis/react";
 import { Nfc, Layers, Globe, Check, ExternalLink, Lock } from "lucide-react";
 import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
+import {
+  CUSTOM_WEBSITES_HASH,
+  scrollToCustomWebsites,
+} from "@/utils/customWebsitesNav";
 
 type ServiceOffer = {
   id: string;
@@ -83,12 +88,24 @@ type OtherServicesProps = {
 
 export default function OtherServices({ className = "" }: OtherServicesProps) {
   const [webAgreed, setWebAgreed] = useState(false);
+  const lenis = useLenis();
+
+  const handleCustomWebsitesClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    if (window.location.hash !== CUSTOM_WEBSITES_HASH) {
+      window.history.pushState(null, "", CUSTOM_WEBSITES_HASH);
+    }
+    scrollToCustomWebsites(lenis, { smooth: true });
+  };
 
   return (
     <section
       id="other-services"
       aria-label="Secondary Offers & Local Services"
-      className={`py-[var(--section-space)] ${className}`}
+      className={`relative z-10 py-[var(--section-space)] ${className}`}
     >
       <div id="offers" aria-hidden="true" className="sr-only" />
       <div id="about" aria-hidden="true" className="sr-only" />
@@ -117,7 +134,12 @@ export default function OtherServices({ className = "" }: OtherServicesProps) {
           {OFFERS.map((offer, idx) => {
             const Icon = offer.icon;
             return (
-              <AppearOnScroll key={offer.id} variant="fade" delay={idx * 0.08} className="h-full">
+              <AppearOnScroll
+                key={offer.id}
+                variant="fade"
+                delay={idx * 0.08}
+                className={offer.id === "website-design" ? "h-full relative z-20" : "h-full"}
+              >
                 <div className="kit-card flex h-full flex-col justify-between p-6 lg:p-8 group hover:border-foreground/20 transition-all">
                   <div>
                     <div className="flex items-center justify-between mb-4">
@@ -210,10 +232,11 @@ export default function OtherServices({ className = "" }: OtherServicesProps) {
                           <span>Subscribe ($29.99/mo)</span>
                           <ExternalLink className="w-3.5 h-3.5 opacity-70" />
                         </a>
-                        <div className="pt-1 text-center">
+                        <div className="pt-1 text-center relative z-30">
                           <a
                             href="#custom-websites"
-                            className="text-[12px] font-medium text-accent hover:text-foreground underline transition-colors"
+                            onClick={handleCustomWebsitesClick}
+                            className="relative z-30 inline-block pointer-events-auto cursor-pointer text-[12px] font-medium text-accent hover:text-foreground underline transition-colors"
                           >
                             Need ordering and booking? See the $999 custom website package
                           </a>

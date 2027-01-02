@@ -1,15 +1,220 @@
+import { useEffect, useRef } from "react";
+import { useLenis } from "lenis/react";
 import { Globe, ArrowRight, Nfc } from "lucide-react";
 import TwoToneSweepTitle from "@/components/kit/TwoToneSweepTitle";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
+import {
+  CUSTOM_WEBSITES_HASH,
+  CUSTOM_WEBSITES_ID,
+  getCustomWebsitesScrollTop,
+  scrollToCustomWebsites,
+} from "@/utils/customWebsitesNav";
+
+const SETTLE_WINDOW_MS = 2000;
+const SETTLE_DELAYS_MS = [80, 220, 500, 1000, 1600];
+const ALIGN_TOLERANCE_PX = 12;
+const USER_DRIFT_TOLERANCE_PX = 80;
+const MAX_ALIGN_ATTEMPTS = 12;
+const MODIFIER_KEYS = new Set(["Meta", "Control", "Alt", "Shift", "CapsLock"]);
 
 type CustomWebsitesProps = {
   className?: string;
 };
 
 export default function CustomWebsites({ className = "" }: CustomWebsitesProps) {
+  const lenis = useLenis();
+  const lenisRef = useRef(lenis);
+  const userInteractedRef = useRef(false);
+  const settleDoneRef = useRef(false);
+  const lastTargetTopRef = useRef<number | null>(null);
+  const isProgrammaticRef = useRef(false);
+  const alignAttemptsRef = useRef(0);
+
+  useEffect(() => {
+    lenisRef.current = lenis;
+    if (
+      lenis &&
+      !userInteractedRef.current &&
+      !settleDoneRef.current &&
+      window.location.hash === CUSTOM_WEBSITES_HASH
+    ) {
+      const targetTop = getCustomWebsitesScrollTop();
+      if (targetTop !== null && Math.abs(window.scrollY - targetTop) > ALIGN_TOLERANCE_PX) {
+        isProgrammaticRef.current = true;
+        scrollToCustomWebsites(lenis, { smooth: false });
+        lastTargetTopRef.current = targetTop;
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            isProgrammaticRef.current = false;
+          });
+        });
+      }
+    }
+  }, [lenis]);
+
+  useEffect(() => {
+    let active = true;
+    let rafId = 0;
+    let clearProgRaf1 = 0;
+    let clearProgRaf2 = 0;
+    let settleTimers: number[] = [];
+    let endTimer = 0;
+    let resizeObserver: ResizeObserver | null = null;
+    let settleCleaned = false;
+
+    const alignIfNeeded = (forceCheck = false) => {
+      if (!active || userInteractedRef.current) return;
+      if (window.location.hash !== CUSTOM_WEBSITES_HASH) return;
+      if (!forceCheck && alignAttemptsRef.current >= MAX_ALIGN_ATTEMPTS) return;
+
+      const targetTop = getCustomWebsitesScrollTop();
+      if (targetTop === null) return;
+
+      if (Math.abs(window.scrollY - targetTop) <= ALIGN_TOLERANCE_PX) {
+        lastTargetTopRef.current = targetTop;
+        return;
+      }
+
+      alignAttemptsRef.current += 1;
+      isProgrammaticRef.current = true;
+      lastTargetTopRef.current = targetTop;
+      scrollToCustomWebsites(lenisRef.current, { smooth: false });
+
+      cancelAnimationFrame(clearProgRaf1);
+      cancelAnimationFrame(clearProgRaf2);
+      clearProgRaf1 = requestAnimationFrame(() => {
+        clearProgRaf2 = requestAnimationFrame(() => {
+          isProgrammaticRef.current = false;
+        });
+      });
+    };
+
+    const scheduleAlign = () => {
+      if (!active || userInteractedRef.current) return;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => alignIfNeeded());
+    };
+
+    const onWheel = () => markUserInteracted();
+    const onTouchStart = () => markUserInteracted();
+    const onTouchMove = () => markUserInteracted();
+    const onPointerDown = () => markUserInteracted();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (MODIFIER_KEYS.has(e.key)) return;
+      markUserInteracted();
+    };
+    const onLoad = () => alignIfNeeded(true);
+    const onPageShow = () => alignIfNeeded(true);
+
+    const onScroll = () => {
+      if (!active || isProgrammaticRef.current || userInteractedRef.current) return;
+      if (window.location.hash !== CUSTOM_WEBSITES_HASH) return;
+
+      const targetTop = getCustomWebsitesScrollTop();
+      if (targetTop === null) return;
+
+      if (window.scrollY <= 4 && targetTop > 60) {
+        scheduleAlign();
+        return;
+      }
+
+      if (
+        lastTargetTopRef.current !== null &&
+        Math.abs(window.scrollY - lastTargetTopRef.current) > USER_DRIFT_TOLERANCE_PX
+      ) {
+        markUserInteracted();
+      }
+    };
+
+    const cleanupSettle = () => {
+      if (settleCleaned) return;
+      settleCleaned = true;
+      settleDoneRef.current = true;
+      cancelAnimationFrame(rafId);
+      settleTimers.forEach((id) => window.clearTimeout(id));
+      settleTimers = [];
+      window.clearTimeout(endTimer);
+      resizeObserver?.disconnect();
+      resizeObserver = null;
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pageshow", onPageShow);
+      window.removeEventListener("load", onLoad);
+    };
+
+    const markUserInteracted = () => {
+      userInteractedRef.current = true;
+      cleanupSettle();
+    };
+
+    const onHashChange = () => {
+      if (window.location.hash === CUSTOM_WEBSITES_HASH) {
+        userInteractedRef.current = false;
+        alignAttemptsRef.current = 0;
+        alignIfNeeded(true);
+      } else {
+        cleanupSettle();
+      }
+    };
+
+    window.addEventListener("hashchange", onHashChange);
+
+    if (window.location.hash === CUSTOM_WEBSITES_HASH) {
+      userInteractedRef.current = false;
+      settleDoneRef.current = false;
+      alignAttemptsRef.current = 0;
+
+      window.addEventListener("wheel", onWheel, { passive: true });
+      window.addEventListener("touchstart", onTouchStart, { passive: true });
+      window.addEventListener("touchmove", onTouchMove, { passive: true });
+      window.addEventListener("pointerdown", onPointerDown, { passive: true });
+      window.addEventListener("keydown", onKeyDown);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("pageshow", onPageShow);
+
+      if (document.readyState !== "complete") {
+        window.addEventListener("load", onLoad, { once: true });
+      }
+
+      if (document.fonts?.ready) {
+        document.fonts.ready.then(() => {
+          if (active && !userInteractedRef.current && !settleCleaned && !settleDoneRef.current) {
+            alignIfNeeded(true);
+          }
+        });
+      }
+
+      alignIfNeeded();
+      scheduleAlign();
+
+      settleTimers = SETTLE_DELAYS_MS.map((delay) =>
+        window.setTimeout(() => alignIfNeeded(), delay),
+      );
+
+      if (typeof ResizeObserver !== "undefined") {
+        resizeObserver = new ResizeObserver(() => scheduleAlign());
+        resizeObserver.observe(document.body);
+      }
+
+      endTimer = window.setTimeout(cleanupSettle, SETTLE_WINDOW_MS);
+    }
+
+    return () => {
+      active = false;
+      cancelAnimationFrame(clearProgRaf1);
+      cancelAnimationFrame(clearProgRaf2);
+      window.removeEventListener("hashchange", onHashChange);
+      cleanupSettle();
+    };
+  }, []);
+
   return (
     <section
-      id="custom-websites"
+      id={CUSTOM_WEBSITES_ID}
       aria-label="Custom Websites"
       className={`scroll-mt-20 md:scroll-mt-28 py-10 sm:py-14 ${className}`}
     >
