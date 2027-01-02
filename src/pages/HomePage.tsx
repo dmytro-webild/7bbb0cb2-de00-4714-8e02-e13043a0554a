@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import StrandField from "@/components/kit/StrandField";
 import HeroFluidDashboard from "@/components/sections/hero/HeroFluidDashboard";
 import GoogleNfcReviewCards from "@/components/sections/features/GoogleNfcReviewCards";
+import CustomWebsites from "@/components/sections/features/CustomWebsites";
 import ProcessFluidSteps from "@/components/sections/features/ProcessFluidSteps";
 import AiReceptionistPilot from "@/components/sections/features/AiReceptionistPilot";
 import IntegrationsTileGrid from "@/components/sections/features/IntegrationsTileGrid";
@@ -49,6 +50,15 @@ export default function HomePage() {
             href: "#pricing",
           }}
         />
+      </div>
+
+      {/* Custom Websites Section */}
+      <div
+        data-webild-section="CustomWebsites"
+        data-webild-section-id="CustomWebsites-1"
+        data-section="custom-websites"
+      >
+        <CustomWebsites />
       </div>
 
       {/* How It Works / Onboarding Process Section */}

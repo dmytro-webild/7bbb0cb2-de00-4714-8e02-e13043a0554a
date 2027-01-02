@@ -210,6 +210,14 @@ export default function OtherServices({ className = "" }: OtherServicesProps) {
                           <span>Subscribe ($29.99/mo)</span>
                           <ExternalLink className="w-3.5 h-3.5 opacity-70" />
                         </a>
+                        <div className="pt-1 text-center">
+                          <a
+                            href="#custom-websites"
+                            className="text-[12px] font-medium text-accent hover:text-foreground underline transition-colors"
+                          >
+                            Need ordering and booking? See the $999 custom website package
+                          </a>
+                        </div>
                       </div>
                     )}
                   </div>
